@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -86,7 +86,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xl group">
                 <div className="aspect-[16/10] sm:aspect-[16/11] w-full overflow-hidden relative">
                   <img
-                    src="/src/assets/images/hero_tech_agency_1793955934423.jpg"
+                    src="/images/hero_tech_agency_1793955934423.jpg"
                     alt="Skenetic Digital Technology Engineering"
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                     referrerPolicy="no-referrer"
@@ -138,7 +138,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-5 order-2 lg:order-1">
               <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-lg">
                 <img
-                  src="/src/assets/images/about_team_office_1793955936817.jpg"
+                  src="/images/about_team_office_1793955936817.jpg"
                   alt="Skenetic Digital Collaborative Engineering Workspace"
                   className="w-full h-auto object-cover aspect-[4/3]"
                   referrerPolicy="no-referrer"
@@ -239,10 +239,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* =========================================================================
-          5. OUR CORE SERVICES
-      ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-white bg-dot-matrix relative" id="services-section">
+      {/* OUR CORE SERVICES section removed */}
+      {false && <section id="services-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12">
             <div>
@@ -332,7 +330,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </div>
         </div>
-      </section>
+      </section>}{/* end removed */}
 
       {/* =========================================================================
           6. THE SKENETIC CONSULTING DIFFERENCE
@@ -350,17 +348,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
                 We believe exceptional software is more than clean code—it is an engine for business efficiency, revenue acceleration, and risk mitigation.
               </p>
-              <div className="mt-8 p-6 rounded-2xl bg-white border border-blue-200 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
-                    <Sparkles size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-slate-900 text-base">Long-Term Partnerships</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">We accompany you from initial idea to enterprise scale.</p>
-                  </div>
-                </div>
-              </div>
+
             </div>
 
             <div className="lg:col-span-7 flex flex-col gap-4">
@@ -382,65 +370,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          7. FLAGSHIP PRODUCT SPOTLIGHT
-      ========================================================================= */}
-      <section className="py-20 lg:py-24 bg-white border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 px-3 py-1 rounded-full bg-blue-50 border border-blue-200">
-                Flagship Retail Solution
-              </span>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mt-4">
-                Smart Retail POS Software &amp; Billing Systems
-              </h2>
-              <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                Smart, secure, and fully customizable Point of Sale systems designed for retail shops, boutiques, and multi-location enterprises. Cut checkout times, track stock automatically, and prevent inventory leakages.
-              </p>
-
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
-                {['Instant Touch Billing', 'Barcode & Thermal Printing', 'Multi-Store Stock Sync', 'GST-Compliant Invoicing'].map((feat) => (
-                  <div key={feat} className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-blue-500 shrink-0" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={() => {
-                    const posService = SERVICES_DATA.find((s) => s.id === 'retail-pos-software');
-                    if (posService) onSelectService(posService);
-                  }}
-                  className="px-6 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-200 transition-all cursor-pointer"
-                >
-                  View POS Specifications
-                </button>
-                <button
-                  onClick={onOpenConsultation}
-                  className="px-6 py-3 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-all cursor-pointer shadow-sm"
-                >
-                  Request POS Demo
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-xl">
-                <img
-                  src="/src/assets/images/retail_pos_software_1793955937299.jpg"
-                  alt="Modern Retail POS Billing Terminal"
-                  className="w-full h-auto object-cover aspect-[16/10]"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
             </div>
           </div>
         </div>

@@ -5,8 +5,10 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ContactPage } from './pages/ContactPage';
+import { RetailPosPage } from './pages/RetailPosPage';
 import { ServiceModal } from './components/ServiceModal';
 import { ServiceItem, SERVICES_DATA } from './data/companyData';
+import { FloatingContact } from './components/FloatingContact';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -17,7 +19,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'about', 'services', 'contact'].includes(hash)) {
+      if (['home', 'about', 'services', 'contact', 'retail-pos'].includes(hash)) {
         setCurrentPage(hash);
       } else if (!hash) {
         setCurrentPage('home');
@@ -86,6 +88,13 @@ export default function App() {
           />
         )}
 
+        {currentPage === 'retail-pos' && (
+          <RetailPosPage
+            onSelectService={setSelectedService}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
         {currentPage === 'contact' && (
           <ContactPage
             initialSubject={contactSubject}
@@ -99,6 +108,9 @@ export default function App() {
         onNavigate={handleNavigate}
         onSelectService={handleSelectServiceById}
       />
+
+      {/* Floating right-side contact icons */}
+      <FloatingContact />
 
       {/* Interactive Service Detail Modal */}
       {selectedService && (

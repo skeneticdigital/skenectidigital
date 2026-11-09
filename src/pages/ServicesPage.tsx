@@ -181,7 +181,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               <div className="lg:col-span-5">
                 <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
                   <img
-                    src="/src/assets/images/services_digital_ecosystem_1793955936218.jpg"
+                    src="/images/services_digital_ecosystem_1793955936218.jpg"
                     alt="Skenetic Digital Software Ecosystem"
                     className="w-full h-auto object-cover"
                     referrerPolicy="no-referrer"

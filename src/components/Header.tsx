@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Phone, Mail } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, ArrowRight, Phone, Mail, ChevronDown, Globe, Smartphone, Code2, Users, ShieldCheck, TrendingUp, Search, Share2, Receipt } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/companyData';
 
 interface HeaderProps {
@@ -8,28 +8,70 @@ interface HeaderProps {
   onOpenConsultation: () => void;
 }
 
+const IT_SERVICES = [
+  { id: 'website-development',    label: 'Website Development',    icon: <Globe size={15} /> },
+  { id: 'android-app-development', label: 'Android App Dev',       icon: <Smartphone size={15} /> },
+  { id: 'software-development',   label: 'Software Development',   icon: <Code2 size={15} /> },
+  { id: 'crm-services',           label: 'CRM Services',           icon: <Users size={15} /> },
+  { id: 'website-maintenance',    label: 'Website Maintenance',    icon: <ShieldCheck size={15} /> },
+];
+
+const DIGITAL_MARKETING_SERVICES = [
+  { id: 'social-media-ads',         label: 'Social Media Ads',        icon: <TrendingUp size={15} /> },
+  { id: 'seo',                      label: 'SEO',                     icon: <Search size={15} /> },
+  { id: 'social-media-management',  label: 'Social Media Management', icon: <Share2 size={15} /> },
+  { id: 'billing-software-development', label: 'Billing Software',    icon: <Receipt size={15} /> },
+];
+
+const PRODUCTS = [
+  { id: 'retail-pos-software', label: 'Retail POS Software', icon: <Receipt size={15} /> },
+];
+
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenConsultation }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled]         = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen]     = useState(false);
+  const [productsOpen, setProductsOpen]     = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const productsDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About Us' },
-    { id: 'services', label: 'Services' },
-    { id: 'contact', label: 'Contact Us' },
-  ];
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+      if (productsDropdownRef.current && !productsDropdownRef.current.contains(e.target as Node)) {
+        setProductsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
 
   const handleNavClick = (pageId: string) => {
     onNavigate(pageId);
     setIsMobileMenuOpen(false);
+    setServicesOpen(false);
+    setProductsOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleServiceClick = (serviceId: string) => {
+    onNavigate('services');
+    setServicesOpen(false);
+    setProductsOpen(false);
+    setIsMobileMenuOpen(false);
+    setMobileServicesOpen(false);
+    setMobileProductsOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -45,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-6">
 
-            {/* Brand Logo — bigger, clear, no background */}
+            {/* Logo */}
             <button
               onClick={() => handleNavClick('home')}
               className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg shrink-0"
@@ -59,20 +101,129 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
               />
             </button>
 
-            {/* Desktop Navigation — no active highlight, plain links */}
-            <nav className="hidden md:flex items-center gap-1 lg:gap-0.5">
-              {navItems.map((item) => (
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center gap-0.5">
+
+              <button
+                onClick={() => handleNavClick('home')}
+                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
+              >
+                Home
+              </button>
+
+              <button
+                onClick={() => handleNavClick('about')}
+                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
+              >
+                About Us
+              </button>
+
+              {/* Services dropdown */}
+              <div className="relative" ref={dropdownRef}>
                 <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
-                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
+                  onClick={() => setServicesOpen(!servicesOpen)}
+                  className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
                 >
-                  {item.label}
+                  Services
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${servicesOpen ? 'rotate-180' : ''}`}
+                  />
                 </button>
-              ))}
+
+                {/* Dropdown panel */}
+                {servicesOpen && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[480px] bg-white border border-slate-200 rounded-2xl shadow-xl p-4 z-50">
+                    <div className="grid grid-cols-2 gap-4">
+
+                      {/* IT Services */}
+                      <div>
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">IT Services</p>
+                        <div className="flex flex-col gap-0.5">
+                          {IT_SERVICES.map((s) => (
+                            <button
+                              key={s.id}
+                              onClick={() => handleServiceClick(s.id)}
+                              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
+                            >
+                              <span className="text-blue-500 shrink-0">{s.icon}</span>
+                              {s.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Digital Marketing */}
+                      <div>
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Digital Marketing</p>
+                        <div className="flex flex-col gap-0.5">
+                          {DIGITAL_MARKETING_SERVICES.map((s) => (
+                            <button
+                              key={s.id}
+                              onClick={() => handleServiceClick(s.id)}
+                              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
+                            >
+                              <span className="text-blue-500 shrink-0">{s.icon}</span>
+                              {s.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-slate-100">
+                      <button
+                        onClick={() => handleNavClick('services')}
+                        className="w-full text-center text-sm text-blue-600 font-semibold hover:text-blue-700 transition-colors py-1"
+                      >
+                        View All Services →
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Products dropdown */}
+              <div className="relative" ref={productsDropdownRef}>
+                <button
+                  onClick={() => setProductsOpen(!productsOpen)}
+                  className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
+                >
+                  Products
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+
+                {productsOpen && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 z-50">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Our Products</p>
+                    <div className="flex flex-col gap-0.5">
+                      {PRODUCTS.map((p) => (
+                        <button
+                          key={p.id}
+                          onClick={() => { handleNavClick('retail-pos'); setProductsOpen(false); }}
+                          className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
+                        >
+                          <span className="text-blue-500 shrink-0">{p.icon}</span>
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() => handleNavClick('contact')}
+                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
+              >
+                Contact Us
+              </button>
             </nav>
 
-            {/* Desktop CTA — right side clean */}
+            {/* Desktop CTA */}
             <div className="hidden md:flex items-center">
               <button
                 onClick={onOpenConsultation}
@@ -84,10 +235,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex md:hidden items-center gap-2">
+            <div className="flex md:hidden items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors focus:outline-none"
                 aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               >
                 {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -96,21 +247,79 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
           <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg">
-            <div className="flex flex-col gap-1.5">
-              {navItems.map((item) => (
+            <div className="flex flex-col gap-1">
+
+              {['home', 'about'].map((id) => (
                 <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
-                  className="flex items-center px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                  key={id}
+                  onClick={() => handleNavClick(id)}
+                  className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors capitalize"
                 >
-                  {item.label}
+                  {id === 'home' ? 'Home' : 'About Us'}
                 </button>
               ))}
 
-              <div className="pt-3 mt-2 border-t border-slate-200 flex flex-col gap-2.5">
+              {/* Mobile Services accordion */}
+              <div>
+                <button
+                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors"
+                >
+                  <span>Services</span>
+                  <ChevronDown size={15} className={`transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {mobileServicesOpen && (
+                  <div className="pl-4 flex flex-col gap-1 mt-1">
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-3 pt-1">IT Services</p>
+                    {IT_SERVICES.map((s) => (
+                      <button key={s.id} onClick={() => handleServiceClick(s.id)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
+                        <span className="text-blue-400">{s.icon}</span>{s.label}
+                      </button>
+                    ))}
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-3 pt-2">Digital Marketing</p>
+                    {DIGITAL_MARKETING_SERVICES.map((s) => (
+                      <button key={s.id} onClick={() => handleServiceClick(s.id)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
+                        <span className="text-blue-400">{s.icon}</span>{s.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Products accordion */}
+              <div>
+                <button
+                  onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                  className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors"
+                >
+                  <span>Products</span>
+                  <ChevronDown size={15} className={`transition-transform ${mobileProductsOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {mobileProductsOpen && (
+                  <div className="pl-4 flex flex-col gap-1 mt-1">
+                    {PRODUCTS.map((p) => (
+                      <button key={p.id} onClick={() => { handleNavClick('retail-pos'); setMobileProductsOpen(false); }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
+                        <span className="text-blue-400">{p.icon}</span>{p.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() => handleNavClick('contact')}
+                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              >
+                Contact Us
+              </button>
+
+              <div className="pt-3 mt-1 border-t border-slate-200">
                 <button
                   onClick={() => { setIsMobileMenuOpen(false); onOpenConsultation(); }}
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-all cursor-pointer"
@@ -118,21 +327,16 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                   <span>Let&apos;s Talk</span>
                   <ArrowRight size={16} />
                 </button>
-
-                <div className="flex flex-col gap-1.5 pt-2 text-xs text-slate-500 px-1">
-                  <a
-                    href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
-                    className="flex items-center gap-2 py-1 text-slate-600 hover:text-blue-600"
-                  >
+                <div className="flex flex-col gap-1 pt-3 text-xs px-1">
+                  <a href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
+                    className="flex items-center gap-2 py-1 text-slate-600 hover:text-blue-600">
                     <Phone size={13} className="text-blue-500" />
-                    <span>{COMPANY_DETAILS.phones[0].display}</span>
+                    {COMPANY_DETAILS.phones[0].display}
                   </a>
-                  <a
-                    href={`mailto:${COMPANY_DETAILS.email}`}
-                    className="flex items-center gap-2 py-1 text-slate-600 hover:text-blue-600"
-                  >
+                  <a href={`mailto:${COMPANY_DETAILS.email}`}
+                    className="flex items-center gap-2 py-1 text-slate-600 hover:text-blue-600">
                     <Mail size={13} className="text-blue-500" />
-                    <span>{COMPANY_DETAILS.email}</span>
+                    {COMPANY_DETAILS.email}
                   </a>
                 </div>
               </div>

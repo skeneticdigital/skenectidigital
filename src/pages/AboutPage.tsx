@@ -79,7 +79,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-lg">
                 <img
-                  src="/src/assets/images/about_team_office_1793955936817.jpg"
+                  src="/images/about_team_office_1793955936817.jpg"
                   alt="Skenetic Digital Team & Workspace"
                   className="w-full h-auto object-cover aspect-[16/11]"
                   referrerPolicy="no-referrer"
@@ -150,38 +150,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
         </div>
       </section>
 
-      {/* =========================================================================
-          OUR CORE VALUES
-      ========================================================================= */}
-      <section className="py-20 lg:py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-              The Principles That Guide Every Project
-            </h2>
-            <p className="mt-2 text-slate-500 text-sm sm:text-base">
-              Consistent engineering standards and authentic business relationships.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: <HeartHandshake size={22} />, title: 'Client-Centricity', desc: 'Your goals come first. We listen deeply, understand operational constraints, and tailor every solution to your specific needs.' },
-              { icon: <Zap size={22} />, title: 'Innovation-Driven', desc: 'We embrace modern technology stacks and efficient methodologies to create durable, scalable digital experiences.' },
-              { icon: <CheckCircle2 size={22} />, title: 'Quality & Consistency', desc: 'From initial planning to code deployment, we hold ourselves to rigorous testing and reliable delivery timelines.' },
-              { icon: <Shield size={22} />, title: 'Integrity & Security', desc: 'We prioritize clear communication, robust cybersecurity standards, and absolute transparency in all deliverables.' },
-            ].map((val, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 shadow-sm">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-4">
-                  {val.icon}
-                </div>
-                <h3 className="font-display font-bold text-lg text-slate-900">{val.title}</h3>
-                <p className="mt-2 text-sm text-slate-500 leading-relaxed font-normal">{val.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* OUR CORE VALUES section removed */}
 
       {/* =========================================================================
           WHY CHOOSE SKENETIC DIGITAL

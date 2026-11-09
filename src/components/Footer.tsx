@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
 
 
 
-        {/* ── MAIN GRID ── */}
+        {/* â”€â”€ MAIN GRID â”€â”€ */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/20">
 
           {/* Column 1: Logo + Description + Socials */}
@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2 flex flex-col gap-3">
-            <h4 className="text-white font-display font-bold text-sm tracking-widest uppercase flex items-center gap-2 mb-1">
+            <h4 className="text-white font-semibold text-xs tracking-widest uppercase flex items-center gap-2 mb-2 opacity-90">
               <Layers size={14} className="opacity-70" /><span>Quick Links</span>
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
               ].map((item) => (
                 <li key={item.id}>
                   <button onClick={() => handleNav(item.id)}
-                    className="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors cursor-pointer group">
+                    className="flex items-center gap-2 text-sm text-white/85 hover:text-white transition-colors cursor-pointer group">
                     <span className="opacity-60 group-hover:opacity-100 transition-opacity">{item.icon}</span>
                     <span>{item.label}</span>
                   </button>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
 
           {/* Column 3: Digital Marketing */}
           <div className="lg:col-span-2 flex flex-col gap-3">
-            <h4 className="text-white font-display font-bold text-sm tracking-widest uppercase flex items-center gap-2 mb-1">
+            <h4 className="text-white font-semibold text-xs tracking-widest uppercase flex items-center gap-2 mb-2 opacity-90">
               <TrendingUp size={14} className="opacity-70" /><span>Digital Marketing</span>
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
 
           {/* Column 4: IT Services */}
           <div className="lg:col-span-2 flex flex-col gap-3">
-            <h4 className="text-white font-display font-bold text-sm tracking-widest uppercase flex items-center gap-2 mb-1">
+            <h4 className="text-white font-semibold text-xs tracking-widest uppercase flex items-center gap-2 mb-2 opacity-90">
               <Code2 size={14} className="opacity-70" /><span>IT Services</span>
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -157,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
 
           {/* Column 5: Contact Details */}
           <div className="lg:col-span-3 flex flex-col gap-3">
-            <h4 className="text-white font-display font-bold text-sm tracking-widest uppercase flex items-center gap-2 mb-1">
+            <h4 className="text-white font-semibold text-xs tracking-widest uppercase flex items-center gap-2 mb-2 opacity-90">
               <PhoneCall size={14} className="opacity-70" /><span>Contact Details</span>
             </h4>
             <div className="flex flex-col gap-3 text-sm">
@@ -181,7 +181,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
                   </a>
                 ))}
               </div>
-              <div className="flex items-start gap-2.5 text-xs text-white/75 leading-relaxed">
+              <div className="flex items-start gap-2.5 text-sm text-white/85 leading-relaxed">
                 <MapPin size={15} className="opacity-70 shrink-0 mt-0.5" />
                 <span>{COMPANY_DETAILS.address.full}</span>
               </div>
@@ -207,3 +207,5 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) =
     </footer>
   );
 };
+
+

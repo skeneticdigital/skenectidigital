@@ -35,11 +35,12 @@ export const COMPANY_DETAILS = {
     { display: '+91 83002 26818', raw: '+918300226818' },
   ],
   address: {
-    line1: '137/24 Bhagavathi Bhavanam, SBI Opposite',
-    city: 'Srivilliputtur',
+    line1: 'Bhagavathi Bhavanam, 137/24, Mangapuram',
+    city: 'Srivilliputhur',
     state: 'Tamil Nadu',
+    pincode: '626125',
     country: 'India',
-    full: '137/24 Bhagavathi Bhavanam, SBI Opposite, Srivilliputtur, Tamil Nadu, India',
+    full: 'Bhagavathi Bhavanam, 137/24, Mangapuram, Srivilliputhur, Tamil Nadu 626125, India',
   },
   socials: {
     facebook: 'https://www.facebook.com/skeneticdigital',

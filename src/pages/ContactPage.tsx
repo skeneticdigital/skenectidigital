@@ -168,8 +168,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                     <h3 className="font-display font-semibold text-slate-900 text-base">Office Location</h3>
                     <p className="text-xs text-slate-500 mt-0.5">Corporate Office</p>
                     <p className="text-sm text-slate-600 leading-relaxed mt-2 font-normal">
-                      137/24 Bhagavathi Bhavanam, SBI Opposite,<br />
-                      Srivilliputtur, Tamil Nadu, India
+                      Bhagavathi Bhavanam, 137/24, Mangapuram,<br />
+                      Srivilliputhur, Tamil Nadu 626125, India
                     </p>
                   </div>
                 </div>
@@ -370,14 +370,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
               Visit Skenetic Digital in Srivilliputtur
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              137/24 Bhagavathi Bhavanam, SBI Opposite, Srivilliputtur, Tamil Nadu, India
+              Bhagavathi Bhavanam, 137/24, Mangapuram, Srivilliputhur, Tamil Nadu 626125
             </p>
           </div>
 
           <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg relative bg-slate-50 aspect-[16/8] sm:aspect-[21/9]">
             <iframe
               title="Skenetic Digital Srivilliputtur Location"
-              src="https://maps.google.com/maps?q=137%2F24%20Bhagavathi%20Bhavanam%2C%20SBI%20Opposite%2C%20Srivilliputtur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Skenetic+digital,+Bhagavathi+bhavanam,+137%2F24,+Mangapuram,+Srivilliputhur,+Tamil+Nadu+626125&t=&z=17&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
