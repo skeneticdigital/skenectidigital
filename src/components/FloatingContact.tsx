@@ -1,8 +1,10 @@
-import React from 'react';
-import { MessageCircle, Phone, Mail, Facebook, Instagram, Linkedin } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageCircle, Phone, Mail, Facebook, Instagram, Linkedin, X, MessageSquareMore } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/companyData';
 
 export const FloatingContact: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(true);
+
   const buttons = [
     {
       icon: <MessageCircle size={21} fill="white" strokeWidth={1.5} />,
@@ -55,36 +57,65 @@ export const FloatingContact: React.FC = () => {
   ];
 
   return (
-    <div
-      className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2.5"
-    >
-      {buttons.map((btn, idx) => (
-        <a
-          key={idx}
-          href={btn.href}
-          target={btn.external ? '_blank' : undefined}
-          rel={btn.external ? 'noreferrer noopener' : undefined}
-          aria-label={btn.label}
-          className="relative flex items-center justify-center w-11 h-11 text-white rounded-full transition-all duration-200 group hover:scale-110 active:scale-95"
-          style={{
-            backgroundColor: btn.bg,
-            boxShadow: `0 4px 14px ${btn.shadow}`,
-          }}
-        >
-          {btn.icon}
-
-          {/* Tooltip on hover */}
-          <span
-            className="absolute right-14 top-1/2 -translate-y-1/2 px-2.5 py-1.5 bg-slate-900/90 text-white text-xs font-medium rounded-lg
-                       whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150
-                       shadow-lg backdrop-blur-sm -translate-x-1 group-hover:translate-x-0"
+    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-2.5">
+      {/* Icon buttons — slide in/out */}
+      <div
+        className="flex flex-col gap-2.5 transition-all duration-300 ease-in-out"
+        style={{
+          opacity: isOpen ? 1 : 0,
+          transform: isOpen ? 'translateX(0)' : 'translateX(80px)',
+          pointerEvents: isOpen ? 'auto' : 'none',
+        }}
+      >
+        {buttons.map((btn, idx) => (
+          <a
+            key={idx}
+            href={btn.href}
+            target={btn.external ? '_blank' : undefined}
+            rel={btn.external ? 'noreferrer noopener' : undefined}
+            aria-label={btn.label}
+            className="relative flex items-center justify-center w-11 h-11 text-white rounded-full transition-all duration-200 group hover:scale-110 active:scale-95"
+            style={{
+              backgroundColor: btn.bg,
+              boxShadow: `0 4px 14px ${btn.shadow}`,
+              transitionDelay: isOpen ? `${idx * 40}ms` : '0ms',
+            }}
           >
-            {btn.label}
-            {/* Tooltip arrow */}
-            <span className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-900/90" />
-          </span>
-        </a>
-      ))}
+            {btn.icon}
+
+            {/* Tooltip on hover */}
+            <span
+              className="absolute right-14 top-1/2 -translate-y-1/2 px-2.5 py-1.5 bg-slate-900/90 text-white text-xs font-medium rounded-lg
+                         whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150
+                         shadow-lg backdrop-blur-sm -translate-x-1 group-hover:translate-x-0"
+            >
+              {btn.label}
+              {/* Tooltip arrow */}
+              <span className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-900/90" />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {/* Toggle button — always visible */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? 'Close quick contacts' : 'Open quick contacts'}
+        className="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 group hover:scale-110 active:scale-95 cursor-pointer shadow-lg"
+        style={{
+          backgroundColor: isOpen ? '#64748b' : '#2563EB',
+          boxShadow: isOpen
+            ? '0 4px 14px rgba(100,116,139,0.4)'
+            : '0 4px 14px rgba(37,99,235,0.45)',
+        }}
+      >
+        <span
+          className="text-white transition-transform duration-300"
+          style={{ transform: isOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}
+        >
+          {isOpen ? <X size={18} strokeWidth={2.5} /> : <MessageSquareMore size={18} strokeWidth={2} />}
+        </span>
+      </button>
     </div>
   );
 };
