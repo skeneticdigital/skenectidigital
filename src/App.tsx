@@ -6,9 +6,31 @@ import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ContactPage } from './pages/ContactPage';
 import { RetailPosPage } from './pages/RetailPosPage';
+import { SocialMediaAdsPage } from './pages/SocialMediaAdsPage';
+import { SeoPage } from './pages/SeoPage';
+import { SocialMediaManagementPage } from './pages/SocialMediaManagementPage';
+import { WebsiteDevelopmentPage } from './pages/WebsiteDevelopmentPage';
+import { AndroidAppDevPage } from './pages/AndroidAppDevPage';
+import { SoftwareDevPage } from './pages/SoftwareDevPage';
+import { CrmServicesPage } from './pages/CrmServicesPage';
+import { WebsiteMaintenancePage } from './pages/WebsiteMaintenancePage';
 import { ServiceModal } from './components/ServiceModal';
 import { ServiceItem, SERVICES_DATA } from './data/companyData';
 import { FloatingContact } from './components/FloatingContact';
+
+const SERVICE_PAGE_ROUTES = [
+  'retail-pos',
+  'social-media-ads',
+  'seo',
+  'social-media-management',
+  'website-development',
+  'android-app-development',
+  'software-development',
+  'crm-services',
+  'website-maintenance',
+];
+
+const VALID_ROUTES = ['home', 'about', 'services', 'contact', ...SERVICE_PAGE_ROUTES];
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
@@ -19,7 +41,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'about', 'services', 'contact', 'retail-pos'].includes(hash)) {
+      if (VALID_ROUTES.includes(hash)) {
         setCurrentPage(hash);
       } else if (!hash) {
         setCurrentPage('home');
@@ -56,14 +78,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Universal Header (Tech Vaseegrah inspired) */}
       <Header
         currentPage={currentPage}
         onNavigate={handleNavigate}
         onOpenConsultation={handleOpenConsultation}
       />
 
-      {/* Main Content Area */}
       <main className="flex-grow">
         {currentPage === 'home' && (
           <HomePage
@@ -90,7 +110,63 @@ export default function App() {
 
         {currentPage === 'retail-pos' && (
           <RetailPosPage
-            onSelectService={setSelectedService}
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'social-media-ads' && (
+          <SocialMediaAdsPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'seo' && (
+          <SeoPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'social-media-management' && (
+          <SocialMediaManagementPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'website-development' && (
+          <WebsiteDevelopmentPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'android-app-development' && (
+          <AndroidAppDevPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'software-development' && (
+          <SoftwareDevPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'crm-services' && (
+          <CrmServicesPage
+            onNavigate={handleNavigate}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentPage === 'website-maintenance' && (
+          <WebsiteMaintenancePage
+            onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
           />
         )}
@@ -103,16 +179,13 @@ export default function App() {
         )}
       </main>
 
-      {/* Universal Footer (Tech Vaseegrah inspired, unique for Skenetic Digital) */}
       <Footer
         onNavigate={handleNavigate}
         onSelectService={handleSelectServiceById}
       />
 
-      {/* Floating right-side contact icons */}
       <FloatingContact />
 
-      {/* Interactive Service Detail Modal */}
       {selectedService && (
         <ServiceModal
           service={selectedService}

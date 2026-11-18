@@ -66,7 +66,21 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
   };
 
   const handleServiceClick = (serviceId: string) => {
-    onNavigate('services');
+    // Map service IDs to their dedicated page routes
+    const SERVICE_ROUTES: Record<string, string> = {
+      'website-development': 'website-development',
+      'android-app-development': 'android-app-development',
+      'software-development': 'software-development',
+      'crm-services': 'crm-services',
+      'website-maintenance': 'website-maintenance',
+      'social-media-ads': 'social-media-ads',
+      'seo': 'seo',
+      'social-media-management': 'social-media-management',
+      'billing-software-development': 'services',
+      'retail-pos-software': 'retail-pos',
+    };
+    const route = SERVICE_ROUTES[serviceId] || 'services';
+    onNavigate(route);
     setServicesOpen(false);
     setProductsOpen(false);
     setIsMobileMenuOpen(false);
