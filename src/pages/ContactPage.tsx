@@ -7,10 +7,8 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowRight,
-  Facebook,
-  Instagram,
-  Linkedin,
 } from 'lucide-react';
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from '../components/BrandIcons';
 import { COMPANY_DETAILS, SERVICES_DATA } from '../data/companyData';
 
 interface ContactPageProps {
@@ -181,15 +179,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                 <div className="flex items-center gap-3">
                   <a href={COMPANY_DETAILS.socials.facebook} target="_blank" rel="noreferrer noopener"
                     className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-all shadow-sm">
-                    <Facebook size={15} /><span>Facebook</span>
+                    <FacebookIcon size={15} /><span>Facebook</span>
                   </a>
                   <a href={COMPANY_DETAILS.socials.instagram} target="_blank" rel="noreferrer noopener"
                     className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-pink-600 hover:border-pink-500 transition-all shadow-sm">
-                    <Instagram size={15} /><span>Instagram</span>
+                    <InstagramIcon size={15} /><span>Instagram</span>
                   </a>
                   <a href={COMPANY_DETAILS.socials.linkedin} target="_blank" rel="noreferrer noopener"
                     className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-blue-700 hover:border-blue-600 transition-all shadow-sm">
-                    <Linkedin size={15} /><span>LinkedIn</span>
+                    <LinkedInIcon size={15} /><span>LinkedIn</span>
                   </a>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Share2, Users, Video, Calendar, Eye, Target, BarChart3, Lightbulb, CheckCircle2, ArrowRight, Sparkles, MessageCircle, Facebook, Youtube, Instagram, Linkedin } from 'lucide-react';
+import { Share2, Users, Video, Calendar, Eye, Target, BarChart3, Lightbulb, CheckCircle2, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
+import { FacebookIcon, YouTubeIcon, InstagramIcon, LinkedInIcon } from '../components/BrandIcons';
 
 interface SocialMediaManagementPageProps {
   onNavigate: (page: string) => void;
@@ -30,10 +31,10 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
   ];
 
   const platforms = [
-    { icon: Facebook, title: 'Facebook', desc: "Facebook is a platform for our targeted advertising, community interaction through Pages and Groups, quick customer service, and building brand visibility and relationships." },
-    { icon: Youtube, title: 'YouTube', desc: 'By posting regularly, we raise brand awareness and build a loyal professional following by sharing helpful and valuable content on LinkedIn.' },
-    { icon: Instagram, title: 'Instagram', desc: 'Instagram powers social media marketing with engaging visual content such as Stories, IGTV, and posts. It boosts brand awareness and conversions through smart use of hashtags and influencers.' },
-    { icon: Linkedin, title: 'LinkedIn Ads', desc: 'By posting regularly, we increase brand awareness and build a loyal professional following. We do this by sharing helpful and valuable content on LinkedIn.' },
+    { icon: FacebookIcon, title: 'Facebook', desc: "Facebook is a platform for our targeted advertising, community interaction through Pages and Groups, quick customer service, and building brand visibility and relationships." },
+    { icon: YouTubeIcon, title: 'YouTube', desc: 'By posting regularly, we raise brand awareness and build a loyal professional following by sharing helpful and valuable content on LinkedIn.' },
+    { icon: InstagramIcon, title: 'Instagram', desc: 'Instagram powers social media marketing with engaging visual content such as Stories, IGTV, and posts. It boosts brand awareness and conversions through smart use of hashtags and influencers.' },
+    { icon: LinkedInIcon, title: 'LinkedIn Ads', desc: 'By posting regularly, we increase brand awareness and build a loyal professional following. We do this by sharing helpful and valuable content on LinkedIn.' },
   ];
 
   const importanceHighlights = ['Enhanced Brand Visibility', 'Increased Website Traffic', 'Targeted Advertising', 'Brand Reputation Management'];
@@ -152,7 +153,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
             {platforms.map((p, i) => (
               <div key={i} className="bg-white rounded-2xl border border-slate-200 p-8 text-center hover:shadow-lg hover:border-purple-200 transition-all group">
                 <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-600 transition-colors">
-                  <p.icon className="w-7 h-7 text-purple-600 group-hover:text-white transition-colors" />
+                  <p.icon size={28} className="w-7 h-7 text-purple-600 group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-3">{p.title}</h3>
                 <p className="text-slate-600 leading-relaxed">{p.desc}</p>

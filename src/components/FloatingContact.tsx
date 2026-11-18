@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { MessageCircle, Phone, Mail, Facebook, Instagram, Linkedin, X, MessageSquareMore } from 'lucide-react';
+import { X, MessageSquareMore } from 'lucide-react';
+import { WhatsAppIcon, PhoneIcon, EmailIcon, FacebookIcon, InstagramIcon, LinkedInIcon } from './BrandIcons';
 import { COMPANY_DETAILS } from '../data/companyData';
 
 export const FloatingContact: React.FC = () => {
@@ -7,7 +8,7 @@ export const FloatingContact: React.FC = () => {
 
   const buttons = [
     {
-      icon: <MessageCircle size={21} fill="white" strokeWidth={1.5} />,
+      icon: <WhatsAppIcon size={21} />,
       label: 'WhatsApp',
       href: `https://wa.me/${COMPANY_DETAILS.phones[0].raw.replace('+', '')}?text=Hello%2C%20I%27m%20interested%20in%20your%20services`,
       bg: '#25D366',
@@ -15,7 +16,7 @@ export const FloatingContact: React.FC = () => {
       external: true,
     },
     {
-      icon: <Phone size={19} strokeWidth={2} />,
+      icon: <PhoneIcon size={19} />,
       label: COMPANY_DETAILS.phones[0].display,
       href: `tel:${COMPANY_DETAILS.phones[0].raw}`,
       bg: '#2563EB',
@@ -23,7 +24,7 @@ export const FloatingContact: React.FC = () => {
       external: false,
     },
     {
-      icon: <Mail size={19} strokeWidth={2} />,
+      icon: <EmailIcon size={19} />,
       label: 'Email Us',
       href: `mailto:${COMPANY_DETAILS.email}`,
       bg: '#0ea5e9',
@@ -31,7 +32,7 @@ export const FloatingContact: React.FC = () => {
       external: false,
     },
     {
-      icon: <Facebook size={19} strokeWidth={2} />,
+      icon: <FacebookIcon size={19} />,
       label: 'Facebook',
       href: COMPANY_DETAILS.socials.facebook,
       bg: '#1877F2',
@@ -39,7 +40,7 @@ export const FloatingContact: React.FC = () => {
       external: true,
     },
     {
-      icon: <Instagram size={19} strokeWidth={2} />,
+      icon: <InstagramIcon size={19} />,
       label: 'Instagram',
       href: COMPANY_DETAILS.socials.instagram,
       bg: '#E1306C',
@@ -47,7 +48,7 @@ export const FloatingContact: React.FC = () => {
       external: true,
     },
     {
-      icon: <Linkedin size={19} strokeWidth={2} />,
+      icon: <LinkedInIcon size={19} />,
       label: 'LinkedIn',
       href: COMPANY_DETAILS.socials.linkedin,
       bg: '#0A66C2',

@@ -1,5 +1,6 @@
 import React from 'react';
-import { TrendingUp, Target, DollarSign, Eye, Users, Megaphone, CheckCircle2, ArrowRight, Sparkles, Facebook, Youtube, Instagram, Linkedin } from 'lucide-react';
+import { TrendingUp, Target, DollarSign, Eye, Users, Megaphone, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { FacebookIcon, YouTubeIcon, InstagramIcon, LinkedInIcon } from '../components/BrandIcons';
 
 interface SocialMediaAdsPageProps {
   onNavigate: (page: string) => void;
@@ -14,10 +15,10 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({ onNaviga
   ];
 
   const services = [
-    { icon: Facebook, title: 'Facebook Ads', desc: "Unlock your brand's full potential with our Facebook ad services. We create campaigns based on data that connect with your ideal audience, improve brand awareness, and drive measurable growth. Our smart ad management makes sure every dollar works harder for you.", bullets: ['Hyper-Targeted Campaigns for Superior ROI', 'Compelling Creatives that Inspire Action'] },
-    { icon: Youtube, title: 'YouTube Ads', desc: 'Reach and influence your audience with our professional YouTube ad services. We create video campaigns based on data that capture attention, build brand authority, and produce quality conversions. Our strategic ad management ensures your message reaches the right viewers at the right time.', bullets: ['Targeted Campaigns for Maximum Viewer Impact', 'Engaging Video Creatives that Drive Action'] },
-    { icon: Instagram, title: 'Instagram Ads', desc: 'Harness the power of Instagram with our expert ad services. We create visually appealing, data-driven campaigns that engage your audience, build a genuine brand presence, and deliver real results. Our focused ad management helps you get the most out of your investment.', bullets: ['Precision targeting reaches your ideal audience', 'Eye-catching creatives spark engagement'] },
-    { icon: Linkedin, title: 'LinkedIn Ads', desc: "Elevate your brand with our expert LinkedIn ad services. We create data-driven campaigns that connect you with decision-makers, increase professional awareness, and generate quality leads. Our strategic ad management maximizes your impact in the B2B space. Every campaign aims for measurable growth.", bullets: ['Precision Targeting to Reach Industry Professionals', 'Professional Creatives that Build Trust and Authority'] },
+    { icon: FacebookIcon, title: 'Facebook Ads', desc: "Unlock your brand's full potential with our Facebook ad services. We create campaigns based on data that connect with your ideal audience, improve brand awareness, and drive measurable growth. Our smart ad management makes sure every dollar works harder for you.", bullets: ['Hyper-Targeted Campaigns for Superior ROI', 'Compelling Creatives that Inspire Action'], isBrand: true },
+    { icon: YouTubeIcon, title: 'YouTube Ads', desc: 'Reach and influence your audience with our professional YouTube ad services. We create video campaigns based on data that capture attention, build brand authority, and produce quality conversions. Our strategic ad management ensures your message reaches the right viewers at the right time.', bullets: ['Targeted Campaigns for Maximum Viewer Impact', 'Engaging Video Creatives that Drive Action'], isBrand: true },
+    { icon: InstagramIcon, title: 'Instagram Ads', desc: 'Harness the power of Instagram with our expert ad services. We create visually appealing, data-driven campaigns that engage your audience, build a genuine brand presence, and deliver real results. Our focused ad management helps you get the most out of your investment.', bullets: ['Precision targeting reaches your ideal audience', 'Eye-catching creatives spark engagement'], isBrand: true },
+    { icon: LinkedInIcon, title: 'LinkedIn Ads', desc: "Elevate your brand with our expert LinkedIn ad services. We create data-driven campaigns that connect you with decision-makers, increase professional awareness, and generate quality leads. Our strategic ad management maximizes your impact in the B2B space. Every campaign aims for measurable growth.", bullets: ['Precision Targeting to Reach Industry Professionals', 'Professional Creatives that Build Trust and Authority'], isBrand: true },
   ];
 
   const benefits = [
@@ -108,7 +109,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({ onNaviga
             {services.map((service, i) => (
               <div key={i} className="bg-white rounded-2xl border border-slate-200 p-8 hover:shadow-lg hover:border-blue-200 transition-all group">
                 <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
-                  <service.icon className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors" />
+                  <service.icon size={28} className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
                 <p className="text-slate-600 leading-relaxed mb-5">{service.desc}</p>
