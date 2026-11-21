@@ -73,8 +73,12 @@ export default function App() {
     handleNavigate('contact');
   };
 
-  const handleEnquirePackage = (service: string, packageName?: string) => {
-    setActiveEnquiry({ service, packageName });
+  const handleEnquirePackage = (
+    service: string,
+    packageName?: string,
+    extra?: Partial<EnquiryContext>
+  ) => {
+    setActiveEnquiry({ service, packageName, ...extra });
   };
 
   const handleEnquireService = (serviceTitle: string) => {
@@ -171,7 +175,13 @@ export default function App() {
         {currentPage === 'crm-services' && (
           <CrmServicesPage
             onNavigate={handleNavigate}
-            onOpenConsultation={() => handleEnquirePackage('CRM Services', 'Custom CRM Implementation')}
+            onOpenConsultation={() =>
+              handleEnquirePackage('CRM Services', 'CRM Live Demo Request', {
+                billingPreference: 'Monthly',
+                setupFee: '₹15,000',
+              })
+            }
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 

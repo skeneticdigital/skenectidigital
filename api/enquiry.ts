@@ -3,10 +3,15 @@ import nodemailer from 'nodemailer';
 
 export interface EnquiryPayload {
   name?: string;
+  businessName?: string;
   phone?: string;
   email?: string;
   service?: string;
   packageName?: string;
+  billingPreference?: string;
+  setupFee?: string;
+  subscriptionAmount?: string;
+  usersCount?: string;
   message?: string;
   source?: string;
   /** Optional honeypot field — bots fill this, humans leave it blank */
@@ -45,20 +50,30 @@ export function validateEnquiry(payload: EnquiryPayload): {
   valid: boolean;
   data?: {
     name: string;
+    businessName: string;
     phone: string;
     email: string;
     service: string;
     packageName: string;
+    billingPreference: string;
+    setupFee: string;
+    subscriptionAmount: string;
+    usersCount: string;
     message: string;
     source: string;
   };
   fieldErrors?: Record<string, string>;
 } {
   const name = cleanString(payload.name, 120);
+  const businessName = cleanString(payload.businessName, 160);
   const phone = cleanString(payload.phone, 30);
   const email = cleanString(payload.email, 160);
   const service = cleanString(payload.service, 160) || 'General Consultation';
   const packageName = cleanString(payload.packageName, 200) || 'Not specified';
+  const billingPreference = cleanString(payload.billingPreference, 40);
+  const setupFee = cleanString(payload.setupFee, 40);
+  const subscriptionAmount = cleanString(payload.subscriptionAmount, 60);
+  const usersCount = cleanString(payload.usersCount, 60);
   const message = cleanString(payload.message, 3000);
   const source = cleanString(payload.source, 120) || 'Website Enquiry Form';
 
@@ -91,7 +106,20 @@ export function validateEnquiry(payload: EnquiryPayload): {
 
   return {
     valid: true,
-    data: { name, phone, email, service, packageName, message, source },
+    data: {
+      name,
+      businessName,
+      phone,
+      email,
+      service,
+      packageName,
+      billingPreference,
+      setupFee,
+      subscriptionAmount,
+      usersCount,
+      message,
+      source,
+    },
   };
 }
 
@@ -140,7 +168,20 @@ export async function processEnquiry(payload: EnquiryPayload): Promise<EnquiryRe
     };
   }
 
-  const { name, phone, email, service, packageName, message, source } = validation.data;
+  const {
+    name,
+    businessName,
+    phone,
+    email,
+    service,
+    packageName,
+    billingPreference,
+    setupFee,
+    subscriptionAmount,
+    usersCount,
+    message,
+    source,
+  } = validation.data;
   const submittedAt = new Date().toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
     dateStyle: 'medium',
@@ -150,7 +191,15 @@ export async function processEnquiry(payload: EnquiryPayload): Promise<EnquiryRe
   const phoneClean = phone.replace(/[^\d+]/g, '');
   const subjectLine = `[Skenetic Digital Enquiry] ${service}${
     packageName && packageName !== 'Not specified' ? ` – ${packageName}` : ''
-  } (${name})`;
+  }${billingPreference ? ` (${billingPreference})` : ''} – ${name}`;
+
+  const extraTextLines = [
+    businessName ? `Business Name       : ${businessName}` : null,
+    billingPreference ? `Billing Preference  : ${billingPreference}` : null,
+    setupFee ? `One-Time Setup Fee  : ${setupFee}` : null,
+    subscriptionAmount ? `Subscription Amount : ${subscriptionAmount}` : null,
+    usersCount ? `Number of Users     : ${usersCount}` : null,
+  ].filter(Boolean) as string[];
 
   const textBody = [
     'New Website Enquiry – Skenetic Digital',
@@ -158,11 +207,12 @@ export async function processEnquiry(payload: EnquiryPayload): Promise<EnquiryRe
     `Submitted At : ${submittedAt} IST`,
     `Source       : ${source}`,
     '',
-    `Customer Name    : ${name}`,
-    `Phone Number     : ${phone}`,
-    `Email Address    : ${email}`,
-    `Selected Service : ${service}`,
-    `Selected Package : ${packageName}`,
+    `Customer Name       : ${name}`,
+    `Phone Number        : ${phone}`,
+    `Email Address       : ${email}`,
+    `Selected Service    : ${service}`,
+    `Selected Package    : ${packageName}`,
+    ...extraTextLines,
     '',
     'Message / Requirements:',
     message,
@@ -170,6 +220,24 @@ export async function processEnquiry(payload: EnquiryPayload): Promise<EnquiryRe
     '---',
     'Sent from https://skeneticdigital.com',
   ].join('\n');
+
+  const optionalHtmlRows = [
+    businessName
+      ? `<tr><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #475569;">Business Name</td><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #0f172a;">${escapeHtml(businessName)}</td></tr>`
+      : '',
+    billingPreference
+      ? `<tr><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #475569;">Billing Preference</td><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">${escapeHtml(billingPreference)}</td></tr>`
+      : '',
+    setupFee
+      ? `<tr><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #475569;">One-Time Setup Fee</td><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">${escapeHtml(setupFee)}</td></tr>`
+      : '',
+    subscriptionAmount
+      ? `<tr><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #475569;">Subscription Amount</td><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #1d4ed8;">${escapeHtml(subscriptionAmount)}</td></tr>`
+      : '',
+    usersCount
+      ? `<tr><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #475569;">Number of Users</td><td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #0f172a;">${escapeHtml(usersCount)}</td></tr>`
+      : '',
+  ].join('');
 
   const htmlBody = `
     <div style="font-family: Arial, Helvetica, sans-serif; max-width: 640px; margin: 0 auto; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
@@ -203,6 +271,7 @@ export async function processEnquiry(payload: EnquiryPayload): Promise<EnquiryRe
             <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #475569;">Selected Package</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #1d4ed8;">${escapeHtml(packageName)}</td>
           </tr>
+          ${optionalHtmlRows}
         </table>
         <div style="margin-top: 20px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
           <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">Message / Requirements</p>

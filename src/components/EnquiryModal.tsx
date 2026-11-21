@@ -2,11 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { X, Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from './BrandIcons';
 import { COMPANY_DETAILS } from '../data/companyData';
-import { SERVICE_PACKAGE_OPTIONS, buildWhatsAppEnquiryUrl } from '../data/pricingData';
+import {
+  CRM_PACKAGES,
+  SERVICE_PACKAGE_OPTIONS,
+  buildWhatsAppEnquiryUrl,
+} from '../data/pricingData';
 
 export interface EnquiryContext {
   service: string;
   packageName?: string;
+  billingPreference?: 'Monthly' | 'Annual';
+  setupFee?: string;
+  subscriptionAmount?: string;
+  usersCount?: string;
 }
 
 interface EnquiryModalProps {
@@ -16,12 +24,36 @@ interface EnquiryModalProps {
 
 const SERVICE_NAMES = Object.keys(SERVICE_PACKAGE_OPTIONS);
 
+function getCrmPricingMeta(packageName: string, billing: 'Monthly' | 'Annual') {
+  const lower = packageName.toLowerCase();
+  const matched =
+    CRM_PACKAGES.find((p) => lower.includes(p.id)) ||
+    CRM_PACKAGES.find((p) => lower.includes(p.name.toLowerCase()));
+
+  if (!matched) {
+    return {
+      setupFee: '₹15,000',
+      subscriptionAmount: billing === 'Annual' ? 'Annual Plan (TBD)' : 'Monthly Plan (TBD)',
+      defaultUsers: 'Up to 10 Users',
+    };
+  }
+
+  return {
+    setupFee: matched.setupFee,
+    subscriptionAmount: billing === 'Annual' ? matched.annualPrice : matched.monthlyPrice,
+    defaultUsers: matched.defaultUsers,
+  };
+}
+
 export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) => {
   const [name, setName] = useState('');
+  const [businessName, setBusinessName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState('Website Development');
   const [packageName, setPackageName] = useState('');
+  const [billingPreference, setBillingPreference] = useState<'Monthly' | 'Annual'>('Monthly');
+  const [usersCount, setUsersCount] = useState('Up to 10 Users');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
 
@@ -29,6 +61,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const isCrm = service === 'CRM Services';
 
   // Sync form when modal opens with a new enquiry context
   useEffect(() => {
@@ -42,8 +76,16 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
         ? enquiry.packageName
         : availablePackages[0] || '';
 
+    const initialBilling = enquiry.billingPreference || 'Monthly';
     setService(matchedService);
     setPackageName(defaultPkg);
+    setBillingPreference(initialBilling);
+
+    if (matchedService === 'CRM Services') {
+      const meta = getCrmPricingMeta(defaultPkg, initialBilling);
+      setUsersCount(enquiry.usersCount || meta.defaultUsers);
+    }
+
     setErrors({});
     setServerError(null);
     setIsSubmitted(false);
@@ -69,17 +111,35 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
   const hasCustomSelectedPackage =
     Boolean(packageName) && !packageOptions.includes(packageName);
 
+  const crmMeta = isCrm ? getCrmPricingMeta(packageName, billingPreference) : null;
+
   const handleServiceChange = (newService: string) => {
     setService(newService);
     const nextPackages = SERVICE_PACKAGE_OPTIONS[newService] || [];
-    setPackageName(nextPackages[0] || '');
+    const nextPkg = nextPackages[0] || '';
+    setPackageName(nextPkg);
+    if (newService === 'CRM Services') {
+      const meta = getCrmPricingMeta(nextPkg, billingPreference);
+      setUsersCount(meta.defaultUsers);
+    }
     if (errors.service) setErrors((prev) => ({ ...prev, service: '' }));
+  };
+
+  const handlePackageChange = (nextPkg: string) => {
+    setPackageName(nextPkg);
+    if (isCrm) {
+      const meta = getCrmPricingMeta(nextPkg, billingPreference);
+      setUsersCount(meta.defaultUsers);
+    }
   };
 
   const validate = (): boolean => {
     const nextErrors: Record<string, string> = {};
     if (!name.trim() || name.trim().length < 2) {
       nextErrors.name = 'Please enter your full name (at least 2 characters).';
+    }
+    if (isCrm && (!businessName.trim() || businessName.trim().length < 2)) {
+      nextErrors.businessName = 'Please enter your business or company name.';
     }
     const digits = phone.replace(/\D/g, '');
     if (!phone.trim() || digits.length < 8 || digits.length > 15) {
@@ -110,12 +170,17 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          businessName: isCrm ? businessName.trim() : undefined,
           phone: phone.trim(),
           email: email.trim(),
           service,
           packageName,
+          billingPreference: isCrm ? billingPreference : undefined,
+          setupFee: isCrm && crmMeta ? crmMeta.setupFee : undefined,
+          subscriptionAmount: isCrm && crmMeta ? crmMeta.subscriptionAmount : undefined,
+          usersCount: isCrm ? usersCount : undefined,
           message: message.trim(),
-          source: 'Package Enquiry Modal',
+          source: isCrm ? 'CRM Services Pricing Modal' : 'Package Enquiry Modal',
           website: honeypot,
         }),
       });
@@ -149,13 +214,19 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
 
   const whatsappUrl = buildWhatsAppEnquiryUrl(service, packageName, {
     name: name.trim() || undefined,
+    businessName: isCrm && businessName.trim() ? businessName.trim() : undefined,
     phone: phone.trim() || undefined,
     email: email.trim() || undefined,
+    billingPreference: isCrm ? billingPreference : undefined,
+    setupFee: isCrm && crmMeta ? crmMeta.setupFee : undefined,
+    subscriptionAmount: isCrm && crmMeta ? crmMeta.subscriptionAmount : undefined,
+    usersCount: isCrm ? usersCount : undefined,
     message: message.trim() || undefined,
   });
 
   const handleResetAndClose = () => {
     setName('');
+    setBusinessName('');
     setPhone('');
     setEmail('');
     setMessage('');
@@ -181,14 +252,15 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1">
               <Sparkles size={13} />
-              <span>Service &amp; Package Enquiry</span>
+              <span>{isCrm ? 'CRM Plan Enquiry' : 'Service & Package Enquiry'}</span>
             </div>
             <h3 id="enquiry-modal-title" className="font-display font-bold text-xl sm:text-2xl">
-              Get Started with Skenetic Digital
+              {isCrm ? 'Get Started with Skenetic CRM' : 'Get Started with Skenetic Digital'}
             </h3>
             {packageName && (
               <p className="text-xs sm:text-sm text-blue-100 mt-1">
                 Selected: <span className="font-semibold text-white">{service}</span> — {packageName}
+                {isCrm ? ` (${billingPreference})` : ''}
               </p>
             )}
           </div>
@@ -252,6 +324,24 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
                 aria-hidden="true"
               />
 
+              {/* CRM Live Pricing Summary Banner */}
+              {isCrm && crmMeta && (
+                <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                  <div>
+                    <span className="text-slate-500 block">One-Time Setup Fee</span>
+                    <span className="font-bold text-slate-900 text-sm">{crmMeta.setupFee}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">Billing Preference</span>
+                    <span className="font-bold text-blue-700 text-sm">{billingPreference}</span>
+                  </div>
+                  <div className="col-span-2 sm:col-span-1">
+                    <span className="text-slate-500 block">Subscription</span>
+                    <span className="font-bold text-blue-700 text-sm">{crmMeta.subscriptionAmount}</span>
+                  </div>
+                </div>
+              )}
+
               {serverError && (
                 <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-start gap-2.5">
                   <AlertCircle size={17} className="shrink-0 mt-0.5 text-rose-600" />
@@ -261,31 +351,62 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
                 </div>
               )}
 
-              {/* Name */}
-              <div>
-                <label htmlFor="modal-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Customer Name <span className="text-blue-600">*</span>
-                </label>
-                <input
-                  id="modal-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (errors.name) setErrors((p) => ({ ...p, name: '' }));
-                  }}
-                  placeholder="Enter your full name"
-                  className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
-                    errors.name
-                      ? 'border-rose-400 focus:ring-rose-200 bg-rose-50'
-                      : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200 focus:bg-white'
-                  }`}
-                />
-                {errors.name && (
-                  <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                    <AlertCircle size={13} />
-                    {errors.name}
-                  </p>
+              {/* Name & Business Name (for CRM) */}
+              <div className={isCrm ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : ''}>
+                <div>
+                  <label htmlFor="modal-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Customer Name <span className="text-blue-600">*</span>
+                  </label>
+                  <input
+                    id="modal-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (errors.name) setErrors((p) => ({ ...p, name: '' }));
+                    }}
+                    placeholder="Enter your full name"
+                    className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
+                      errors.name
+                        ? 'border-rose-400 focus:ring-rose-200 bg-rose-50'
+                        : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200 focus:bg-white'
+                    }`}
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                      <AlertCircle size={13} />
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                {isCrm && (
+                  <div>
+                    <label htmlFor="modal-business" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Business Name <span className="text-blue-600">*</span>
+                    </label>
+                    <input
+                      id="modal-business"
+                      type="text"
+                      value={businessName}
+                      onChange={(e) => {
+                        setBusinessName(e.target.value);
+                        if (errors.businessName) setErrors((p) => ({ ...p, businessName: '' }));
+                      }}
+                      placeholder="Your company / firm name"
+                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
+                        errors.businessName
+                          ? 'border-rose-400 focus:ring-rose-200 bg-rose-50'
+                          : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200 focus:bg-white'
+                      }`}
+                    />
+                    {errors.businessName && (
+                      <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                        <AlertCircle size={13} />
+                        {errors.businessName}
+                      </p>
+                    )}
+                  </div>
                 )}
               </div>
 
@@ -368,12 +489,12 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
 
                 <div>
                   <label htmlFor="modal-package" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Selected Package
+                    {isCrm ? 'Selected CRM Package' : 'Selected Package'}
                   </label>
                   <select
                     id="modal-package"
                     value={packageName}
-                    onChange={(e) => setPackageName(e.target.value)}
+                    onChange={(e) => handlePackageChange(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all cursor-pointer"
                   >
                     {hasCustomSelectedPackage && (
@@ -388,10 +509,48 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
                 </div>
               </div>
 
-              {/* Message */}
+              {/* CRM-Specific: Billing Preference & Number of Users */}
+              {isCrm && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="modal-billing" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Billing Preference
+                    </label>
+                    <select
+                      id="modal-billing"
+                      value={billingPreference}
+                      onChange={(e) => setBillingPreference(e.target.value as 'Monthly' | 'Annual')}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all cursor-pointer"
+                    >
+                      <option value="Monthly">Monthly Subscription</option>
+                      <option value="Annual">Annual Subscription</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="modal-users" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Number of Users
+                    </label>
+                    <select
+                      id="modal-users"
+                      value={usersCount}
+                      onChange={(e) => setUsersCount(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all cursor-pointer"
+                    >
+                      <option value="Up to 3 Users">Up to 3 Users (Starter)</option>
+                      <option value="Up to 10 Users">Up to 10 Users (Growth)</option>
+                      <option value="Up to 25 Users">Up to 25 Users (Enterprise)</option>
+                      <option value="25+ Users (Add-on Users)">25+ Users (Add-on at ₹500/user/mo)</option>
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {/* Message / Additional Requirements */}
               <div>
                 <label htmlFor="modal-message" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Message / Requirements <span className="text-blue-600">*</span>
+                  {isCrm ? 'Additional Requirements' : 'Message / Requirements'}{' '}
+                  <span className="text-blue-600">*</span>
                 </label>
                 <textarea
                   id="modal-message"
@@ -401,7 +560,11 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
                     setMessage(e.target.value);
                     if (errors.message) setErrors((p) => ({ ...p, message: '' }));
                   }}
-                  placeholder="Share your business type, goals, preferred timeline, or any specific features needed..."
+                  placeholder={
+                    isCrm
+                      ? 'Share your workflow, lead sources, WhatsApp/email integration needs, or preferred demo slot...'
+                      : 'Share your business type, goals, preferred timeline, or any specific features needed...'
+                  }
                   className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all resize-y ${
                     errors.message
                       ? 'border-rose-400 focus:ring-rose-200 bg-rose-50'

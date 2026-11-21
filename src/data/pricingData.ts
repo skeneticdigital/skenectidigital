@@ -70,21 +70,59 @@ export interface AppDevPackage {
   features: string[];
 }
 
+export interface CrmPackage {
+  id: 'starter' | 'growth' | 'enterprise';
+  name: string;
+  userLimit: string;
+  defaultUsers: string;
+  setupFee: string;
+  monthlyPrice: string;
+  annualPrice: string;
+  badge?: string;
+  recommended?: boolean;
+  isEnterprise?: boolean;
+  buttonLabel: string;
+  features: string[];
+}
+
 export const WHATSAPP_NUMBER = '919080917850';
 
 export function buildWhatsAppEnquiryUrl(
   service: string,
   packageName?: string,
-  customerDetails?: { name?: string; phone?: string; email?: string; message?: string }
+  customerDetails?: {
+    name?: string;
+    businessName?: string;
+    phone?: string;
+    email?: string;
+    billingPreference?: string;
+    setupFee?: string;
+    subscriptionAmount?: string;
+    usersCount?: string;
+    message?: string;
+  }
 ): string {
   const lines = [
     'Hello Skenetic Digital!',
     packageName
-      ? `I am interested in the *${service}* – *${packageName}* package.`
+      ? `I am interested in *${service}* – *${packageName}*.`
       : `I would like to enquire about *${service}*.`,
   ];
 
+  if (customerDetails?.billingPreference) {
+    lines.push(`Billing Preference: ${customerDetails.billingPreference}`);
+  }
+  if (customerDetails?.setupFee) {
+    lines.push(`One-Time Setup Fee: ${customerDetails.setupFee}`);
+  }
+  if (customerDetails?.subscriptionAmount) {
+    lines.push(`Subscription Amount: ${customerDetails.subscriptionAmount}`);
+  }
+  if (customerDetails?.usersCount) {
+    lines.push(`Number of Users: ${customerDetails.usersCount}`);
+  }
   if (customerDetails?.name) lines.push(`Name: ${customerDetails.name}`);
+  if (customerDetails?.businessName) lines.push(`Business Name: ${customerDetails.businessName}`);
   if (customerDetails?.phone) lines.push(`Phone: ${customerDetails.phone}`);
   if (customerDetails?.email) lines.push(`Email: ${customerDetails.email}`);
   if (customerDetails?.message) lines.push(`Requirements: ${customerDetails.message}`);
@@ -459,6 +497,117 @@ export const APP_DEV_PACKAGES: AppDevPackage[] = [
   },
 ];
 
+export const CRM_PACKAGES: CrmPackage[] = [
+  {
+    id: 'starter',
+    name: 'Starter Plan',
+    userLimit: 'Up to 3 Users',
+    defaultUsers: 'Up to 3 Users',
+    setupFee: '₹15,000',
+    monthlyPrice: '₹1,000/month',
+    annualPrice: '₹12,000/year',
+    buttonLabel: 'Choose Starter Plan',
+    features: [
+      'Lead and Contact Management',
+      'Follow-up Reminders and Alerts',
+      'Basic Email Sync',
+      'Standard Reports',
+      'Email and Phone Support',
+    ],
+  },
+  {
+    id: 'growth',
+    name: 'Growth Plan',
+    userLimit: 'Up to 10 Users',
+    defaultUsers: 'Up to 10 Users',
+    setupFee: '₹15,000',
+    monthlyPrice: '₹2,500/month',
+    annualPrice: '₹30,000/year',
+    badge: 'Recommended',
+    recommended: true,
+    buttonLabel: 'Choose Growth Plan',
+    features: [
+      'Lead and Contact Management',
+      'Follow-up Reminders and Alerts',
+      'Email Integration',
+      'WhatsApp Templates',
+      'Advanced Analytics',
+      'Email and WhatsApp Integration',
+      'Priority Support',
+    ],
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise Plan',
+    userLimit: 'Up to 25 Users',
+    defaultUsers: 'Up to 25 Users',
+    setupFee: '₹15,000',
+    monthlyPrice: '₹5,000/month',
+    annualPrice: '₹60,000/year',
+    badge: 'Full Omnichannel',
+    isEnterprise: true,
+    buttonLabel: 'Choose Enterprise Plan',
+    features: [
+      'Lead and Contact Management',
+      'Follow-up Reminders and Alerts',
+      'Full Omnichannel Automation',
+      'Email and WhatsApp Integration',
+      'Custom Dashboards',
+      'Advanced Analytics',
+      'Dedicated Account Manager',
+    ],
+  },
+];
+
+export const CRM_COMPARISON_ROWS = [
+  { feature: 'User Limit', starter: 'Up to 3', growth: 'Up to 10', enterprise: 'Up to 25' },
+  { feature: 'One-Time Setup', starter: '₹15,000', growth: '₹15,000', enterprise: '₹15,000' },
+  { feature: 'Monthly Plan', starter: '₹1,000', growth: '₹2,500', enterprise: '₹5,000' },
+  { feature: 'Annual Plan', starter: '₹12,000', growth: '₹30,000', enterprise: '₹60,000' },
+  { feature: 'Lead Management', starter: 'Included', growth: 'Included', enterprise: 'Included' },
+  { feature: 'Follow-up Reminders', starter: 'Included', growth: 'Included', enterprise: 'Included' },
+  { feature: 'Email Integration', starter: 'Basic Email Sync', growth: 'Email Integration', enterprise: 'Full Omnichannel' },
+  { feature: 'WhatsApp Integration', starter: 'Not Included', growth: 'WhatsApp Templates', enterprise: 'Full Omnichannel' },
+  { feature: 'Reports', starter: 'Standard Reports', growth: 'Advanced Analytics', enterprise: 'Custom Dashboards' },
+  { feature: 'Support', starter: 'Email & Phone', growth: 'Priority Support', enterprise: 'Dedicated Account Manager' },
+];
+
+export const CRM_SETUP_INCLUDES = [
+  {
+    title: 'Custom CRM Configuration',
+    description:
+      'Customize CRM fields, site enquiry pipelines, and modules to match your specific business workflow and sales stages.',
+  },
+  {
+    title: 'Data Import',
+    description:
+      'Import existing client, contractor, and lead contact information seamlessly from Excel and CSV files.',
+  },
+  {
+    title: 'Team Onboarding and Training',
+    description:
+      'Provide two live training sessions for the business owner and staff to understand and use the CRM system effectively.',
+  },
+];
+
+export const CRM_TERMS = [
+  {
+    title: 'Payment Terms',
+    description:
+      '100% of the one-time setup fee (₹15,000) plus the selected subscription plan must be paid in advance to begin the setup process.',
+  },
+  {
+    title: 'Additional Users',
+    description:
+      'Additional users can be added anytime at ₹500 per user per month.',
+  },
+  {
+    title: 'Delivery Timeline',
+    description:
+      'Complete CRM setup, configuration, and handover within 5–7 working days.',
+  },
+];
+
 export const SERVICE_PACKAGE_OPTIONS: Record<string, string[]> = {
   'Website Development': [
     'Landing Page Website (₹10,000)',
@@ -505,9 +654,10 @@ export const SERVICE_PACKAGE_OPTIONS: Record<string, string[]> = {
     'Automation & Dashboard Solution',
   ],
   'CRM Services': [
-    'Custom CRM Implementation',
-    'Lead & Sales Pipeline Automation',
-    'CRM Integration & Support',
+    'Starter Plan (Up to 3 Users)',
+    'Growth Plan (Up to 10 Users)',
+    'Enterprise Plan (Up to 25 Users)',
+    'CRM Live Demo Request',
   ],
   'Retail POS Software': [
     'Single Store Retail POS',
