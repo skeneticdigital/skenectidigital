@@ -15,6 +15,7 @@ import { SoftwareDevPage } from './pages/SoftwareDevPage';
 import { CrmServicesPage } from './pages/CrmServicesPage';
 import { WebsiteMaintenancePage } from './pages/WebsiteMaintenancePage';
 import { ServiceModal } from './components/ServiceModal';
+import { EnquiryModal, EnquiryContext } from './components/EnquiryModal';
 import { ServiceItem, SERVICES_DATA } from './data/companyData';
 import { FloatingContact } from './components/FloatingContact';
 
@@ -36,6 +37,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [contactSubject, setContactSubject] = useState<string>('Website Development');
+  const [activeEnquiry, setActiveEnquiry] = useState<EnquiryContext | null>(null);
 
   // Sync state with URL hash
   useEffect(() => {
@@ -71,9 +73,12 @@ export default function App() {
     handleNavigate('contact');
   };
 
+  const handleEnquirePackage = (service: string, packageName?: string) => {
+    setActiveEnquiry({ service, packageName });
+  };
+
   const handleEnquireService = (serviceTitle: string) => {
-    setContactSubject(serviceTitle);
-    handleNavigate('contact');
+    setActiveEnquiry({ service: serviceTitle });
   };
 
   return (
@@ -105,13 +110,14 @@ export default function App() {
             onNavigate={handleNavigate}
             onSelectService={setSelectedService}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
         {currentPage === 'retail-pos' && (
           <RetailPosPage
             onNavigate={handleNavigate}
-            onOpenConsultation={handleOpenConsultation}
+            onOpenConsultation={() => handleEnquirePackage('Retail POS Software', 'POS Demo Request')}
           />
         )}
 
@@ -119,6 +125,7 @@ export default function App() {
           <SocialMediaAdsPage
             onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
@@ -126,6 +133,7 @@ export default function App() {
           <SeoPage
             onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
@@ -133,6 +141,7 @@ export default function App() {
           <SocialMediaManagementPage
             onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
@@ -140,6 +149,7 @@ export default function App() {
           <WebsiteDevelopmentPage
             onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
@@ -147,20 +157,21 @@ export default function App() {
           <AndroidAppDevPage
             onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
         {currentPage === 'software-development' && (
           <SoftwareDevPage
             onNavigate={handleNavigate}
-            onOpenConsultation={handleOpenConsultation}
+            onOpenConsultation={() => handleEnquirePackage('Software Development', 'Custom Software Development')}
           />
         )}
 
         {currentPage === 'crm-services' && (
           <CrmServicesPage
             onNavigate={handleNavigate}
-            onOpenConsultation={handleOpenConsultation}
+            onOpenConsultation={() => handleEnquirePackage('CRM Services', 'Custom CRM Implementation')}
           />
         )}
 
@@ -168,6 +179,7 @@ export default function App() {
           <WebsiteMaintenancePage
             onNavigate={handleNavigate}
             onOpenConsultation={handleOpenConsultation}
+            onEnquirePackage={handleEnquirePackage}
           />
         )}
 
@@ -193,6 +205,11 @@ export default function App() {
           onEnquire={handleEnquireService}
         />
       )}
+
+      <EnquiryModal
+        enquiry={activeEnquiry}
+        onClose={() => setActiveEnquiry(null)}
+      />
     </div>
   );
 }

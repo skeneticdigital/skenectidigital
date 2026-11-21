@@ -16,25 +16,50 @@ interface ServicesPageProps {
   onNavigate: (page: string) => void;
   onSelectService: (service: ServiceItem) => void;
   onOpenConsultation: () => void;
+  onEnquirePackage?: (service: string, packageName?: string) => void;
 }
+
+const SERVICE_PAGE_MAP: Record<string, string> = {
+  'website-development': 'website-development',
+  'android-app-development': 'android-app-development',
+  'software-development': 'software-development',
+  'crm-services': 'crm-services',
+  'website-maintenance': 'website-maintenance',
+  'social-media-ads': 'social-media-ads',
+  'seo': 'seo',
+  'social-media-management': 'social-media-management',
+  'retail-pos-software': 'retail-pos',
+};
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({
   onNavigate,
   onSelectService,
   onOpenConsultation,
+  onEnquirePackage,
 }) => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'it' | 'marketing' | 'product'>('all');
+
+  const itCount = SERVICES_DATA.filter((s) => s.category === 'it').length;
+  const marketingCount = SERVICES_DATA.filter((s) => s.category === 'marketing').length;
+  const productCount = SERVICES_DATA.filter((s) => s.category === 'product').length;
 
   const filteredServices = SERVICES_DATA.filter((s) => {
     if (activeCategory === 'all') return true;
     return s.category === activeCategory;
   });
 
+  const handleOpenServicePage = (service: ServiceItem) => {
+    const route = SERVICE_PAGE_MAP[service.id];
+    if (route) {
+      onNavigate(route);
+    } else {
+      onSelectService(service);
+    }
+  };
+
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-white text-slate-900">
-      {/* =========================================================================
-          HERO SECTION
-      ========================================================================= */}
+      {/* HERO SECTION */}
       <section className="relative py-16 lg:py-24 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight">
@@ -48,13 +73,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-2 p-1.5 bg-slate-100 border border-slate-200 rounded-2xl shadow-sm">
             {[
               { key: 'all', label: `All Offerings (${SERVICES_DATA.length})` },
-              { key: 'it', label: 'IT Services (5)' },
-              { key: 'marketing', label: 'Digital Marketing (4)' },
-              { key: 'product', label: 'Retail Products (1)' },
+              { key: 'it', label: `IT Services (${itCount})` },
+              { key: 'marketing', label: `Digital Marketing (${marketingCount})` },
+              { key: 'product', label: `Retail Products (${productCount})` },
             ].map((tab) => (
               <button
                 key={tab.key}
-                onClick={() => setActiveCategory(tab.key as any)}
+                onClick={() => setActiveCategory(tab.key as 'all' | 'it' | 'marketing' | 'product')}
                 className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeCategory === tab.key
                     ? 'bg-white text-blue-600 shadow-sm border border-slate-200'
@@ -68,9 +93,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         </div>
       </section>
 
-      {/* =========================================================================
-          SERVICES LISTING
-      ========================================================================= */}
+      {/* SERVICES LISTING */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex items-center justify-between">
@@ -111,9 +134,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-6 group-hover:text-blue-600 transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs font-semibold text-blue-600 mt-1">
-                    {service.subtitle}
-                  </p>
+                  <p className="text-xs font-semibold text-blue-600 mt-1">{service.subtitle}</p>
                   <p className="mt-3 text-sm text-slate-600 leading-relaxed font-normal">
                     {service.shortDescription}
                   </p>
@@ -130,15 +151,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
                 <div className="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between">
                   <button
-                    onClick={() => onSelectService(service)}
+                    onClick={() => handleOpenServicePage(service)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
                   >
-                    <span>View Specifications</span>
+                    <span>Explore Service &amp; Plans</span>
                     <ChevronRight size={15} />
                   </button>
 
                   <button
-                    onClick={onOpenConsultation}
+                    onClick={() =>
+                      onEnquirePackage
+                        ? onEnquirePackage(
+                            service.id === 'website-maintenance'
+                              ? 'Website Maintenance (AMC)'
+                              : service.title
+                          )
+                        : onOpenConsultation()
+                    }
                     className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors cursor-pointer"
                   >
                     Enquire
@@ -150,9 +179,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         </div>
       </section>
 
-      {/* =========================================================================
-          DIGITAL ECOSYSTEM SHOWCASE
-      ========================================================================= */}
+      {/* DIGITAL ECOSYSTEM SHOWCASE */}
       <section className="py-20 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-12 shadow-sm">
@@ -193,9 +220,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         </div>
       </section>
 
-      {/* =========================================================================
-          CONSULTATION CTA
-      ========================================================================= */}
+      {/* CONSULTATION CTA */}
       <section className="py-20 bg-white border-t border-slate-200 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">

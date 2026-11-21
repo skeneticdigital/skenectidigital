@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Mail,
   Phone,
@@ -6,31 +6,62 @@ import {
   Send,
   CheckCircle2,
   AlertCircle,
-  ArrowRight,
+  Loader2,
 } from 'lucide-react';
-import { FacebookIcon, InstagramIcon, LinkedInIcon } from '../components/BrandIcons';
-import { COMPANY_DETAILS, SERVICES_DATA } from '../data/companyData';
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+} from '../components/BrandIcons';
+import { COMPANY_DETAILS } from '../data/companyData';
+import {
+  SERVICE_PACKAGE_OPTIONS,
+  buildWhatsAppEnquiryUrl,
+} from '../data/pricingData';
 
 interface ContactPageProps {
   initialSubject?: string;
   onNavigate: (page: string) => void;
 }
 
-export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavigate }) => {
+const SERVICE_LIST = Object.keys(SERVICE_PACKAGE_OPTIONS);
+
+export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
+  const defaultService =
+    initialSubject && SERVICE_LIST.includes(initialSubject)
+      ? initialSubject
+      : 'Website Development';
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phone: '',
-    subject: initialSubject || 'Website Development',
+    service: defaultService,
+    packageName: SERVICE_PACKAGE_OPTIONS[defaultService]?.[0] || '',
     message: '',
+    website: '',
   });
 
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  useEffect(() => {
+    if (initialSubject && SERVICE_LIST.includes(initialSubject)) {
+      setFormData((prev) => ({
+        ...prev,
+        service: initialSubject,
+        packageName: SERVICE_PACKAGE_OPTIONS[initialSubject]?.[0] || '',
+      }));
+    }
+  }, [initialSubject]);
+
+  const availablePackages = SERVICE_PACKAGE_OPTIONS[formData.service] || [];
+
   const validate = () => {
-    const errs: { [key: string]: string } = {};
+    const errs: Record<string, string> = {};
 
     if (!formData.fullName.trim()) {
       errs.fullName = 'Please enter your full name.';
@@ -44,10 +75,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
       errs.email = 'Please provide a valid email address.';
     }
 
+    const digits = formData.phone.trim().replace(/\D/g, '');
     if (!formData.phone.trim()) {
       errs.phone = 'Please enter your phone number.';
-    } else if (formData.phone.trim().replace(/\D/g, '').length < 8) {
-      errs.phone = 'Please enter a valid phone number with area/country code.';
+    } else if (digits.length < 8 || digits.length > 15) {
+      errs.phone = 'Please enter a valid phone number (8 to 15 digits).';
     }
 
     if (!formData.message.trim()) {
@@ -60,47 +92,111 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setServerError(null);
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          service: formData.service,
+          packageName: formData.packageName,
+          message: formData.message.trim(),
+          source: 'Contact Us Page',
+          website: formData.website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        fieldErrors?: Record<string, string>;
+      };
+
+      if (!response.ok || !data.ok) {
+        if (data.fieldErrors) {
+          setErrors((prev) => ({
+            ...prev,
+            fullName: data.fieldErrors?.name || prev.fullName,
+            email: data.fieldErrors?.email || prev.email,
+            phone: data.fieldErrors?.phone || prev.phone,
+            message: data.fieldErrors?.message || prev.message,
+          }));
+        }
+        setServerError(
+          data.error ||
+            'Unable to send your message right now. Please try again or reach us directly on WhatsApp.'
+        );
+        return;
+      }
+
       setIsSubmitted(true);
-      setFormData({ fullName: '', email: '', phone: '', subject: 'Website Development', message: '' });
-    }, 800);
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        service: 'Website Development',
+        packageName: SERVICE_PACKAGE_OPTIONS['Website Development']?.[0] || '',
+        message: '',
+        website: '',
+      });
+    } catch {
+      setServerError(
+        'Network error while sending your message. Please check your connection or enquire directly via WhatsApp.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === 'service') {
+      const nextPackages = SERVICE_PACKAGE_OPTIONS[value] || [];
+      setFormData((prev) => ({
+        ...prev,
+        service: value,
+        packageName: nextPackages[0] || '',
+      }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
   };
 
+  const whatsappUrl = buildWhatsAppEnquiryUrl(formData.service, formData.packageName, {
+    name: formData.fullName.trim() || undefined,
+    phone: formData.phone.trim() || undefined,
+    email: formData.email.trim() || undefined,
+    message: formData.message.trim() || undefined,
+  });
+
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-white text-slate-900">
-      {/* =========================================================================
-          HERO BANNER
-      ========================================================================= */}
+      {/* HERO BANNER */}
       <section className="relative py-16 lg:py-20 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight">
             Level Up Your Business — Talk to Our Tech Team Today
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal">
-            Start the conversation — together, we build the future. Reach out for new project inquiries, technical consultations, or POS billing software demos.
+            Start the conversation — together, we build the future. Reach out for website packages, AMC plans, SEO, digital marketing, mobile apps, or Retail POS demos.
           </p>
         </div>
       </section>
 
-      {/* =========================================================================
-          CONTACT INFORMATION & FORM GRID
-      ========================================================================= */}
+      {/* CONTACT INFORMATION & FORM GRID */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -125,11 +221,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                     <Phone size={22} />
                   </div>
                   <div>
-                    <h3 className="font-display font-semibold text-slate-900 text-base">Direct Phone Support</h3>
+                    <h3 className="font-display font-semibold text-slate-900 text-base">
+                      Direct Phone Support
+                    </h3>
                     <p className="text-xs text-slate-500 mt-0.5">Mon–Sat, 9:00 AM – 7:00 PM IST</p>
                     <div className="mt-3 flex flex-col gap-1.5">
                       {COMPANY_DETAILS.phones.map((phone, idx) => (
-                        <a key={idx} href={`tel:${phone.raw}`} className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
+                        <a
+                          key={idx}
+                          href={`tel:${phone.raw}`}
+                          className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+                        >
                           {phone.display}
                         </a>
                       ))}
@@ -145,10 +247,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                     <Mail size={22} />
                   </div>
                   <div>
-                    <h3 className="font-display font-semibold text-slate-900 text-base">Official Email</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">General &amp; Technical Inquiries</p>
+                    <h3 className="font-display font-semibold text-slate-900 text-base">
+                      Official Email
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">General &amp; Package Enquiries</p>
                     <div className="mt-3">
-                      <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors break-all">
+                      <a
+                        href={`mailto:${COMPANY_DETAILS.email}`}
+                        className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors break-all"
+                      >
                         {COMPANY_DETAILS.email}
                       </a>
                     </div>
@@ -163,11 +270,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                     <MapPin size={22} />
                   </div>
                   <div>
-                    <h3 className="font-display font-semibold text-slate-900 text-base">Office Location</h3>
+                    <h3 className="font-display font-semibold text-slate-900 text-base">
+                      Office Location
+                    </h3>
                     <p className="text-xs text-slate-500 mt-0.5">Corporate Office</p>
                     <p className="text-sm text-slate-600 leading-relaxed mt-2 font-normal">
-                      Bhagavathi Bhavanam, 137/24, Mangapuram,<br />
-                      Srivilliputhur, Tamil Nadu 626125, India
+                      137/24 Bhagavathi Bhavanam,
+                      <br />
+                      SBI Opposite,
+                      <br />
+                      Srivilliputtur – 626125.
                     </p>
                   </div>
                 </div>
@@ -175,19 +287,36 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
 
               {/* Social */}
               <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-                <h3 className="font-display font-semibold text-slate-900 text-sm mb-3">Connect on Social Media</h3>
-                <div className="flex items-center gap-3">
-                  <a href={COMPANY_DETAILS.socials.facebook} target="_blank" rel="noreferrer noopener"
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-all shadow-sm">
-                    <FacebookIcon size={15} /><span>Facebook</span>
+                <h3 className="font-display font-semibold text-slate-900 text-sm mb-3">
+                  Connect on Social Media
+                </h3>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={COMPANY_DETAILS.socials.facebook}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition-all shadow-sm"
+                  >
+                    <FacebookIcon size={15} />
+                    <span>Facebook</span>
                   </a>
-                  <a href={COMPANY_DETAILS.socials.instagram} target="_blank" rel="noreferrer noopener"
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-pink-600 hover:border-pink-500 transition-all shadow-sm">
-                    <InstagramIcon size={15} /><span>Instagram</span>
+                  <a
+                    href={COMPANY_DETAILS.socials.instagram}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-[#E1306C] hover:border-[#E1306C] transition-all shadow-sm"
+                  >
+                    <InstagramIcon size={15} />
+                    <span>Instagram</span>
                   </a>
-                  <a href={COMPANY_DETAILS.socials.linkedin} target="_blank" rel="noreferrer noopener"
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-blue-700 hover:border-blue-600 transition-all shadow-sm">
-                    <LinkedInIcon size={15} /><span>LinkedIn</span>
+                  <a
+                    href={COMPANY_DETAILS.socials.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] transition-all shadow-sm"
+                  >
+                    <LinkedInIcon size={15} />
+                    <span>LinkedIn</span>
                   </a>
                 </div>
               </div>
@@ -201,7 +330,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                     Send Us a Message
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                    Fill out the form below and our team will get back to you within 24 hours.
+                    Fill out the form below — enquiries are delivered directly to{' '}
+                    <span className="font-medium text-slate-700">{COMPANY_DETAILS.email}</span>.
                   </p>
                 </div>
 
@@ -214,7 +344,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                       Message Sent Successfully!
                     </h4>
                     <p className="text-sm text-slate-600 mt-2 max-w-md mx-auto leading-relaxed">
-                      Thank you for contacting Skenetic Digital. Our technical team has received your inquiry and will reach out to you shortly via phone or email.
+                      Thank you for contacting Skenetic Digital. Your enquiry has been sent to{' '}
+                      {COMPANY_DETAILS.email}, and our team will reach out to you shortly.
                     </p>
                     <button
                       onClick={() => setIsSubmitted(false)}
@@ -225,14 +356,39 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+                    {/* Honeypot field */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      className="hidden"
+                      aria-hidden="true"
+                    />
+
+                    {serverError && (
+                      <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-start gap-2.5">
+                        <AlertCircle size={18} className="shrink-0 mt-0.5 text-rose-600" />
+                        <span>{serverError}</span>
+                      </div>
+                    )}
+
                     {/* Full Name */}
                     <div>
-                      <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Full Name <span className="text-blue-600">*</span>
+                      <label
+                        htmlFor="fullName"
+                        className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                      >
+                        Customer Name <span className="text-blue-600">*</span>
                       </label>
                       <input
-                        type="text" id="fullName" name="fullName"
-                        value={formData.fullName} onChange={handleChange}
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleChange}
                         placeholder="e.g. Anand Kumar"
                         className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
                           errors.fullName
@@ -242,7 +398,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                       />
                       {errors.fullName && (
                         <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                          <AlertCircle size={13} />{errors.fullName}
+                          <AlertCircle size={13} />
+                          {errors.fullName}
                         </p>
                       )}
                     </div>
@@ -250,33 +407,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                     {/* Email & Phone */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                          Email Address <span className="text-blue-600">*</span>
-                        </label>
-                        <input
-                          type="email" id="email" name="email"
-                          value={formData.email} onChange={handleChange}
-                          placeholder="name@company.com"
-                          className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
-                            errors.email
-                              ? 'border-rose-400 focus:ring-rose-300 bg-rose-50'
-                              : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200 focus:bg-white'
-                          }`}
-                        />
-                        {errors.email && (
-                          <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                            <AlertCircle size={13} />{errors.email}
-                          </p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label
+                          htmlFor="phone"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                        >
                           Phone Number <span className="text-blue-600">*</span>
                         </label>
                         <input
-                          type="tel" id="phone" name="phone"
-                          value={formData.phone} onChange={handleChange}
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
                           placeholder="+91 98765 43210"
                           className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
                             errors.phone
@@ -286,39 +428,102 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                         />
                         {errors.phone && (
                           <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                            <AlertCircle size={13} />{errors.phone}
+                            <AlertCircle size={13} />
+                            {errors.phone}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                        >
+                          Email Address <span className="text-blue-600">*</span>
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="name@company.com"
+                          className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
+                            errors.email
+                              ? 'border-rose-400 focus:ring-rose-300 bg-rose-50'
+                              : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200 focus:bg-white'
+                          }`}
+                        />
+                        {errors.email && (
+                          <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                            <AlertCircle size={13} />
+                            {errors.email}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Subject */}
-                    <div>
-                      <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Subject / Service of Interest
-                      </label>
-                      <select
-                        id="subject" name="subject"
-                        value={formData.subject} onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all cursor-pointer"
-                      >
-                        {SERVICES_DATA.map((s) => (
-                          <option key={s.id} value={s.title}>
-                            {s.title} ({s.category === 'it' ? 'IT' : s.category === 'marketing' ? 'Marketing' : 'Product'})
-                          </option>
-                        ))}
-                        <option value="General Consultation">General Inquiry / Consultation</option>
-                      </select>
+                    {/* Selected Service & Package */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="service"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                        >
+                          Selected Service
+                        </label>
+                        <select
+                          id="service"
+                          name="service"
+                          value={formData.service}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all cursor-pointer"
+                        >
+                          {SERVICE_LIST.map((serviceName) => (
+                            <option key={serviceName} value={serviceName}>
+                              {serviceName}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="packageName"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                        >
+                          Selected Package
+                        </label>
+                        <select
+                          id="packageName"
+                          name="packageName"
+                          value={formData.packageName}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all cursor-pointer"
+                        >
+                          {availablePackages.map((pkg) => (
+                            <option key={pkg} value={pkg}>
+                              {pkg}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
 
                     {/* Message */}
                     <div>
-                      <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Message / Project Scope <span className="text-blue-600">*</span>
+                      <label
+                        htmlFor="message"
+                        className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+                      >
+                        Message / Requirements <span className="text-blue-600">*</span>
                       </label>
                       <textarea
-                        id="message" name="message" rows={4}
-                        value={formData.message} onChange={handleChange}
+                        id="message"
+                        name="message"
+                        rows={4}
+                        value={formData.message}
+                        onChange={handleChange}
                         placeholder="Tell us about your requirements, project timeline, or existing business challenges..."
                         className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all resize-y ${
                           errors.message
@@ -328,27 +533,41 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
                       />
                       {errors.message && (
                         <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
-                          <AlertCircle size={13} />{errors.message}
+                          <AlertCircle size={13} />
+                          {errors.message}
                         </p>
                       )}
                     </div>
 
-                    {/* Submit */}
-                    <div className="pt-2">
+                    {/* Submit & WhatsApp */}
+                    <div className="pt-2 flex flex-col sm:flex-row gap-3">
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-blue-200 transition-all cursor-pointer"
+                        className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-blue-200 transition-all cursor-pointer"
                       >
                         {isSubmitting ? (
-                          <span>Submitting Inquiry...</span>
+                          <>
+                            <Loader2 size={16} className="animate-spin" />
+                            <span>Submitting Inquiry...</span>
+                          </>
                         ) : (
                           <>
-                            <span>Submit Message</span>
+                            <span>Submit Enquiry</span>
                             <Send size={16} />
                           </>
                         )}
                       </button>
+
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md shadow-green-200 transition-all whitespace-nowrap"
+                      >
+                        <WhatsAppIcon size={18} />
+                        <span>WhatsApp Enquiry</span>
+                      </a>
                     </div>
                   </form>
                 )}
@@ -358,9 +577,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
         </div>
       </section>
 
-      {/* =========================================================================
-          GOOGLE MAPS LOCATION
-      ========================================================================= */}
+      {/* GOOGLE MAPS LOCATION */}
       <section className="py-16 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
@@ -368,7 +585,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
               Visit Skenetic Digital in Srivilliputtur
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Bhagavathi Bhavanam, 137/24, Mangapuram, Srivilliputhur, Tamil Nadu 626125
+              137/24 Bhagavathi Bhavanam, SBI Opposite, Srivilliputtur – 626125.
             </p>
           </div>
 

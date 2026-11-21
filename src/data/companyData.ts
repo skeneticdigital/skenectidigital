@@ -27,20 +27,21 @@ export interface FAQItem {
 export const COMPANY_DETAILS = {
   name: 'Skenetic Digital',
   tagline: 'Your Digital Partner in Motion',
-  website: 'www.skeneticdigital.com',
-  websiteUrl: 'https://skeneticdigital.com/',
-  email: 'info@skeneticdigital.com',
+  website: 'https://skeneticdigital.com',
+  websiteUrl: 'https://skeneticdigital.com',
+  email: 'skeneticdigital@gmail.com',
+  whatsapp: '919080917850',
   phones: [
     { display: '+91 9080917850', raw: '+919080917850' },
-    { display: '+91 83002 26818', raw: '+918300226818' },
+    { display: '+91 8124996319', raw: '+918124996319' },
   ],
   address: {
-    line1: 'Bhagavathi Bhavanam, 137/24, Mangapuram',
-    city: 'Srivilliputhur',
+    line1: '137/24 Bhagavathi Bhavanam, SBI Opposite',
+    city: 'Srivilliputtur',
     state: 'Tamil Nadu',
     pincode: '626125',
     country: 'India',
-    full: 'Bhagavathi Bhavanam, 137/24, Mangapuram, Srivilliputhur, Tamil Nadu 626125, India',
+    full: '137/24 Bhagavathi Bhavanam, SBI Opposite, Srivilliputtur – 626125.',
   },
   socials: {
     facebook: 'https://www.facebook.com/skeneticdigital',
@@ -217,26 +218,6 @@ export const SERVICES_DATA: ServiceItem[] = [
     techStack: ['Figma Creatives', 'Social Schedulers', 'Brand Kits', 'Engagement Tools'],
     businessOutcome: 'An active, authoritative social presence that builds trust and keeps your brand top-of-mind.',
   },
-  {
-    id: 'billing-software-development',
-    category: 'marketing',
-    title: 'Billing Software Development',
-    subtitle: 'Automated Invoicing & Transaction Systems',
-    shortDescription:
-      'Custom billing and invoicing software systems engineered to streamline transactions, tax calculations, and cash flow management.',
-    fullDescription:
-      'Streamline your revenue workflows with custom billing software solutions tailored specifically to your business model. Whether you manage recurring subscription billings, retail transactions, GST/tax compliant invoices, or client payment gateways, our billing software eliminates billing errors, speeds up invoicing, and improves cash flow visibility.',
-    iconName: 'Receipt',
-    deliverables: [
-      'Automated Invoicing & PDF Generation',
-      'GST & Tax Compliance Calculations',
-      'Payment Gateway Integration (UPI, Cards, NetBanking)',
-      'Recurring Subscription & Dunning Management',
-      'Financial Reports & Audit-Ready Logs',
-    ],
-    techStack: ['Custom FinTech Engine', 'PostgreSQL', 'Payment Gateways', 'Secure Ledger'],
-    businessOutcome: 'Eliminate invoicing discrepancies, collect payments faster, and ensure effortless compliance.',
-  },
 
   // Flagship Product
   {
@@ -393,7 +374,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What services does Skenetic Digital provide?',
     answer:
-      'We offer a comprehensive range of digital and IT solutions including custom website development, Android app development, custom software engineering, CRM solutions, website maintenance, SEO, social media ads, social media management, billing software development, and retail POS software.',
+      'We offer a comprehensive range of digital and IT solutions including custom website development, Android app development, custom software engineering, CRM solutions, website maintenance (AMC), SEO, social media ads, social media management, and retail POS software.',
   },
   {
     question: 'How long does it take to complete a project?',
@@ -411,8 +392,8 @@ export const FAQ_ITEMS: FAQItem[] = [
       'To kick off a project, we typically review your business goals, target audience, preferred branding or design styles, content/logos (if available), and any specific features you need. Our team guides you step-by-step through the discovery process.',
   },
   {
-    question: 'Can you build custom billing or Point of Sale (POS) software for my shop?',
+    question: 'Can you build custom Point of Sale (POS) software for my retail shop?',
     answer:
-      'Yes, our specialized Retail POS and billing software is tailored for retail outlets, supermarkets, and boutiques with barcode scanning, automated receipt printing, tax calculations, and real-time inventory tracking.',
+      'Yes, our specialized Retail POS software is tailored for retail outlets, supermarkets, and boutiques with barcode scanning, automated receipt printing, tax calculations, and real-time inventory tracking.',
   },
 ];

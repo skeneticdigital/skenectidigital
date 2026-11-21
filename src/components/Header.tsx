@@ -9,18 +9,17 @@ interface HeaderProps {
 }
 
 const IT_SERVICES = [
-  { id: 'website-development',    label: 'Website Development',    icon: <Globe size={15} /> },
-  { id: 'android-app-development', label: 'Android App Dev',       icon: <Smartphone size={15} /> },
-  { id: 'software-development',   label: 'Software Development',   icon: <Code2 size={15} /> },
-  { id: 'crm-services',           label: 'CRM Services',           icon: <Users size={15} /> },
-  { id: 'website-maintenance',    label: 'Website Maintenance',    icon: <ShieldCheck size={15} /> },
+  { id: 'website-development',    label: 'Website Development',     icon: <Globe size={15} /> },
+  { id: 'android-app-development', label: 'Android App Development', icon: <Smartphone size={15} /> },
+  { id: 'software-development',   label: 'Software Development',    icon: <Code2 size={15} /> },
+  { id: 'crm-services',           label: 'CRM Services',            icon: <Users size={15} /> },
+  { id: 'website-maintenance',    label: 'Website Maintenance',     icon: <ShieldCheck size={15} /> },
 ];
 
 const DIGITAL_MARKETING_SERVICES = [
   { id: 'social-media-ads',         label: 'Social Media Ads',        icon: <TrendingUp size={15} /> },
   { id: 'seo',                      label: 'SEO',                     icon: <Search size={15} /> },
   { id: 'social-media-management',  label: 'Social Media Management', icon: <Share2 size={15} /> },
-  { id: 'billing-software-development', label: 'Billing Software',    icon: <Receipt size={15} /> },
 ];
 
 const PRODUCTS = [
@@ -76,7 +75,6 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
       'social-media-ads': 'social-media-ads',
       'seo': 'seo',
       'social-media-management': 'social-media-management',
-      'billing-software-development': 'services',
       'retail-pos-software': 'retail-pos',
     };
     const route = SERVICE_ROUTES[serviceId] || 'services';

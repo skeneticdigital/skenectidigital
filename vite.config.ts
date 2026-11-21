@@ -1,14 +1,29 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import dotenv from 'dotenv';
+import { defineConfig, type Plugin } from 'vite';
+import enquiryHandler from './api/enquiry.ts';
+
+dotenv.config({ quiet: true });
+
+function localApiPlugin(): Plugin {
+  return {
+    name: 'skenetic-local-api',
+    configureServer(server) {
+      server.middlewares.use('/api/enquiry', (req, res) => {
+        void enquiryHandler(req, res);
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), localApiPlugin()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
