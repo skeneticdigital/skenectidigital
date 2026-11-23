@@ -80,11 +80,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             
             {/* Left Hero Content */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-6">
-                <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                <span>Next-Gen Software &amp; Digital Solutions</span>
-              </div>
-
               <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.12]">
                 Custom Software, Web &amp; Mobile Apps Built for{' '}
                 <span className="text-blue-600">Business Growth</span>
@@ -172,8 +167,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-5 order-2 lg:order-1">
               <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-lg">
                 <img
-                  src="/images/about_team_office_1793955936817.jpg"
-                  alt="Skenetic Digital Engineering Team"
+                  src="/images/skenetic-team-office.jpg"
+                  alt="Skenetic Digital Team at Work"
                   className="w-full h-72 sm:h-80 object-cover"
                 />
                 <div className="p-6 bg-white border-t border-slate-200">

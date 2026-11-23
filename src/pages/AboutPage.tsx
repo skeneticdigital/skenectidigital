@@ -79,7 +79,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-lg">
                 <img
-                  src="/images/about_team_office_1793955936817.jpg"
+                  src="/images/skenetic-team-office.jpg"
                   alt="Skenetic Digital Team & Workspace"
                   className="w-full h-auto object-cover aspect-[16/11]"
                   referrerPolicy="no-referrer"
