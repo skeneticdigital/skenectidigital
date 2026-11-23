@@ -115,41 +115,54 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {filteredServices.map((service) => (
               <div
                 key={service.id}
-                className="rounded-3xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 p-7 flex flex-col justify-between group shadow-sm"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shadow-xs overflow-hidden"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-200">
-                      <DynamicIcon name={service.iconName} size={26} />
+                  {service.image && (
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
                     </div>
-                    <span className="text-[11px] font-medium tracking-wide uppercase px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 border border-slate-200">
-                      {service.category === 'it'
-                        ? 'IT Service'
-                        : service.category === 'marketing'
-                        ? 'Digital Marketing'
-                        : 'Software Product'}
-                    </span>
-                  </div>
+                  )}
 
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-6 group-hover:text-blue-600 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-blue-600 mt-1">{service.subtitle}</p>
-                  <p className="mt-3 text-sm text-slate-600 leading-relaxed font-normal">
-                    {service.shortDescription}
-                  </p>
-
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
-                    {service.deliverables.slice(0, 3).map((del, dIdx) => (
-                      <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-500">
-                        <CheckCircle2 size={13} className="text-blue-500 shrink-0" />
-                        <span className="truncate">{del}</span>
+                  <div className="p-6">
+                    <div className="flex items-center justify-between gap-4 mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-200">
+                        <DynamicIcon name={service.iconName} size={20} />
                       </div>
-                    ))}
+                      <span className="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 border border-slate-200/80">
+                        {service.category === 'it'
+                          ? 'IT Service'
+                          : service.category === 'marketing'
+                          ? 'Digital Marketing'
+                          : 'Software Product'}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display font-bold text-xl text-slate-900 group-hover:text-blue-600 transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-xs font-semibold text-blue-600 mt-1">{service.subtitle}</p>
+                    <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                      {service.shortDescription}
+                    </p>
+
+                    <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                      {service.deliverables.slice(0, 3).map((del, dIdx) => (
+                        <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-500">
+                          <CheckCircle2 size={13} className="text-blue-600 shrink-0" />
+                          <span className="truncate">{del}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between">
+                <div className="p-6 pt-0 border-t border-slate-100 flex items-center justify-between">
                   <button
                     onClick={() => handleOpenServicePage(service)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"

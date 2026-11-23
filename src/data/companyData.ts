@@ -6,6 +6,7 @@ export interface ServiceItem {
   shortDescription: string;
   fullDescription: string;
   iconName: string;
+  image?: string;
   deliverables: string[];
   techStack: string[];
   businessOutcome: string;
@@ -66,6 +67,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Leading experts in website design and development services. We create clean, responsive, fast, and high-converting websites and landing pages designed to promote offers, capture qualified leads, and boost sales. From single-page corporate showcases to advanced multi-page web applications, we focus on blazing speed, intuitive user flows, and SEO-first technical architectures.',
     iconName: 'Globe',
+    image: '/images/web-development.jpg',
     deliverables: [
       'Custom Corporate & Business Websites',
       'High-Converting Landing Pages',
@@ -86,6 +88,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'We specialize in creating powerful Android mobile apps. From handling online sales and customer accounts to producing automated reporting with minimal manual intervention, our solutions streamline difficult business procedures. We create intelligent, effective apps designed to expand with your company thanks to scalable architecture and user-centric UI design.',
     iconName: 'Smartphone',
+    image: '/images/mobile-app-development.jpg',
     deliverables: [
       'Custom Android Mobile Applications',
       'E-commerce & Ordering Apps',
@@ -106,6 +109,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'At Skenetic Digital, we create robust web and enterprise applications that produce tangible business outcomes. We create unique software solutions that make your business stand out by fusing business strategy, clean software architecture, and modern engineering practices. Our solutions seamlessly complement your brand, guaranteeing smooth operation and dependable reliability.',
     iconName: 'Code2',
+    image: '/images/software-dev-workspace.jpg',
     deliverables: [
       'Custom Enterprise Software Systems',
       'Internal Automation & Admin Dashboards',
@@ -126,6 +130,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'We provide reliable website maintenance and hosting management services to ensure continuous uptime, security patch management, daily/weekly backups, speed optimization, and regular content updates. Stop worrying about technical glitches or vulnerabilities—our proactive team monitors and maintains your web assets 24/7.',
     iconName: 'ShieldCheck',
+    image: '/images/website-maintenance.jpg',
     deliverables: [
       'Continuous Security Monitoring & Patching',
       'Automated Cloud Backups & Instant Recovery',
@@ -148,6 +153,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Empower your brand with strategic and expert-driven social media advertising that delivers real results. From compelling creatives and ad copywriting to laser-focused audience targeting, we help your brand stand out in crowded digital feeds. Our data-backed campaigns are designed to increase engagement, drive qualified leads, and maximize your return on ad spend (ROAS).',
     iconName: 'TrendingUp',
+    image: '/images/social-media-ads.jpg',
     deliverables: [
       'Targeted Facebook & Instagram Ads',
       'Audience Research & Demographic Segmentation',
@@ -168,6 +174,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Drive more organic visitors and turn search intent into customer sales with our proven SEO strategies. From comprehensive technical audits and local SEO to high-intent keyword research, content optimization, and authoritative link building, we help your business rank higher on Google search results and stay visible where your customers are looking.',
     iconName: 'Search',
+    image: '/images/seo-analytics.jpg',
     deliverables: [
       'Technical SEO Audits & Crawl Optimization',
       'Local Business SEO & Google Business Profile',
@@ -188,6 +195,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Working with a professional social media marketing agency provides businesses with huge advantages: cohesive visual branding, strategic posting schedules, expert copywriting, and clear audience growth. Our team plans monthly content calendars, designs eye-catching graphics, and actively engages with your community to foster loyal brand advocates.',
     iconName: 'Share2',
+    image: '/images/social-media-management.jpg',
     deliverables: [
       'Monthly Content Strategy & Planning',
       'Professional Graphic & Video Creatives',
@@ -210,6 +218,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Our flagship Retail POS Software provides retail store owners, boutiques, supermarkets, and multi-location outlets with a unified terminal for rapid billing, barcode scanning, real-time inventory management, vendor purchase orders, and customer loyalty programs. Built for lightning-fast checkouts even during peak hours.',
     iconName: 'MonitorCheck',
+    image: '/images/retail-pos-billing.jpg',
     deliverables: [
       'Touch-Screen Optimized POS Interface',
       'Barcode Scanner & Receipt Thermal Printer Support',
@@ -230,6 +239,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Empower your business with powerful and customized CRM solutions designed to streamline your sales, marketing, and customer support processes. Our CRM Software helps you manage incoming leads, automate repetitive follow-up workflows, track sales performance, and build stronger relationships with existing clients through actionable real-time insights.',
     iconName: 'Users',
+    image: '/images/crm-software-dashboard.jpg',
     deliverables: [
       'Centralized Lead Management Pipeline',
       'Automated Follow-up & Notification Workflows',
