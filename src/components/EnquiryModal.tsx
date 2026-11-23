@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from 'lucide-react';
+import { X, Send, CheckCircle2, AlertCircle, Loader2, BadgeCheck } from 'lucide-react';
 import { WhatsAppIcon } from './BrandIcons';
 import { COMPANY_DETAILS } from '../data/companyData';
 import {
@@ -62,13 +62,14 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const isCrm = service === 'CRM Services';
+  const isCrm = service === 'CRM Software';
 
   // Sync form when modal opens with a new enquiry context
   useEffect(() => {
     if (!enquiry) return;
-    const matchedService = SERVICE_NAMES.includes(enquiry.service)
-      ? enquiry.service
+    const requested = enquiry.service === 'CRM Services' ? 'CRM Software' : enquiry.service;
+    const matchedService = SERVICE_NAMES.includes(requested)
+      ? requested
       : 'General Consultation';
     const availablePackages = SERVICE_PACKAGE_OPTIONS[matchedService] || [];
     const defaultPkg =
@@ -81,7 +82,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
     setPackageName(defaultPkg);
     setBillingPreference(initialBilling);
 
-    if (matchedService === 'CRM Services') {
+    if (matchedService === 'CRM Software') {
       const meta = getCrmPricingMeta(defaultPkg, initialBilling);
       setUsersCount(enquiry.usersCount || meta.defaultUsers);
     }
@@ -118,7 +119,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
     const nextPackages = SERVICE_PACKAGE_OPTIONS[newService] || [];
     const nextPkg = nextPackages[0] || '';
     setPackageName(nextPkg);
-    if (newService === 'CRM Services') {
+    if (newService === 'CRM Software') {
       const meta = getCrmPricingMeta(nextPkg, billingPreference);
       setUsersCount(meta.defaultUsers);
     }
@@ -180,7 +181,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
           subscriptionAmount: isCrm && crmMeta ? crmMeta.subscriptionAmount : undefined,
           usersCount: isCrm ? usersCount : undefined,
           message: message.trim(),
-          source: isCrm ? 'CRM Services Pricing Modal' : 'Package Enquiry Modal',
+          source: isCrm ? 'CRM Software Pricing Modal' : 'Package Enquiry Modal',
           website: honeypot,
         }),
       });
@@ -251,7 +252,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
         <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5 sm:px-8 text-white flex items-start justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-100 mb-1">
-              <Sparkles size={13} />
+              <BadgeCheck size={13} />
               <span>{isCrm ? 'CRM Plan Enquiry' : 'Service & Package Enquiry'}</span>
             </div>
             <h3 id="enquiry-modal-title" className="font-display font-bold text-xl sm:text-2xl">

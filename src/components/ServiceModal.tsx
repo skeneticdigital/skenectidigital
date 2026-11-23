@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, CheckCircle, ArrowRight, Sparkles, Layers } from 'lucide-react';
+import { X, CheckCircle, ArrowRight, BadgeCheck, Layers } from 'lucide-react';
 import { ServiceItem } from '../data/companyData';
 import { DynamicIcon } from './DynamicIcon';
 
@@ -80,7 +80,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
         {/* Business Outcome */}
         <div className="mt-6 p-4 rounded-xl bg-blue-950/40 border border-blue-600/20">
           <div className="flex items-center gap-2 text-xs font-semibold text-blue-300 uppercase tracking-wider">
-            <Sparkles size={14} className="text-blue-400" />
+            <BadgeCheck size={14} className="text-blue-400" />
             <span>Expected Business Outcome</span>
           </div>
           <p className="text-sm text-slate-200 mt-1">{service.businessOutcome}</p>

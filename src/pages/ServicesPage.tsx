@@ -75,7 +75,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               { key: 'all', label: `All Offerings (${SERVICES_DATA.length})` },
               { key: 'it', label: `IT Services (${itCount})` },
               { key: 'marketing', label: `Digital Marketing (${marketingCount})` },
-              { key: 'product', label: `Retail Products (${productCount})` },
+              { key: 'product', label: `Products (${productCount})` },
             ].map((tab) => (
               <button
                 key={tab.key}
@@ -104,7 +104,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 ? 'IT & Software Engineering Services'
                 : activeCategory === 'marketing'
                 ? 'Digital Marketing Services'
-                : 'Specialized Retail Software Products'}
+                : 'Software Products & Solutions'}
             </h2>
             <span className="text-xs text-slate-400 font-medium">
               Showing {filteredServices.length} solutions
@@ -127,7 +127,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                         ? 'IT Service'
                         : service.category === 'marketing'
                         ? 'Digital Marketing'
-                        : 'Retail POS'}
+                        : 'Software Product'}
                     </span>
                   </div>
 

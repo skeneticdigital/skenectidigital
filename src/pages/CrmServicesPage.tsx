@@ -6,7 +6,7 @@ import {
   TrendingUp,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
+  BadgeCheck,
   Crown,
   Check,
   X,
@@ -111,7 +111,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
   const handleSelectPlan = (pkg: CrmPackage) => {
     const subscriptionAmount =
       billingCycle === 'Annual' ? pkg.annualPrice : pkg.monthlyPrice;
-    onEnquirePackage('CRM Services', `${pkg.name} (${pkg.userLimit})`, {
+    onEnquirePackage('CRM Software', `${pkg.name} (${pkg.userLimit})`, {
       billingPreference: billingCycle,
       setupFee: pkg.setupFee,
       subscriptionAmount,
@@ -120,7 +120,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
   };
 
   const handleRequestDemo = () => {
-    onEnquirePackage('CRM Services', 'CRM Live Demo Request', {
+    onEnquirePackage('CRM Software', 'CRM Live Demo Request', {
       billingPreference: billingCycle,
       setupFee: '₹15,000',
       subscriptionAmount: billingCycle === 'Annual' ? 'Annual Plan' : 'Monthly Plan',
@@ -141,7 +141,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-5">
                 <Users size={14} />
-                <span>CRM Services</span>
+                <span>CRM Software</span>
               </div>
 
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 tracking-tight leading-[1.12]">
@@ -421,7 +421,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
                   : `Annual option: ${pkg.annualPrice}`;
 
               const whatsappHref = buildWhatsAppEnquiryUrl(
-                'CRM Services',
+                'CRM Software',
                 `${pkg.name} (${pkg.userLimit})`,
                 {
                   billingPreference: billingCycle,
@@ -450,7 +450,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
                           : 'bg-amber-400 text-slate-950'
                       }`}
                     >
-                      {pkg.isEnterprise ? <Crown size={13} /> : <Sparkles size={12} />}
+                      {pkg.isEnterprise ? <Crown size={13} /> : <BadgeCheck size={12} />}
                       <span>{pkg.badge}</span>
                     </div>
                   )}
@@ -770,7 +770,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
               <span>Request a Demo</span>
             </button>
             <a
-              href={buildWhatsAppEnquiryUrl('CRM Services', 'Growth Plan (Up to 10 Users)', {
+              href={buildWhatsAppEnquiryUrl('CRM Software', 'Growth Plan (Up to 10 Users)', {
                 billingPreference: billingCycle,
                 setupFee: '₹15,000',
                 subscriptionAmount: billingCycle === 'Annual' ? '₹30,000/year' : '₹2,500/month',

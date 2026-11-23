@@ -176,7 +176,7 @@ export default function App() {
           <CrmServicesPage
             onNavigate={handleNavigate}
             onOpenConsultation={() =>
-              handleEnquirePackage('CRM Services', 'CRM Live Demo Request', {
+              handleEnquirePackage('CRM Software', 'CRM Live Demo Request', {
                 billingPreference: 'Monthly',
                 setupFee: '₹15,000',
               })

@@ -12,7 +12,7 @@ import {
   BarChart3,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
+  BadgeCheck,
   Info,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/BrandIcons';
@@ -205,7 +205,7 @@ export const SeoPage: React.FC<SeoPageProps> = ({
                           : 'bg-green-600 text-white'
                       }`}
                     >
-                      <Sparkles size={12} />
+                      <BadgeCheck size={12} />
                       <span>{pkg.badge}</span>
                     </div>
                   )}
@@ -399,7 +399,7 @@ export const SeoPage: React.FC<SeoPageProps> = ({
       {/* Bottom CTA */}
       <section className="py-20 bg-green-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Sparkles className="w-10 h-10 text-green-200 mx-auto mb-6" />
+          <BadgeCheck className="w-10 h-10 text-green-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
             Let Our Specialized SEO Professionals Handle Your Website
           </h2>

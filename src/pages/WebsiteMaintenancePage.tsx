@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   ArrowRight,
   Settings,
-  Sparkles,
+  BadgeCheck,
   Wrench,
   Globe,
   Award,
@@ -175,7 +175,7 @@ export const WebsiteMaintenancePage: React.FC<WebsiteMaintenancePageProps> = ({
                           : 'bg-orange-600 text-white'
                       }`}
                     >
-                      <Sparkles size={12} />
+                      <BadgeCheck size={12} />
                       <span>{plan.badge}</span>
                     </div>
                   )}

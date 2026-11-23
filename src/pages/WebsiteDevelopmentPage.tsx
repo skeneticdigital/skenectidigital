@@ -16,12 +16,13 @@ import {
   ArrowRight,
   Zap,
   Eye,
-  Sparkles,
+  BadgeCheck,
   Crown,
   Check,
   Minus,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/BrandIcons';
+import { FeatureIcon } from '../components/FeatureIcon';
 import {
   WEBSITE_DEV_PACKAGES,
   WEBSITE_COMPARISON_ROWS,
@@ -240,7 +241,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                           : 'bg-blue-600 text-white'
                       }`}
                     >
-                      {pkg.isPremium ? <Crown size={13} /> : <Sparkles size={12} />}
+                      {pkg.isPremium ? <Crown size={13} /> : <BadgeCheck size={12} />}
                       <span>{pkg.badge}</span>
                     </div>
                   )}
@@ -334,7 +335,8 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                       <ul className="space-y-2">
                         {pkg.additionalFeatures.map((feat, idx) => (
                           <li key={idx} className="flex items-start gap-2.5 text-sm">
-                            <Sparkles
+                            <FeatureIcon
+                              text={feat}
                               className={`w-4 h-4 mt-0.5 shrink-0 ${
                                 pkg.isPremium ? 'text-blue-300' : 'text-emerald-500'
                               }`}

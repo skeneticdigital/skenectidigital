@@ -4,7 +4,7 @@ import {
   CheckCircle2,
   HeartHandshake,
   Shield,
-  Sparkles,
+  BadgeCheck,
   Target,
   Compass,
   Zap,

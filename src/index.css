@@ -28,6 +28,35 @@ h1, h2, h3, h4, h5, h6, .font-display {
   font-family: var(--font-display);
 }
 
+/* ---------- Content typography: reduced by 2px (headings untouched) ---------- */
+@layer base {
+  p, li, td, dd, dt, address, blockquote { font-size: 0.875rem; } /* 16px -> 14px default */
+}
+
+:is(p, li, td, dd, dt, address, blockquote, footer a, footer button, footer div, .contact-info a).text-sm { font-size: 12px; line-height: 1.6; }
+:is(p, li, td, dd, dt, address, blockquote, .contact-info a).text-base { font-size: 14px; line-height: 1.65; }
+:is(p, li, td, dd, dt, address, blockquote).text-lg { font-size: 16px; line-height: 1.7; }
+:is(p, li, td, dd, dt, address, blockquote).text-xl { font-size: 18px; line-height: 1.7; }
+
+@media (width >= 40rem) {
+  :is(p, li, td, dd, dt, address, blockquote, footer a, footer button, footer div, .contact-info a).sm\:text-sm { font-size: 12px; }
+  :is(p, li, td, dd, dt, address, blockquote, .contact-info a).sm\:text-base { font-size: 14px; }
+  :is(p, li, td, dd, dt, address, blockquote).sm\:text-lg { font-size: 16px; }
+  :is(p, li, td, dd, dt, address, blockquote).sm\:text-xl { font-size: 18px; }
+}
+@media (width >= 48rem) {
+  :is(p, li, td, dd, dt, address, blockquote, footer a, footer button, footer div, .contact-info a).md\:text-sm { font-size: 12px; }
+  :is(p, li, td, dd, dt, address, blockquote, .contact-info a).md\:text-base { font-size: 14px; }
+  :is(p, li, td, dd, dt, address, blockquote).md\:text-lg { font-size: 16px; }
+  :is(p, li, td, dd, dt, address, blockquote).md\:text-xl { font-size: 18px; }
+}
+@media (width >= 64rem) {
+  :is(p, li, td, dd, dt, address, blockquote, footer a, footer button, footer div, .contact-info a).lg\:text-sm { font-size: 12px; }
+  :is(p, li, td, dd, dt, address, blockquote, .contact-info a).lg\:text-base { font-size: 14px; }
+  :is(p, li, td, dd, dt, address, blockquote).lg\:text-lg { font-size: 16px; }
+  :is(p, li, td, dd, dt, address, blockquote).lg\:text-xl { font-size: 18px; }
+}
+
 /* Subtle dot pattern background */
 .bg-tech-grid {
   background-image: radial-gradient(rgba(29, 78, 216, 0.06) 1px, transparent 1px);

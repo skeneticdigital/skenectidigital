@@ -13,7 +13,7 @@ import {
   Heart,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
+  BadgeCheck,
   Crown,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/BrandIcons';
@@ -217,7 +217,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
                           : 'bg-amber-400 text-slate-950'
                       }`}
                     >
-                      {pkg.isPremium ? <Crown size={13} /> : <Sparkles size={12} />}
+                      {pkg.isPremium ? <Crown size={13} /> : <BadgeCheck size={12} />}
                       <span>{pkg.badge}</span>
                     </div>
                   )}

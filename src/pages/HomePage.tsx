@@ -1,11 +1,11 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  Sparkles,
+  BadgeCheck,
   Shield,
-  Star,
+  Award,
   TrendingUp,
   Cpu,
   ChevronRight,
@@ -174,7 +174,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   { icon: <Cpu size={18} />, title: 'Latest & Modern Technologies', desc: 'High-performing modern web, app, and cloud stacks.' },
                   { icon: <TrendingUp size={18} />, title: 'Business-Focused Solutions', desc: 'Engineered to drive sales, leads, and operational efficiency.' },
                   { icon: <Shield size={18} />, title: 'Skilled & Experienced Team', desc: 'Dedicated engineering and marketing specialists.' },
-                  { icon: <Star size={18} />, title: 'Excellence in Every Deliverable', desc: 'Strict quality controls and reliable timelines.' },
+                  { icon: <Award size={18} />, title: 'Excellence in Every Deliverable', desc: 'Strict quality controls and reliable timelines.' },
                 ].map((item, i) => (
                   <div key={i} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-blue-50 text-blue-600 shrink-0">

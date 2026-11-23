@@ -7,7 +7,7 @@ import {
   Megaphone,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
+  BadgeCheck,
 } from 'lucide-react';
 import {
   FacebookIcon,
@@ -225,7 +225,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
       {/* CTA Section */}
       <section className="py-20 bg-blue-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Sparkles className="w-10 h-10 text-blue-200 mx-auto mb-6" />
+          <BadgeCheck className="w-10 h-10 text-blue-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
             Ready to Grow Your Business?
           </h2>

@@ -1,18 +1,28 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight, Sparkles, Info, IndianRupee } from 'lucide-react';
+import { CheckCircle2, ArrowRight, BadgeCheck, Info, IndianRupee } from 'lucide-react';
 import { WhatsAppIcon } from './BrandIcons';
-import { DIGITAL_MARKETING_PACKAGES, buildWhatsAppEnquiryUrl } from '../data/pricingData';
+import { DIGITAL_MARKETING_PACKAGES, buildWhatsAppEnquiryUrl, type DigitalMarketingPackage } from '../data/pricingData';
 
 interface DigitalMarketingPackagesSectionProps {
   serviceName: string;
   accent?: 'blue' | 'purple';
   onEnquirePackage: (service: string, packageName: string) => void;
+  packages?: DigitalMarketingPackage[];
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  showAdNotice?: boolean;
 }
 
 export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesSectionProps> = ({
   serviceName,
   accent = 'blue',
   onEnquirePackage,
+  packages = DIGITAL_MARKETING_PACKAGES,
+  eyebrow = 'Digital Marketing Packages',
+  heading = 'Transparent Digital Marketing Plans with Clear Budget Allocation',
+  description = 'Choose a package tailored to your brand stage — every rupee is accounted for across creative posters, reels, paid promotion, and strategy consultation.',
+  showAdNotice = true,
 }) => {
   const isPurple = accent === 'purple';
 
@@ -25,18 +35,18 @@ export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesS
               isPurple ? 'text-purple-600' : 'text-blue-600'
             }`}
           >
-            Digital Marketing Packages
+            {eyebrow}
           </span>
           <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mt-3 mb-4">
-            Transparent Digital Marketing Plans with Clear Budget Allocation
+            {heading}
           </h2>
           <p className="text-slate-600 text-base leading-relaxed">
-            Choose a package tailored to your brand stage — every rupee is accounted for across creative posters, reels, paid promotion, and strategy consultation.
+            {description}
           </p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8 items-stretch">
-          {DIGITAL_MARKETING_PACKAGES.map((pkg) => {
+          {packages.map((pkg) => {
             const fullPkgLabel = `${pkg.name} (${pkg.price})`;
             const whatsappHref = buildWhatsAppEnquiryUrl(serviceName, fullPkgLabel);
 
@@ -63,7 +73,7 @@ export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesS
                         : 'bg-blue-600 text-white'
                     }`}
                   >
-                    <Sparkles size={12} />
+                    <BadgeCheck size={12} />
                     <span>{pkg.badge}</span>
                   </div>
                 )}
@@ -141,6 +151,7 @@ export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesS
                   </div>
 
                   {/* Budget Allocation Breakdown */}
+                  {pkg.budgetAllocation && pkg.budgetAllocation.length > 0 && (
                   <div
                     className={`mt-6 p-4 rounded-2xl border ${
                       pkg.isPremium
@@ -193,6 +204,7 @@ export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesS
                       ))}
                     </div>
                   </div>
+                  )}
                 </div>
 
                 {/* Action Buttons */}
@@ -234,6 +246,7 @@ export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesS
         </div>
 
         {/* Ad Spend Transparency Notice */}
+        {showAdNotice && (
         <div className="mt-10 max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 flex items-start gap-3 shadow-sm">
           <Info size={18} className="text-blue-600 shrink-0 mt-0.5" />
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -241,6 +254,7 @@ export const DigitalMarketingPackagesSection: React.FC<DigitalMarketingPackagesS
             Each package clearly lists the included Paid Promotion allocation above. Any additional custom advertising budget / ad spend requested beyond the package allocation is separate and paid directly by the client to Meta/Google platforms.
           </p>
         </div>
+        )}
       </div>
     </section>
   );

@@ -55,7 +55,7 @@ export interface DigitalMarketingPackage {
   highlighted?: boolean;
   isPremium?: boolean;
   features: string[];
-  budgetAllocation: BudgetAllocationItem[];
+  budgetAllocation?: BudgetAllocationItem[];
 }
 
 export interface AppDevPackage {
@@ -434,6 +434,60 @@ export const DIGITAL_MARKETING_PACKAGES: DigitalMarketingPackage[] = [
   },
 ];
 
+export const SOCIAL_MEDIA_MANAGEMENT_PACKAGES: DigitalMarketingPackage[] = [
+  {
+    id: 'smm-basic',
+    name: 'Basic Package',
+    price: '₹10,200',
+    tagline: 'Best for small businesses & startups',
+    features: [
+      'Social Media Account Management (2 platforms)',
+      'Monthly Content Calendar',
+      '8 Creative Post Designs',
+      '4 Reels / Story Content',
+      'Caption and Hashtag Research',
+      'Content Scheduling and Publishing',
+      'Monthly Performance Report',
+    ],
+  },
+  {
+    id: 'smm-smart',
+    name: 'Smart Package',
+    price: '₹15,900',
+    tagline: 'Ideal for growing brands',
+    badge: 'Most Popular',
+    highlighted: true,
+    features: [
+      'Social Media Account Management (3 platforms)',
+      'Monthly Content Calendar',
+      '12 Creative Post Designs',
+      '6 Reels and Story Content',
+      'Caption and Hashtag Research',
+      'Content Scheduling and Publishing',
+      'Audience Engagement (Comments & Messages)',
+      'Monthly Performance Report',
+    ],
+  },
+  {
+    id: 'smm-pro',
+    name: 'Pro Package',
+    price: '₹25,600',
+    tagline: 'For brands aiming fast growth & strong presence',
+    badge: 'Premium Growth',
+    isPremium: true,
+    features: [
+      'Social Media Account Management (4 platforms)',
+      'Monthly Content Calendar & Strategy',
+      '20 Premium Creative Post Designs',
+      '10 Reels and Daily Story Content',
+      'Advanced Caption and Hashtag Research',
+      'Content Scheduling and Publishing',
+      'Daily Audience Engagement & Community Management',
+      'Detailed Monthly Performance Reports',
+    ],
+  },
+];
+
 export const APP_DEV_PACKAGES: AppDevPackage[] = [
   {
     id: 'app-starter',
@@ -653,7 +707,7 @@ export const SERVICE_PACKAGE_OPTIONS: Record<string, string[]> = {
     'Enterprise Web Application',
     'Automation & Dashboard Solution',
   ],
-  'CRM Services': [
+  'CRM Software': [
     'Starter Plan (Up to 3 Users)',
     'Growth Plan (Up to 10 Users)',
     'Enterprise Plan (Up to 25 Users)',

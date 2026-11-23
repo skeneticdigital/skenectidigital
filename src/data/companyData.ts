@@ -117,26 +117,6 @@ export const SERVICES_DATA: ServiceItem[] = [
     businessOutcome: 'Eliminate operational bottlenecks, automate manual data entry, and scale internal workflows reliably.',
   },
   {
-    id: 'crm-services',
-    category: 'it',
-    title: 'CRM Services',
-    subtitle: 'Intelligent Customer Relationship Management',
-    shortDescription:
-      'Manage leads, automate sales pipelines, and build stronger customer relationships all from one centralized platform.',
-    fullDescription:
-      'Empower your business with powerful and customized CRM solutions designed to streamline your sales, marketing, and customer support processes. Our CRM services help you manage incoming leads, automate repetitive follow-up workflows, track sales performance, and build stronger relationships with existing clients through actionable real-time insights.',
-    iconName: 'Users',
-    deliverables: [
-      'Centralized Lead Management Pipeline',
-      'Automated Follow-up & Notification Workflows',
-      'Customer Support Ticketing & History',
-      'Real-Time Analytics & Sales Dashboards',
-      'Third-Party Communication Integrations',
-    ],
-    techStack: ['Custom CRM Suites', 'HubSpot/Zoho Integration', 'Cloud DB', 'Analytics Engine'],
-    businessOutcome: 'Higher lead conversion rates, faster deal closures, and seamless customer retention.',
-  },
-  {
     id: 'website-maintenance',
     category: 'it',
     title: 'Website Maintenance',
@@ -219,7 +199,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     businessOutcome: 'An active, authoritative social presence that builds trust and keeps your brand top-of-mind.',
   },
 
-  // Flagship Product
+  // Products
   {
     id: 'retail-pos-software',
     category: 'product',
@@ -239,6 +219,26 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     techStack: ['Modern Web/Desktop POS', 'Local Cache with Cloud Sync', 'Hardware Integration'],
     businessOutcome: 'Cut checkout times by 50%, prevent stock-outs, and get complete visibility over store profitability.',
+  },
+  {
+    id: 'crm-services',
+    category: 'product',
+    title: 'CRM Software',
+    subtitle: 'Intelligent Customer Relationship Management',
+    shortDescription:
+      'Manage leads, automate sales pipelines, and build stronger customer relationships all from one centralized platform.',
+    fullDescription:
+      'Empower your business with powerful and customized CRM solutions designed to streamline your sales, marketing, and customer support processes. Our CRM Software helps you manage incoming leads, automate repetitive follow-up workflows, track sales performance, and build stronger relationships with existing clients through actionable real-time insights.',
+    iconName: 'Users',
+    deliverables: [
+      'Centralized Lead Management Pipeline',
+      'Automated Follow-up & Notification Workflows',
+      'Customer Support Ticketing & History',
+      'Real-Time Analytics & Sales Dashboards',
+      'Third-Party Communication Integrations',
+    ],
+    techStack: ['Custom CRM Suites', 'HubSpot/Zoho Integration', 'Cloud DB', 'Analytics Engine'],
+    businessOutcome: 'Higher lead conversion rates, faster deal closures, and seamless customer retention.',
   },
 ];
 
@@ -277,7 +277,7 @@ export const WHY_CHOOSE_ITEMS = [
     title: 'Excellence in Every Deliverable',
     description:
       'Every line of code, design element, and campaign setup is tested thoroughly to ensure flawless presentation and high conversion.',
-    iconName: 'Star',
+    iconName: 'BadgeCheck',
   },
 ];
 

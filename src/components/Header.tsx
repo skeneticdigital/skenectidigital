@@ -12,7 +12,6 @@ const IT_SERVICES = [
   { id: 'website-development',    label: 'Website Development',     icon: <Globe size={15} /> },
   { id: 'android-app-development', label: 'Android App Development', icon: <Smartphone size={15} /> },
   { id: 'software-development',   label: 'Software Development',    icon: <Code2 size={15} /> },
-  { id: 'crm-services',           label: 'CRM Services',            icon: <Users size={15} /> },
   { id: 'website-maintenance',    label: 'Website Maintenance',     icon: <ShieldCheck size={15} /> },
 ];
 
@@ -24,6 +23,7 @@ const DIGITAL_MARKETING_SERVICES = [
 
 const PRODUCTS = [
   { id: 'retail-pos-software', label: 'Retail POS Software', icon: <Receipt size={15} /> },
+  { id: 'crm-services', label: 'CRM Software', icon: <Users size={15} /> },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenConsultation }) => {
@@ -215,7 +215,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                       {PRODUCTS.map((p) => (
                         <button
                           key={p.id}
-                          onClick={() => { handleNavClick('retail-pos'); setProductsOpen(false); }}
+                          onClick={() => handleServiceClick(p.id)}
                           className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
                         >
                           <span className="text-blue-500 shrink-0">{p.icon}</span>
@@ -315,7 +315,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                 {mobileProductsOpen && (
                   <div className="pl-4 flex flex-col gap-1 mt-1">
                     {PRODUCTS.map((p) => (
-                      <button key={p.id} onClick={() => { handleNavClick('retail-pos'); setMobileProductsOpen(false); }}
+                      <button key={p.id} onClick={() => handleServiceClick(p.id)}
                         className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
                         <span className="text-blue-400">{p.icon}</span>{p.label}
                       </button>

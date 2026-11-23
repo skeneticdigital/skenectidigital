@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Receipt, ShoppingCart, Users, BarChart3, Cloud, Shield, CreditCard, Package, Smartphone, CheckCircle2, ArrowRight, ChevronDown, ChevronUp, Zap, Star, Headphones, DollarSign } from 'lucide-react';
+import { Receipt, ShoppingCart, Users, BarChart3, Cloud, Shield, CreditCard, Package, Smartphone, CheckCircle2, ArrowRight, ChevronDown, ChevronUp, Zap, Award, Headphones, DollarSign } from 'lucide-react';
 
 interface RetailPosPageProps {
   onNavigate: (page: string) => void;
@@ -12,7 +12,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
   const keyHighlights = [
     { icon: ShoppingCart, title: 'Comprehensive Retail Management' },
     { icon: Zap, title: 'Customizable to Your Business' },
-    { icon: Star, title: 'Growth-Focused Technology Partner' },
+    { icon: Award, title: 'Growth-Focused Technology Partner' },
   ];
 
   const whatWeServe = [

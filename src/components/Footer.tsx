@@ -4,7 +4,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ArrowUpRight,
   Home,
   Info,
   Layers,
@@ -133,6 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { id: 'about', label: 'About Us', icon: <Info size={13} /> },
                 { id: 'services', label: 'Services', icon: <Layers size={13} /> },
                 { id: 'retail-pos', label: 'Retail POS Software', icon: <Layers size={13} /> },
+                { id: 'crm-services', label: 'CRM Software', icon: <Users size={13} /> },
                 { id: 'contact', label: 'Contact Us', icon: <PhoneCall size={13} /> },
               ].map((item) => (
                 <li key={item.id}>
@@ -188,7 +188,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { id: 'website-development', label: 'Website Development', icon: <Globe size={13} /> },
                 { id: 'android-app-development', label: 'Android App Development', icon: <Smartphone size={13} /> },
                 { id: 'software-development', label: 'Software Development', icon: <Code2 size={13} /> },
-                { id: 'crm-services', label: 'CRM Services', icon: <Users size={13} /> },
                 { id: 'website-maintenance', label: 'Website Maintenance', icon: <ShieldCheck size={13} /> },
               ].map((item) => (
                 <li key={item.id}>
@@ -214,16 +213,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <div className="flex flex-col gap-3 text-sm">
               <p className="font-semibold text-white">{COMPANY_DETAILS.name}</p>
-              <a
-                href={COMPANY_DETAILS.websiteUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="flex items-center gap-2.5 text-white/85 hover:text-white transition-colors"
-              >
-                <Globe size={15} className="opacity-70 shrink-0" />
-                <span>{COMPANY_DETAILS.website}</span>
-                <ArrowUpRight size={13} className="opacity-50" />
-              </a>
               <a
                 href={`mailto:${COMPANY_DETAILS.email}`}
                 className="flex items-center gap-2.5 text-white/85 hover:text-white transition-colors break-all"

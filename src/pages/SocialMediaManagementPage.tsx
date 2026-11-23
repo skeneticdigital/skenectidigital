@@ -9,7 +9,7 @@ import {
   Lightbulb,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
+  BadgeCheck,
   MessageCircle,
 } from 'lucide-react';
 import {
@@ -19,6 +19,7 @@ import {
   LinkedInIcon,
 } from '../components/BrandIcons';
 import { DigitalMarketingPackagesSection } from '../components/DigitalMarketingPackagesSection';
+import { SOCIAL_MEDIA_MANAGEMENT_PACKAGES } from '../data/pricingData';
 
 interface SocialMediaManagementPageProps {
   onNavigate: (page: string) => void;
@@ -176,11 +177,16 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
         </div>
       </section>
 
-      {/* Digital Marketing Packages (Official Brochure Pricing) */}
+      {/* Social Media Management Packages */}
       <DigitalMarketingPackagesSection
         serviceName="Social Media Management"
         accent="purple"
         onEnquirePackage={onEnquirePackage}
+        packages={SOCIAL_MEDIA_MANAGEMENT_PACKAGES}
+        eyebrow="Social Media Management Packages"
+        heading="Professional Social Media Management Plans"
+        description="Consistent, creative, and engaging social media presence — from content planning and post design to publishing, engagement, and monthly reporting."
+        showAdNotice={false}
       />
 
       {/* Agency Intro */}
@@ -335,7 +341,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       {/* CTA */}
       <section className="py-20 bg-purple-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Sparkles className="w-10 h-10 text-purple-200 mx-auto mb-6" />
+          <BadgeCheck className="w-10 h-10 text-purple-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
             Ready to Grow Your Business?
           </h2>
