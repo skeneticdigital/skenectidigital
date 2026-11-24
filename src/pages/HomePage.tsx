@@ -169,7 +169,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <img
                   src="/images/skenetic-team-office.jpg"
                   alt="Skenetic Digital Team at Work"
-                  className="w-full h-72 sm:h-80 object-cover"
+                  className="w-full h-auto object-contain sm:object-cover aspect-[16/10] sm:aspect-[16/11]"
                 />
                 <div className="p-6 bg-white border-t border-slate-200">
                   <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">
