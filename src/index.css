@@ -35,6 +35,17 @@ h1, h2, h3, h4, h5, h6, .font-display {
     text-align: justify;
     text-justify: inter-word;
   }
+  
+  /* Preserve intentional alignment for centered or right-aligned text */
+  .text-center, .text-center p, p.text-center {
+    text-align: center !important;
+  }
+  .text-left, .text-left p, p.text-left {
+    text-align: left !important;
+  }
+  .text-right, .text-right p, p.text-right {
+    text-align: right !important;
+  }
 }
 
 :is(p, li, td, dd, dt, address, blockquote, footer a, footer button, footer div, .contact-info a).text-sm { font-size: 13px; line-height: 1.6; }
