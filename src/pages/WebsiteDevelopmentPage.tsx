@@ -410,7 +410,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                     </th>
                     <th className="py-4 px-5 text-sm font-bold text-slate-900 bg-blue-50/50">
                       Business Website
-                      <span className="block text-blue-600 font-extrabold text-base">₹15,000</span>
+                      <span className="block text-blue-600 font-extrabold text-base">₹20,000</span>
                     </th>
                     <th className="py-4 px-5 text-sm font-bold text-white bg-slate-900">
                       E-Commerce (Premium)

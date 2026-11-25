@@ -157,7 +157,7 @@ export const WEBSITE_DEV_PACKAGES: WebsitePackage[] = [
   {
     id: 'web-business',
     name: 'Business Website',
-    price: '₹15,000',
+    price: '₹20,000',
     renewalNote: 'Domain + Server + Hosting – ₹3,000/year',
     tagline: 'Built for growing businesses needing full content control',
     badge: 'Most Popular',
@@ -665,7 +665,7 @@ export const CRM_TERMS = [
 export const SERVICE_PACKAGE_OPTIONS: Record<string, string[]> = {
   'Website Development': [
     'Landing Page Website (₹10,000)',
-    'Business Website (₹15,000)',
+    'Business Website (₹20,000)',
     'E-Commerce Website (₹25,000)',
     'Custom Website Requirement',
   ],
