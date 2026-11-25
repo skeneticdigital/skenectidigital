@@ -229,272 +229,96 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       </section>
 
       {/* =========================================================================
-          MEET OUR TEAM
+          OUR TEAM
       ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+      <section className="py-20 lg:py-28 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-              Leadership &amp; Talent
+              OUR TEAM
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mt-2">
-              Meet Our Team
+              The Experts Behind Your Success
             </h2>
             <p className="mt-3 text-slate-500 text-sm sm:text-base leading-relaxed">
-              The passionate professionals behind Skenetic Digital driving engineering excellence, digital innovation, and business growth.
+              A passionate group of strategists, designers, and developers working together to build high-performing digital solutions that drive real results for your business.
             </p>
           </div>
 
-          {/* 1. Founder & CEO Profile (Prominent Top Position) */}
-          <div className="max-w-3xl mx-auto mb-16">
-            <div className="relative rounded-3xl bg-white border-2 border-blue-500/30 p-8 sm:p-10 shadow-xl shadow-blue-500/5 hover:border-blue-500/60 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300">
-              
-              {/* Subtle Founder & Super Admin Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
-                  <Crown size={14} className="text-blue-600" />
-                  Leadership
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                  <Shield size={13} className="text-slate-500" />
-                  Super Admin
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-                {/* Profile Avatar / Photo */}
-                <div className="relative shrink-0">
-                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-1 shadow-lg shadow-blue-500/20">
-                    <div className="w-full h-full rounded-2xl bg-slate-900 flex flex-col items-center justify-center text-white overflow-hidden relative">
-                      <span className="font-display font-bold text-3xl text-white tracking-wider">
-                        SG
-                      </span>
-                      <span className="text-[10px] uppercase tracking-widest text-blue-300 font-semibold mt-1">
-                        CEO
-                      </span>
-                    </div>
-                  </div>
-                  <div className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md border-2 border-white">
-                    <Crown size={15} />
-                  </div>
-                </div>
-
-                {/* Profile Details */}
-                <div className="flex-1">
-                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-                    Seenivasaperumal G
-                  </h3>
-                  <div className="mt-1.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <span className="text-base font-semibold text-blue-600">
-                      Founder &amp; CEO
-                    </span>
-                    <span className="text-slate-300 hidden sm:inline">·</span>
-                    <span className="text-sm text-slate-500">
-                      Skenetic Digital
-                    </span>
-                  </div>
-                  <p className="mt-4 text-sm text-slate-600 leading-relaxed font-normal">
-                    Guiding the strategic vision, technology roadmap, and client outcomes at Skenetic Digital. Dedicated to building reliable, high-performance software solutions and digital marketing frameworks for modern growing businesses.
-                  </p>
-
-                  <div className="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-start gap-5 text-xs sm:text-sm text-slate-600">
-                    <span className="inline-flex items-center gap-1.5">
-                      <BadgeCheck size={16} className="text-blue-600" />
-                      Executive Leadership
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Zap size={15} className="text-blue-600" />
-                      Tech Strategy &amp; Growth
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* 2. Team Members & Future Positions Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {/* Team Cards Grid: Exactly 4 profiles in reference card design */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 lg:gap-7">
             
-            {/* Member 1: Krish */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm hover:border-blue-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-display font-bold text-xl flex items-center justify-center shadow-md shadow-blue-500/10 shrink-0 group-hover:scale-105 transition-transform">
-                    K
-                  </div>
-                  <div>
-                    <h4 className="font-display font-bold text-xl text-slate-900">
-                      Krish
-                    </h4>
-                    <span className="inline-block mt-0.5 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
-                      Marketing
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal mb-5">
-                  Leading marketing campaigns, brand communication, and client lead generation strategies.
+            {/* 1. Seenivasaperumal G - CEO & Founder */}
+            <div className="group relative rounded-3xl overflow-hidden bg-slate-900 shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[3/4] flex flex-col justify-end">
+              <img
+                src="/images/team-ceo.jpg"
+                alt="Seenivasaperumal G - CEO & Founder"
+                className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+              <div className="relative z-10 p-5 sm:p-6 text-white text-left">
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug drop-shadow-sm">
+                  Seenivasaperumal G
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-slate-300 drop-shadow-sm">
+                  CEO &amp; Founder
                 </p>
               </div>
-
-              <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm">
-                <a
-                  href="mailto:veni7232@gmail.com"
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-blue-600 transition-colors break-all"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <Mail size={14} />
-                  </div>
-                  <span>veni7232@gmail.com</span>
-                </a>
-                <a
-                  href="tel:9629097736"
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <Phone size={14} />
-                  </div>
-                  <span>9629097736</span>
-                </a>
-              </div>
             </div>
 
-            {/* Member 2: Sathya */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm hover:border-blue-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-display font-bold text-xl flex items-center justify-center shadow-md shadow-indigo-500/10 shrink-0 group-hover:scale-105 transition-transform">
-                    S
-                  </div>
-                  <div>
-                    <h4 className="font-display font-bold text-xl text-slate-900">
-                      Sathya
-                    </h4>
-                    <span className="inline-block mt-0.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">
-                      Video Editor
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal mb-5">
-                  Crafting high-impact video creatives, engaging motion visuals, and multimedia brand stories.
+            {/* 2. Krish - Marketing */}
+            <div className="group relative rounded-3xl overflow-hidden bg-slate-900 shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[3/4] flex flex-col justify-end">
+              <img
+                src="/images/team-krish.jpg"
+                alt="Krish - Marketing"
+                className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+              <div className="relative z-10 p-5 sm:p-6 text-white text-left">
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug drop-shadow-sm">
+                  Krish
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-slate-300 drop-shadow-sm">
+                  Marketing
                 </p>
               </div>
-
-              <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm">
-                <a
-                  href="mailto:sathyamari719@gmail.com"
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-blue-600 transition-colors break-all"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <Mail size={14} />
-                  </div>
-                  <span>sathyamari719@gmail.com</span>
-                </a>
-                <a
-                  href="tel:+916380153608"
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <Phone size={14} />
-                  </div>
-                  <span>+91 63801 53608</span>
-                </a>
-              </div>
             </div>
 
-            {/* Member 3: Bharathi */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm hover:border-blue-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white font-display font-bold text-xl flex items-center justify-center shadow-md shadow-blue-500/10 shrink-0 group-hover:scale-105 transition-transform">
-                    B
-                  </div>
-                  <div>
-                    <h4 className="font-display font-bold text-xl text-slate-900">
-                      Bharathi
-                    </h4>
-                    <span className="inline-block mt-0.5 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
-                      Website Developer
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal mb-5">
-                  Engineering modern, responsive web applications with clean architectures and blazing speeds.
+            {/* 3. Bharathi - Website Developer */}
+            <div className="group relative rounded-3xl overflow-hidden bg-slate-900 shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[3/4] flex flex-col justify-end">
+              <img
+                src="/images/team-bharathi.jpg"
+                alt="Bharathi - Website Developer"
+                className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+              <div className="relative z-10 p-5 sm:p-6 text-white text-left">
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug drop-shadow-sm">
+                  Bharathi
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-slate-300 drop-shadow-sm">
+                  Website Developer
                 </p>
               </div>
-
-              <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm">
-                <a
-                  href="mailto:pbharathi1814@gmail.com"
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-blue-600 transition-colors break-all"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <Mail size={14} />
-                  </div>
-                  <span>pbharathi1814@gmail.com</span>
-                </a>
-                <a
-                  href="tel:+917639686821"
-                  className="flex items-center gap-2.5 text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <Phone size={14} />
-                  </div>
-                  <span>+91 7639 686 821</span>
-                </a>
-              </div>
             </div>
 
-            {/* Empty Profile Card 1 (Future Team Member) */}
-            <div className="rounded-2xl bg-slate-50/70 border-2 border-dashed border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-slate-300 transition-colors">
-              <div>
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-16 h-16 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center shrink-0">
-                    <User size={28} />
-                  </div>
-                  <div>
-                    <div className="h-5 w-28 bg-slate-200 rounded-md animate-pulse"></div>
-                    <div className="h-4 w-20 bg-slate-200/80 rounded-full mt-2"></div>
-                  </div>
-                </div>
-
-                <div className="space-y-2 mb-5">
-                  <div className="h-3 w-full bg-slate-200/60 rounded"></div>
-                  <div className="h-3 w-3/4 bg-slate-200/60 rounded"></div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-200/60 flex items-center justify-center text-xs font-medium text-slate-400">
-                <span>Position Opening Soon</span>
-              </div>
-            </div>
-
-            {/* Empty Profile Card 2 (Future Team Member) */}
-            <div className="rounded-2xl bg-slate-50/70 border-2 border-dashed border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-slate-300 transition-colors">
-              <div>
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="w-16 h-16 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center shrink-0">
-                    <User size={28} />
-                  </div>
-                  <div>
-                    <div className="h-5 w-28 bg-slate-200 rounded-md animate-pulse"></div>
-                    <div className="h-4 w-20 bg-slate-200/80 rounded-full mt-2"></div>
-                  </div>
-                </div>
-
-                <div className="space-y-2 mb-5">
-                  <div className="h-3 w-full bg-slate-200/60 rounded"></div>
-                  <div className="h-3 w-3/4 bg-slate-200/60 rounded"></div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-200/60 flex items-center justify-center text-xs font-medium text-slate-400">
-                <span>Position Opening Soon</span>
+            {/* 4. Sathya - Video Editor */}
+            <div className="group relative rounded-3xl overflow-hidden bg-slate-900 shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[3/4] flex flex-col justify-end">
+              <img
+                src="/images/team-sathya.jpg"
+                alt="Sathya - Video Editor"
+                className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+              <div className="relative z-10 p-5 sm:p-6 text-white text-left">
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug drop-shadow-sm">
+                  Sathya
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-slate-300 drop-shadow-sm">
+                  Video Editor
+                </p>
               </div>
             </div>
 

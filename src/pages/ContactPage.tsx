@@ -552,10 +552,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
                             <span>Submitting Inquiry...</span>
                           </>
                         ) : (
-                          <>
-                            <span>Submit Enquiry</span>
-                            <Send size={16} />
-                          </>
+                          <span>Submit Enquiry</span>
                         )}
                       </button>
 
