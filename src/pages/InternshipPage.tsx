@@ -229,47 +229,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
     },
   ];
 
-  // 4. How To Apply Steps
-  const STEPS = [
-    {
-      step: '01',
-      title: 'Choose Your Domain',
-      desc: 'Explore the six internship domains and select your preferred field.',
-      icon: <Compass size={22} className="text-blue-600" />,
-    },
-    {
-      step: '02',
-      title: 'Fill Application',
-      desc: 'Enter your personal, academic, and internship details.',
-      icon: <FileCheck size={22} className="text-indigo-600" />,
-    },
-    {
-      step: '03',
-      title: 'Upload Resume',
-      desc: 'Attach your latest resume and submit the application.',
-      icon: <Award size={22} className="text-cyan-600" />,
-    },
-    {
-      step: '04',
-      title: 'Application Review',
-      desc: 'Our team reviews the submitted application.',
-      icon: <Search size={22} className="text-violet-600" />,
-    },
-    {
-      step: '05',
-      title: 'Communication',
-      desc: 'Shortlisted applicants are contacted through their registered email or WhatsApp.',
-      icon: <MessageSquare size={22} className="text-emerald-600" />,
-    },
-    {
-      step: '06',
-      title: 'Internship Onboarding',
-      desc: 'Selected candidates receive further instructions about the internship.',
-      icon: <Rocket size={22} className="text-amber-600" />,
-    },
-  ];
-
-  // 5. FAQs Data
+  // 4. FAQs Data
   const FAQS = [
     {
       q: 'Who can apply for the internship?',
@@ -325,8 +285,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-blue-200 border border-white/15 backdrop-blur-md mb-6 shadow-sm">
-            <Sparkles size={14} className="text-cyan-400" />
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-blue-200 border border-white/15 backdrop-blur-md mb-6 shadow-sm">
             <span>Skenetic Digital Internship Program</span>
           </div>
 
@@ -358,10 +317,9 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
 
             <button
               onClick={() => handleOpenApply()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
             >
               <span>Apply Now</span>
-              <Rocket size={16} />
             </button>
           </div>
 
@@ -519,10 +477,9 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
                   <span className="font-medium text-slate-700">{dur.bestFor}</span>
                   <button
                     onClick={() => handleOpenApply()}
-                    className="text-blue-600 font-semibold hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                    className="text-blue-600 font-semibold hover:text-blue-700 cursor-pointer"
                   >
                     <span>Apply</span>
-                    <ArrowRight size={13} />
                   </button>
                 </div>
               </div>
@@ -573,63 +530,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
       </section>
 
       {/* =========================================================================
-          5. HOW TO APPLY (STEP-BY-STEP PROCESS)
-      ========================================================================= */}
-      <section className="py-20 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-              Simple Application Flow
-            </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mt-2">
-              How to Apply
-            </h2>
-            <p className="mt-3 text-slate-500 text-sm sm:text-base leading-relaxed">
-              Six simple steps from exploring your domain to getting started with your internship.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {STEPS.map((s, idx) => (
-              <div
-                key={idx}
-                className="relative p-7 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all duration-200"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-display font-extrabold text-2xl text-blue-600/80">
-                    Step {s.step}
-                  </span>
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-xs">
-                    {s.icon}
-                  </div>
-                </div>
-
-                <h3 className="font-display font-bold text-lg text-slate-900">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <button
-              onClick={() => handleOpenApply()}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-all cursor-pointer"
-            >
-              <span>Begin Your Application Now</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
-          6. FREQUENTLY ASKED QUESTIONS
+          5. FREQUENTLY ASKED QUESTIONS
       ========================================================================= */}
       <section className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -703,10 +604,9 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
 
             <button
               onClick={() => handleOpenApply()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-slate-900 bg-white hover:bg-slate-100 shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold text-slate-900 bg-white hover:bg-slate-100 shadow-md transition-all cursor-pointer"
             >
               <span>Apply for Internship</span>
-              <ArrowRight size={15} />
             </button>
           </div>
         </div>

@@ -248,8 +248,7 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
             <X size={20} />
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-blue-100 border border-white/20 mb-2">
-            <Sparkles size={13} className="text-blue-200" />
+          <div className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-blue-100 border border-white/20 mb-2">
             <span>Skenetic Digital Careers</span>
           </div>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
@@ -338,7 +337,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. John Doe"
                       className={`w-full px-4 py-2.5 rounded-xl border ${
                         fieldErrors.fullName ? 'border-red-400 bg-red-50/30' : 'border-slate-200'
                       } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -357,7 +355,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
                       className={`w-full px-4 py-2.5 rounded-xl border ${
                         fieldErrors.email ? 'border-red-400 bg-red-50/30' : 'border-slate-200'
                       } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -376,7 +373,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. 9876543210"
                       className={`w-full px-4 py-2.5 rounded-xl border ${
                         fieldErrors.phone ? 'border-red-400 bg-red-50/30' : 'border-slate-200'
                       } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -395,7 +391,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="tel"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
-                      placeholder="Same as mobile if blank"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
@@ -419,7 +414,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="text"
                       value={collegeName}
                       onChange={(e) => setCollegeName(e.target.value)}
-                      placeholder="e.g. Anna University / Kalasalingam University"
                       className={`w-full px-4 py-2.5 rounded-xl border ${
                         fieldErrors.collegeName ? 'border-red-400 bg-red-50/30' : 'border-slate-200'
                       } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -438,7 +432,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="text"
                       value={degree}
                       onChange={(e) => setDegree(e.target.value)}
-                      placeholder="e.g. B.Tech CSE / B.Sc IT / MCA"
                       className={`w-full px-4 py-2.5 rounded-xl border ${
                         fieldErrors.degree ? 'border-red-400 bg-red-50/30' : 'border-slate-200'
                       } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -475,7 +468,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="e.g. Srivilliputtur / Madurai / Chennai"
                       className={`w-full px-4 py-2.5 rounded-xl border ${
                         fieldErrors.city ? 'border-red-400 bg-red-50/30' : 'border-slate-200'
                       } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -544,7 +536,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="text"
                       value={skills}
                       onChange={(e) => setSkills(e.target.value)}
-                      placeholder="e.g. React, JavaScript, HTML, CSS"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
@@ -557,7 +548,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       type="url"
                       value={portfolioUrl}
                       onChange={(e) => setPortfolioUrl(e.target.value)}
-                      placeholder="https://github.com/yourhandle"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
@@ -571,7 +561,6 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                     rows={2}
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    placeholder="Tell us briefly about your goals and interest in this domain..."
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
@@ -665,18 +654,15 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 size={16} className="animate-spin" />
+                      <Loader2 size={16} className="animate-spin mr-2" />
                       <span>Submitting Application...</span>
                     </>
                   ) : (
-                    <>
-                      <span>Submit Application</span>
-                      <Send size={15} />
-                    </>
+                    <span>Submit Application</span>
                   )}
                 </button>
               </div>
