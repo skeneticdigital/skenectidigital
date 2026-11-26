@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowRight, Phone, Mail, ChevronDown, Globe, Smartphone, Code2, Users, ShieldCheck, TrendingUp, Search, Share2, Receipt } from 'lucide-react';
+import { Menu, X, ArrowRight, Phone, Mail, ChevronDown, Globe, Smartphone, Code2, Users, ShieldCheck, TrendingUp, Search, Share2, Receipt, GraduationCap } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/companyData';
 
 interface HeaderProps {
@@ -31,10 +31,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen]     = useState(false);
   const [productsOpen, setProductsOpen]     = useState(false);
+  const [careersOpen, setCareersOpen]       = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mobileCareersOpen, setMobileCareersOpen]   = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const productsDropdownRef = useRef<HTMLDivElement>(null);
+  const careersDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -50,6 +53,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
       }
       if (productsDropdownRef.current && !productsDropdownRef.current.contains(e.target as Node)) {
         setProductsOpen(false);
+      }
+      if (careersDropdownRef.current && !careersDropdownRef.current.contains(e.target as Node)) {
+        setCareersOpen(false);
       }
     };
     document.addEventListener('mousedown', handler);
@@ -227,6 +233,45 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                 )}
               </div>
 
+              {/* Careers dropdown */}
+              <div className="relative" ref={careersDropdownRef}>
+                <button
+                  onClick={() => setCareersOpen(!careersOpen)}
+                  className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer ${
+                    currentPage === 'careers' || currentPage === 'careers/internship' || currentPage === 'internship'
+                      ? 'text-blue-600 bg-blue-50/80 font-semibold'
+                      : 'text-slate-600 hover:text-blue-600'
+                  }`}
+                >
+                  Careers
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${careersOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+
+                {careersOpen && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 z-50">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Opportunities</p>
+                    <div className="flex flex-col gap-0.5">
+                      <button
+                        onClick={() => {
+                          setCareersOpen(false);
+                          handleNavClick('careers/internship');
+                        }}
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
+                      >
+                        <span className="text-blue-500 shrink-0"><GraduationCap size={16} /></span>
+                        <div>
+                          <p className="font-semibold text-slate-900 leading-tight">Internship</p>
+                          <p className="text-[11px] text-slate-400 mt-0.5">6 Domains · Live Projects</p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <button
                 onClick={() => handleNavClick('contact')}
                 className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
@@ -320,6 +365,41 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                         <span className="text-blue-400">{p.icon}</span>{p.label}
                       </button>
                     ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Careers accordion */}
+              <div>
+                <button
+                  onClick={() => setMobileCareersOpen(!mobileCareersOpen)}
+                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    currentPage === 'careers' || currentPage === 'careers/internship' || currentPage === 'internship'
+                      ? 'text-blue-600 bg-blue-50/80 font-semibold'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  <span>Careers</span>
+                  <ChevronDown
+                    size={15}
+                    className={`transition-transform ${mobileCareersOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+                {mobileCareersOpen && (
+                  <div className="pl-4 flex flex-col gap-1 mt-1">
+                    <button
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        handleNavClick('careers/internship');
+                      }}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left"
+                    >
+                      <span className="text-blue-500 shrink-0"><GraduationCap size={15} /></span>
+                      <div>
+                        <p className="font-semibold text-slate-900 text-xs">Internship</p>
+                        <p className="text-[10px] text-slate-400">6 Domains · Live Projects</p>
+                      </div>
+                    </button>
                   </div>
                 )}
               </div>

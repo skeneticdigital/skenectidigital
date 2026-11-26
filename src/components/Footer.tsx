@@ -15,6 +15,7 @@ import {
   Code2,
   Users,
   ShieldCheck,
+  GraduationCap,
 } from 'lucide-react';
 import {
   FacebookIcon,
@@ -131,6 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { id: 'home', label: 'Home', icon: <Home size={13} /> },
                 { id: 'about', label: 'About Us', icon: <Info size={13} /> },
                 { id: 'services', label: 'Services', icon: <Layers size={13} /> },
+                { id: 'careers/internship', label: 'Internship Program', icon: <GraduationCap size={13} /> },
                 { id: 'retail-pos', label: 'Retail POS Software', icon: <Layers size={13} /> },
                 { id: 'crm-services', label: 'CRM Software', icon: <Users size={13} /> },
                 { id: 'contact', label: 'Contact Us', icon: <PhoneCall size={13} /> },

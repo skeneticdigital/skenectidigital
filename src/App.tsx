@@ -14,6 +14,7 @@ import { AndroidAppDevPage } from './pages/AndroidAppDevPage';
 import { SoftwareDevPage } from './pages/SoftwareDevPage';
 import { CrmServicesPage } from './pages/CrmServicesPage';
 import { WebsiteMaintenancePage } from './pages/WebsiteMaintenancePage';
+import { InternshipPage } from './pages/InternshipPage';
 import { ServiceModal } from './components/ServiceModal';
 import { EnquiryModal, EnquiryContext } from './components/EnquiryModal';
 import { ServiceItem, SERVICES_DATA } from './data/companyData';
@@ -29,6 +30,9 @@ const SERVICE_PAGE_ROUTES = [
   'software-development',
   'crm-services',
   'website-maintenance',
+  'careers',
+  'careers/internship',
+  'internship',
 ];
 
 const VALID_ROUTES = ['home', 'about', 'services', 'contact', ...SERVICE_PAGE_ROUTES];
@@ -191,6 +195,12 @@ export default function App() {
             onOpenConsultation={handleOpenConsultation}
             onEnquirePackage={handleEnquirePackage}
           />
+        )}
+
+        {(currentPage === 'careers' ||
+          currentPage === 'careers/internship' ||
+          currentPage === 'internship') && (
+          <InternshipPage onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'contact' && (
