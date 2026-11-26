@@ -22,7 +22,24 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WhatsAppIcon } from './BrandIcons';
-import { VALID_DOMAINS, VALID_DURATIONS } from '../../api/internship';
+
+export const VALID_DOMAINS = [
+  'Website Development',
+  'WordPress Development',
+  'MERN Stack Development',
+  'MEAN Stack Development',
+  'Digital Marketing',
+  'SEO (Search Engine Optimization)',
+] as const;
+
+export const VALID_DURATIONS = [
+  '15 Days',
+  '30 Days',
+  '45 Days',
+  '3 Months',
+  '6 Months',
+  '9 Months',
+] as const;
 
 export interface InternshipModalProps {
   isOpen: boolean;
