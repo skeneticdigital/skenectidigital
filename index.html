@@ -14,35 +14,152 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Skenetic Digital – Web, Mobile &amp; Software Solutions" />
     <meta name="twitter:description" content="Premier digital technology agency specializing in custom website development, Android mobile apps, CRM systems, software engineering, and strategic digital marketing." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://skeneticdigital.com/" />
     
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Schema.org JSON-LD Structured Data -->
+    <!-- Schema.org JSON-LD Structured Data: Organization & ProfessionalService -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Skenetic Digital",
-      "url": "https://skeneticdigital.com/",
-      "logo": "https://skeneticdigital.com/wp-content/uploads/2025/11/logo2025-removebg-preview-1.png",
-      "description": "Premier digital solutions company delivering high-quality web development, Android app development, custom software, CRM systems, POS software, and digital marketing services.",
-      "telephone": "+919080917850",
-      "email": "skeneticdigital@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "137/24 Bhagavathi Bhavanam, SBI Opposite",
-        "addressLocality": "Srivilliputtur",
-        "addressRegion": "Tamil Nadu",
-        "postalCode": "626125",
-        "addressCountry": "India"
-      },
-      "sameAs": [
-        "https://www.facebook.com/skeneticdigital",
-        "https://www.instagram.com/skeneticdigital",
-        "https://www.linkedin.com/company/skeneticdigital"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://skeneticdigital.com/#organization",
+          "name": "Skenetic Digital",
+          "url": "https://skeneticdigital.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://skeneticdigital.com/skenetic_logo.png",
+            "caption": "Skenetic Digital"
+          },
+          "email": "skeneticdigital@gmail.com",
+          "telephone": "+919080917850",
+          "founder": {
+            "@type": "Person",
+            "name": "Seenivasaperumal G",
+            "jobTitle": "CEO & Founder"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "137/24 Bhagavathi Bhavanam, SBI Opposite",
+            "addressLocality": "Srivilliputtur",
+            "addressRegion": "Tamil Nadu",
+            "postalCode": "626125",
+            "addressCountry": "India"
+          },
+          "sameAs": [
+            "https://www.facebook.com/skeneticdigital",
+            "https://www.instagram.com/skeneticdigital",
+            "https://www.linkedin.com/company/skeneticdigital"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://skeneticdigital.com/#website",
+          "url": "https://skeneticdigital.com/",
+          "name": "Skenetic Digital",
+          "description": "Custom Website Development, Android Apps, Software Development, CRM, and SEO Services",
+          "publisher": {
+            "@id": "https://skeneticdigital.com/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://skeneticdigital.com/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://skeneticdigital.com/#service",
+          "name": "Skenetic Digital",
+          "url": "https://skeneticdigital.com/",
+          "logo": "https://skeneticdigital.com/skenetic_logo.png",
+          "image": "https://skeneticdigital.com/skenetic_logo.png",
+          "description": "Premier digital solutions company delivering high-quality web development, Android app development, custom software, CRM systems, POS software, and digital marketing services.",
+          "telephone": "+919080917850",
+          "email": "skeneticdigital@gmail.com",
+          "priceRange": "₹₹",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "137/24 Bhagavathi Bhavanam, SBI Opposite",
+            "addressLocality": "Srivilliputtur",
+            "addressRegion": "Tamil Nadu",
+            "postalCode": "626125",
+            "addressCountry": "India"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 9.5132,
+            "longitude": 77.6324
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "opens": "09:00",
+              "closes": "19:00"
+            }
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Digital & Software Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Contact Us",
+                  "url": "https://skeneticdigital.com/contact-us/"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "SEO (Search Engine Optimization)",
+                  "url": "https://skeneticdigital.com/seo/"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "About Us",
+                  "url": "https://skeneticdigital.com/about-us-3/"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Software Development",
+                  "url": "https://skeneticdigital.com/software-development/"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Website Development",
+                  "url": "https://skeneticdigital.com/website-development/"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Social Media Management",
+                  "url": "https://skeneticdigital.com/social-media-management/"
+                }
+              }
+            ]
+          }
+        }
       ]
     }
     </script>

@@ -44,7 +44,8 @@ const SERVICE_ROUTES: Record<string, string> = {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const handleNav = (page: string) => {
-    onNavigate(page);
+    const route = page === 'about' ? 'about-us-3' : page === 'contact' ? 'contact-us' : page;
+    onNavigate(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -130,12 +131,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="flex flex-col gap-2.5">
               {[
                 { id: 'home', label: 'Home', icon: <Home size={13} /> },
-                { id: 'about', label: 'About Us', icon: <Info size={13} /> },
+                { id: 'about-us-3', label: 'About Us', icon: <Info size={13} /> },
                 { id: 'services', label: 'Services', icon: <Layers size={13} /> },
                 { id: 'careers/internship', label: 'Internship Program', icon: <GraduationCap size={13} /> },
                 { id: 'retail-pos', label: 'Retail POS Software', icon: <Layers size={13} /> },
                 { id: 'crm-services', label: 'CRM Software', icon: <Users size={13} /> },
-                { id: 'contact', label: 'Contact Us', icon: <PhoneCall size={13} /> },
+                { id: 'contact-us', label: 'Contact Us', icon: <PhoneCall size={13} /> },
               ].map((item) => (
                 <li key={item.id}>
                   <button

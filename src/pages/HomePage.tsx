@@ -218,7 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="mt-8">
                 <button
-                  onClick={() => onNavigate('about')}
+                  onClick={() => onNavigate('about-us-3')}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20 cursor-pointer"
                 >
                   <span>Learn More About Us</span>

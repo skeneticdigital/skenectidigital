@@ -1,0 +1,57 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about-us-3/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about-us-3/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about-us-3/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about-us-3/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/internship",
+      "destination": "/careers/internship/",
+      "permanent": true
+    },
+    {
+      "source": "/internship/",
+      "destination": "/careers/internship/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

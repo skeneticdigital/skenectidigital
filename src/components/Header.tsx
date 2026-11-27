@@ -63,15 +63,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
   }, []);
 
   const handleNavClick = (pageId: string) => {
-    onNavigate(pageId);
+    // Normalise canonical route targets
+    const route = pageId === 'about' ? 'about-us-3' : pageId === 'contact' ? 'contact-us' : pageId;
+    onNavigate(route);
     setIsMobileMenuOpen(false);
     setServicesOpen(false);
     setProductsOpen(false);
+    setCareersOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleServiceClick = (serviceId: string) => {
-    // Map service IDs to their dedicated page routes
+    // Map service IDs to their exact canonical page routes
     const SERVICE_ROUTES: Record<string, string> = {
       'website-development': 'website-development',
       'android-app-development': 'android-app-development',
@@ -87,9 +90,11 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
     onNavigate(route);
     setServicesOpen(false);
     setProductsOpen(false);
+    setCareersOpen(false);
     setIsMobileMenuOpen(false);
     setMobileServicesOpen(false);
     setMobileProductsOpen(false);
+    setMobileCareersOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
