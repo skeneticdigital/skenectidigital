@@ -47,6 +47,21 @@ export const HomePage: React.FC<HomePageProps> = ({
     setExpandedFaq(expandedFaq === index ? null : index);
   };
 
+  const getServicePath = (serviceId: string): string => {
+    const routeMap: Record<string, string> = {
+      'website-development': '/website-development/',
+      'android-app-development': '/android-app-development/',
+      'software-development': '/software-development/',
+      'website-maintenance': '/website-maintenance/',
+      'social-media-ads': '/social-media-ads/',
+      'seo': '/seo/',
+      'social-media-management': '/social-media-management/',
+      'retail-pos-software': '/retail-pos/',
+      'crm-services': '/crm-services/',
+    };
+    return routeMap[serviceId] || '/services/';
+  };
+
   const handleServiceClick = (serviceId: string) => {
     const routeMap: Record<string, string> = {
       'website-development': 'website-development',
@@ -91,19 +106,27 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center gap-4 w-full sm:w-auto">
-                <button
-                  onClick={() => onNavigate('services')}
+                <a
+                  href="/services/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('services');
+                  }}
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-all duration-200 cursor-pointer active:scale-95"
                 >
                   <span>Explore Our Services</span>
                   <ArrowRight size={17} />
-                </button>
-                <button
-                  onClick={onOpenConsultation}
+                </a>
+                <a
+                  href="/contact-us/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenConsultation();
+                  }}
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 transition-all duration-200 cursor-pointer active:scale-95 shadow-xs"
                 >
                   <span>Request a Quote</span>
-                </button>
+                </a>
                 <a
                   href={whatsappHref}
                   target="_blank"
@@ -217,13 +240,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="mt-8">
-                <button
-                  onClick={() => onNavigate('about-us-3')}
+                <a
+                  href="/about-us-3/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('about-us-3');
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20 cursor-pointer"
                 >
                   <span>Learn More About Us</span>
                   <ArrowRight size={15} />
-                </button>
+                </a>
               </div>
             </div>
 
@@ -256,13 +283,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 IT &amp; Software Engineering
               </h3>
             </div>
-            <button
-              onClick={() => onNavigate('services')}
+            <a
+              href="/services/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('services');
+              }}
               className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
             >
               <span>View All</span>
               <ChevronRight size={14} />
-            </button>
+            </a>
           </div>
 
           {/* IT Services Cards with Images */}
@@ -297,13 +328,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 <div className="p-5 pt-0">
-                  <button
-                    onClick={() => handleServiceClick(service.id)}
+                  <a
+                    href={getServicePath(service.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleServiceClick(service.id);
+                    }}
                     className="w-full inline-flex items-center justify-between text-xs font-semibold text-blue-600 hover:text-blue-700 py-2 border-t border-slate-100 transition-colors cursor-pointer"
                   >
                     <span>Explore Service</span>
                     <ChevronRight size={14} />
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -351,13 +386,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 <div className="p-5 pt-0">
-                  <button
-                    onClick={() => handleServiceClick(service.id)}
+                  <a
+                    href={getServicePath(service.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleServiceClick(service.id);
+                    }}
                     className="w-full inline-flex items-center justify-between text-xs font-semibold text-blue-600 hover:text-blue-700 py-2 border-t border-slate-100 transition-colors cursor-pointer"
                   >
                     <span>View Packages</span>
                     <ChevronRight size={14} />
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -427,13 +466,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 <div className="p-6 sm:p-7 pt-0 flex items-center gap-3">
-                  <button
-                    onClick={() => handleServiceClick(product.id)}
+                  <a
+                    href={getServicePath(product.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleServiceClick(product.id);
+                    }}
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
                   >
                     <span>View Features &amp; Pricing</span>
                     <ArrowRight size={15} />
-                  </button>
+                  </a>
                   <a
                     href={whatsappHref}
                     target="_blank"
@@ -503,13 +546,17 @@ export const HomePage: React.FC<HomePageProps> = ({
             Reach out to our engineering and marketing experts for a free technical consultation and customized project proposal.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={onOpenConsultation}
+            <a
+              href="/contact-us/"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenConsultation();
+              }}
               className="inline-flex items-center gap-2 bg-white text-blue-900 hover:bg-blue-50 px-7 py-3.5 rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-md cursor-pointer active:scale-95"
             >
               <span>Request Free Consultation</span>
               <ArrowRight size={16} />
-            </button>
+            </a>
             <a
               href={whatsappHref}
               target="_blank"

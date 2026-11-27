@@ -589,18 +589,26 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
             ))}
           </div>
           <div className="flex flex-wrap justify-center gap-4">
-            <button
-              onClick={onOpenConsultation}
+            <a
+              href="/contact-us/"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenConsultation();
+              }}
               className="inline-flex items-center gap-2 bg-white text-blue-600 hover:bg-blue-50 px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg cursor-pointer"
             >
               Get Free Consultation <ArrowRight className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => onNavigate('website-maintenance')}
+            </a>
+            <a
+              href="/website-maintenance/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('website-maintenance');
+              }}
               className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white text-white px-7 py-3.5 rounded-xl font-semibold transition-all cursor-pointer"
             >
               Explore AMC Plans
-            </button>
+            </a>
           </div>
         </div>
       </section>

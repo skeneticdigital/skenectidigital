@@ -450,12 +450,16 @@ export const WebsiteMaintenancePage: React.FC<WebsiteMaintenancePageProps> = ({
             >
               Choose Your AMC Plan <ArrowRight className="w-5 h-5" />
             </button>
-            <button
-              onClick={() => onNavigate('contact')}
+            <a
+              href="/contact-us/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact-us');
+              }}
               className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white text-white px-7 py-3.5 rounded-xl font-semibold transition-all cursor-pointer"
             >
               Contact Us
-            </button>
+            </a>
           </div>
         </div>
       </section>

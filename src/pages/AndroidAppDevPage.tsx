@@ -167,12 +167,16 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
               >
                 View App Packages <ArrowRight className="w-5 h-5" />
               </button>
-              <button
-                onClick={() => onNavigate('contact')}
+              <a
+                href="/contact-us/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact-us');
+                }}
                 className="inline-flex items-center gap-2 border-2 border-slate-300 hover:border-teal-600 text-slate-700 hover:text-teal-600 px-8 py-3.5 rounded-xl font-semibold transition-all cursor-pointer"
               >
                 Contact Us
-              </button>
+              </a>
             </div>
           </div>
         </div>

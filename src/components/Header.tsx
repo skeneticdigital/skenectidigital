@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowRight, Phone, Mail, ChevronDown, Globe, Smartphone, Code2, Users, ShieldCheck, TrendingUp, Search, Share2, Receipt, GraduationCap } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data/companyData';
+import { routeToPath, RouteKey } from '../App';
 
 interface HeaderProps {
   currentPage: string;
@@ -9,21 +10,22 @@ interface HeaderProps {
 }
 
 const IT_SERVICES = [
-  { id: 'website-development',    label: 'Website Development',     icon: <Globe size={15} /> },
-  { id: 'android-app-development', label: 'Android App Development', icon: <Smartphone size={15} /> },
-  { id: 'software-development',   label: 'Software Development',    icon: <Code2 size={15} /> },
-  { id: 'website-maintenance',    label: 'Website Maintenance',     icon: <ShieldCheck size={15} /> },
+  { id: 'website-development',     path: '/website-development/',     label: 'Website Development',     icon: <Globe size={15} /> },
+  { id: 'android-app-development', path: '/android-app-development/', label: 'Android App Development', icon: <Smartphone size={15} /> },
+  { id: 'software-development',    path: '/software-development/',    label: 'Software Development',    icon: <Code2 size={15} /> },
+  { id: 'crm-services',            path: '/crm-services/',            label: 'CRM Services',            icon: <Users size={15} /> },
+  { id: 'website-maintenance',     path: '/website-maintenance/',     label: 'Website Maintenance',     icon: <ShieldCheck size={15} /> },
 ];
 
 const DIGITAL_MARKETING_SERVICES = [
-  { id: 'social-media-ads',         label: 'Social Media Ads',        icon: <TrendingUp size={15} /> },
-  { id: 'seo',                      label: 'SEO',                     icon: <Search size={15} /> },
-  { id: 'social-media-management',  label: 'Social Media Management', icon: <Share2 size={15} /> },
+  { id: 'social-media-ads',         path: '/social-media-ads/',        label: 'Social Media Ads',        icon: <TrendingUp size={15} /> },
+  { id: 'seo',                      path: '/seo/',                     label: 'SEO',                     icon: <Search size={15} /> },
+  { id: 'social-media-management',  path: '/social-media-management/', label: 'Social Media Management', icon: <Share2 size={15} /> },
 ];
 
 const PRODUCTS = [
-  { id: 'retail-pos-software', label: 'Retail POS Software', icon: <Receipt size={15} /> },
-  { id: 'crm-services', label: 'CRM Software', icon: <Users size={15} /> },
+  { id: 'retail-pos-software', path: '/retail-pos/',   label: 'Retail POS Software', icon: <Receipt size={15} /> },
+  { id: 'crm-services',        path: '/crm-services/', label: 'CRM Software',        icon: <Users size={15} /> },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenConsultation }) => {
@@ -111,9 +113,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
           <div className="flex items-center justify-between gap-6">
 
             {/* Logo */}
-            <button
-              onClick={() => handleNavClick('home')}
-              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg shrink-0"
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('home');
+              }}
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg shrink-0 cursor-pointer"
               aria-label="Skenetic Digital Home"
             >
               <img
@@ -122,24 +128,32 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                 className="h-12 sm:h-14 lg:h-16 w-auto object-contain"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />
-            </button>
+            </a>
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-0.5">
 
-              <button
-                onClick={() => handleNavClick('home')}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('home');
+                }}
                 className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Home
-              </button>
+              </a>
 
-              <button
-                onClick={() => handleNavClick('about')}
+              <a
+                href="/about-us-3/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('about-us-3');
+                }}
                 className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
               >
                 About Us
-              </button>
+              </a>
 
               {/* Services dropdown */}
               <div className="relative" ref={dropdownRef}>
@@ -164,14 +178,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">IT Services</p>
                         <div className="flex flex-col gap-0.5">
                           {IT_SERVICES.map((s) => (
-                            <button
+                            <a
                               key={s.id}
-                              onClick={() => handleServiceClick(s.id)}
+                              href={s.path}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleServiceClick(s.id);
+                              }}
                               className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
                             >
                               <span className="text-blue-500 shrink-0">{s.icon}</span>
                               {s.label}
-                            </button>
+                            </a>
                           ))}
                         </div>
                       </div>
@@ -181,26 +199,34 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Digital Marketing</p>
                         <div className="flex flex-col gap-0.5">
                           {DIGITAL_MARKETING_SERVICES.map((s) => (
-                            <button
+                            <a
                               key={s.id}
-                              onClick={() => handleServiceClick(s.id)}
+                              href={s.path}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleServiceClick(s.id);
+                              }}
                               className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
                             >
                               <span className="text-blue-500 shrink-0">{s.icon}</span>
                               {s.label}
-                            </button>
+                            </a>
                           ))}
                         </div>
                       </div>
 
                     </div>
                     <div className="mt-3 pt-3 border-t border-slate-100">
-                      <button
-                        onClick={() => handleNavClick('services')}
-                        className="w-full text-center text-sm text-blue-600 font-semibold hover:text-blue-700 transition-colors py-1"
+                      <a
+                        href="/services/"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavClick('services');
+                        }}
+                        className="block w-full text-center text-sm text-blue-600 font-semibold hover:text-blue-700 transition-colors py-1 cursor-pointer"
                       >
                         View All Services →
-                      </button>
+                      </a>
                     </div>
                   </div>
                 )}
@@ -224,14 +250,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Our Products</p>
                     <div className="flex flex-col gap-0.5">
                       {PRODUCTS.map((p) => (
-                        <button
+                        <a
                           key={p.id}
-                          onClick={() => handleServiceClick(p.id)}
+                          href={p.path}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleServiceClick(p.id);
+                          }}
                           className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-150 cursor-pointer text-left"
                         >
                           <span className="text-blue-500 shrink-0">{p.icon}</span>
                           {p.label}
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </div>
@@ -259,8 +289,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                   <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 z-50">
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Opportunities</p>
                     <div className="flex flex-col gap-0.5">
-                      <button
-                        onClick={() => {
+                      <a
+                        href="/careers/internship/"
+                        onClick={(e) => {
+                          e.preventDefault();
                           setCareersOpen(false);
                           handleNavClick('careers/internship');
                         }}
@@ -271,18 +303,22 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                           <p className="font-semibold text-slate-900 leading-tight">Internship</p>
                           <p className="text-[11px] text-slate-400 mt-0.5">6 Domains · Live Projects</p>
                         </div>
-                      </button>
+                      </a>
                     </div>
                   </div>
                 )}
               </div>
 
-              <button
-                onClick={() => handleNavClick('contact')}
+              <a
+                href="/contact-us/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('contact-us');
+                }}
                 className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Contact Us
-              </button>
+              </a>
             </nav>
 
             {/* Desktop CTA */}
@@ -314,15 +350,27 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
           <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg">
             <div className="flex flex-col gap-1">
 
-              {['home', 'about'].map((id) => (
-                <button
-                  key={id}
-                  onClick={() => handleNavClick(id)}
-                  className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors capitalize"
-                >
-                  {id === 'home' ? 'Home' : 'About Us'}
-                </button>
-              ))}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('home');
+                }}
+                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              >
+                Home
+              </a>
+
+              <a
+                href="/about-us-3/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('about-us-3');
+                }}
+                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              >
+                About Us
+              </a>
 
               {/* Mobile Services accordion */}
               <div>
@@ -337,17 +385,31 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                   <div className="pl-4 flex flex-col gap-1 mt-1">
                     <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-3 pt-1">IT Services</p>
                     {IT_SERVICES.map((s) => (
-                      <button key={s.id} onClick={() => handleServiceClick(s.id)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
+                      <a
+                        key={s.id}
+                        href={s.path}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleServiceClick(s.id);
+                        }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left"
+                      >
                         <span className="text-blue-400">{s.icon}</span>{s.label}
-                      </button>
+                      </a>
                     ))}
                     <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-3 pt-2">Digital Marketing</p>
                     {DIGITAL_MARKETING_SERVICES.map((s) => (
-                      <button key={s.id} onClick={() => handleServiceClick(s.id)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
+                      <a
+                        key={s.id}
+                        href={s.path}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleServiceClick(s.id);
+                        }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left"
+                      >
                         <span className="text-blue-400">{s.icon}</span>{s.label}
-                      </button>
+                      </a>
                     ))}
                   </div>
                 )}
@@ -365,10 +427,17 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                 {mobileProductsOpen && (
                   <div className="pl-4 flex flex-col gap-1 mt-1">
                     {PRODUCTS.map((p) => (
-                      <button key={p.id} onClick={() => handleServiceClick(p.id)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left">
+                      <a
+                        key={p.id}
+                        href={p.path}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleServiceClick(p.id);
+                        }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors text-left"
+                      >
                         <span className="text-blue-400">{p.icon}</span>{p.label}
-                      </button>
+                      </a>
                     ))}
                   </div>
                 )}
@@ -392,8 +461,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                 </button>
                 {mobileCareersOpen && (
                   <div className="pl-4 flex flex-col gap-1 mt-1">
-                    <button
-                      onClick={() => {
+                    <a
+                      href="/careers/internship/"
+                      onClick={(e) => {
+                        e.preventDefault();
                         setIsMobileMenuOpen(false);
                         handleNavClick('careers/internship');
                       }}
@@ -404,17 +475,21 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                         <p className="font-semibold text-slate-900 text-xs">Internship</p>
                         <p className="text-[10px] text-slate-400">6 Domains · Live Projects</p>
                       </div>
-                    </button>
+                    </a>
                   </div>
                 )}
               </div>
 
-              <button
-                onClick={() => handleNavClick('contact')}
+              <a
+                href="/contact-us/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('contact-us');
+                }}
                 className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
               >
                 Contact Us
-              </button>
+              </a>
 
               <div className="pt-3 mt-1 border-t border-slate-200">
                 <button

@@ -114,6 +114,10 @@ export const normalizeRoute = (rawInput: string): RouteKey => {
     case 'careers/internship':
     case 'internship':
       return 'careers/internship';
+    case 'billing-software':
+    case 'billing':
+    case 'pos':
+      return 'retail-pos';
     default:
       return 'home';
   }

@@ -64,13 +64,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={() => onNavigate('services')}
+                <a
+                  href="/services/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('services');
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-200 cursor-pointer"
                 >
                   <span>Explore What We Build</span>
                   <ArrowRight size={16} />
-                </button>
+                </a>
                 <button
                   onClick={onOpenConsultation}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-colors cursor-pointer shadow-sm"
@@ -339,13 +343,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
             Start a conversation with our engineering and digital strategy specialists. We are here to help turn your ideas into high-performing digital realities.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => onNavigate('contact')}
+            <a
+              href="/contact-us/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact-us');
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all cursor-pointer"
             >
               <span>Get in Touch With Us</span>
               <ArrowRight size={16} />
-            </button>
+            </a>
             <a
               href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-all shadow-sm"

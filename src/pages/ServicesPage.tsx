@@ -31,6 +31,18 @@ const SERVICE_PAGE_MAP: Record<string, string> = {
   'retail-pos-software': 'retail-pos',
 };
 
+const SERVICE_PAGE_URLS: Record<string, string> = {
+  'website-development': '/website-development/',
+  'android-app-development': '/android-app-development/',
+  'software-development': '/software-development/',
+  'crm-services': '/crm-services/',
+  'website-maintenance': '/website-maintenance/',
+  'social-media-ads': '/social-media-ads/',
+  'seo': '/seo/',
+  'social-media-management': '/social-media-management/',
+  'retail-pos-software': '/retail-pos/',
+};
+
 export const ServicesPage: React.FC<ServicesPageProps> = ({
   onNavigate,
   onSelectService,
@@ -163,13 +175,27 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
 
                 <div className="p-6 pt-0 border-t border-slate-100 flex items-center justify-between">
-                  <button
-                    onClick={() => handleOpenServicePage(service)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
-                  >
-                    <span>Explore Service &amp; Plans</span>
-                    <ChevronRight size={15} />
-                  </button>
+                  {SERVICE_PAGE_URLS[service.id] ? (
+                    <a
+                      href={SERVICE_PAGE_URLS[service.id]}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleOpenServicePage(service);
+                      }}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
+                    >
+                      <span>Explore Service &amp; Plans</span>
+                      <ChevronRight size={15} />
+                    </a>
+                  ) : (
+                    <button
+                      onClick={() => handleOpenServicePage(service)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
+                    >
+                      <span>Explore Service &amp; Plans</span>
+                      <ChevronRight size={15} />
+                    </button>
+                  )}
 
                   <button
                     onClick={() =>
@@ -208,13 +234,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   From architecting your initial MVP to continuous security monitoring and performance optimization, we serve as your extended engineering team.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
-                  <button
-                    onClick={() => onNavigate('contact')}
+                  <a
+                    href="/contact-us/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('contact-us');
+                    }}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors cursor-pointer shadow-md shadow-blue-200"
                   >
                     <span>Schedule Project Discussion</span>
                     <ArrowRight size={16} />
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -243,13 +273,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             Talk directly to our technical consultants to receive an honest timeline estimate and architectural recommendation.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => onNavigate('contact')}
+            <a
+              href="/contact-us/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact-us');
+              }}
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all cursor-pointer"
             >
               <span>Get Free Technical Consultation</span>
               <ArrowRight size={16} />
-            </button>
+            </a>
             <a
               href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-all shadow-sm"

@@ -42,6 +42,26 @@
       "source": "/internship/",
       "destination": "/careers/internship/",
       "permanent": true
+    },
+    {
+      "source": "/billing-software",
+      "destination": "/retail-pos/",
+      "permanent": true
+    },
+    {
+      "source": "/billing-software/",
+      "destination": "/retail-pos/",
+      "permanent": true
+    },
+    {
+      "source": "/billing",
+      "destination": "/retail-pos/",
+      "permanent": true
+    },
+    {
+      "source": "/billing/",
+      "destination": "/retail-pos/",
+      "permanent": true
     }
   ],
   "rewrites": [

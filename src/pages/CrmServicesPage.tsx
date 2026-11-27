@@ -782,13 +782,16 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
               <WhatsAppIcon size={18} />
               <span>Chat on WhatsApp</span>
             </a>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <a
+              href="/contact-us/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact-us');
+              }}
               className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 border border-blue-400/50 transition-all cursor-pointer"
             >
               <span>Contact Us</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
