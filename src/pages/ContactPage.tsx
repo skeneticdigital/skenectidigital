@@ -99,29 +99,40 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.fullName.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          service: formData.service,
-          packageName: formData.packageName,
-          message: formData.message.trim(),
-          source: 'Contact Us Page',
-          website: formData.website,
-        }),
+      const waUrl = buildWhatsAppEnquiryUrl(formData.service, formData.packageName, {
+        name: formData.fullName.trim() || undefined,
+        phone: formData.phone.trim() || undefined,
+        email: formData.email.trim() || undefined,
+        message: formData.message.trim() || undefined,
       });
 
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        fieldErrors?: Record<string, string>;
-      };
+      try {
+        const response = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.fullName.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone.trim(),
+            service: formData.service,
+            packageName: formData.packageName,
+            message: formData.message.trim(),
+            source: 'Contact Us Page',
+            website: formData.website,
+          }),
+        });
 
-      if (!response.ok || !data.ok) {
-        if (data.fieldErrors) {
+        const data = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          fieldErrors?: Record<string, string>;
+        };
+
+        if (response.ok && data?.ok) {
+          setIsSubmitted(true);
+          window.open(waUrl, '_blank');
+          return;
+        } else if (data?.fieldErrors) {
           setErrors((prev) => ({
             ...prev,
             fullName: data.fieldErrors?.name || prev.fullName,
@@ -129,15 +140,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
             phone: data.fieldErrors?.phone || prev.phone,
             message: data.fieldErrors?.message || prev.message,
           }));
+          setServerError(data.error || 'Please correct the highlighted errors and try again.');
+          return;
         }
-        setServerError(
-          data.error ||
-            'Unable to send your message right now. Please try again or reach us directly on WhatsApp.'
-        );
-        return;
+      } catch (apiErr) {
+        console.warn('API submission failed, falling back to direct WhatsApp:', apiErr);
       }
 
       setIsSubmitted(true);
+      window.open(waUrl, '_blank');
       setFormData({
         fullName: '',
         email: '',

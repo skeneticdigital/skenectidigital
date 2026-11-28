@@ -22,6 +22,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WhatsAppIcon } from './BrandIcons';
+import { COMPANY_DETAILS } from '../data/companyData';
 
 export const VALID_DOMAINS = [
   'Website Development',
@@ -199,27 +200,69 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
         resumeFileType: resumeFile?.type,
       };
 
-      const res = await fetch('/api/internship', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      // Construct detailed WhatsApp message containing all submitted details
+      const waText = [
+        `*New Internship Application - Skenetic Digital*`,
+        ``,
+        `*Personal Information:*`,
+        `• Name: ${fullName.trim()}`,
+        `• Email: ${email.trim()}`,
+        `• Phone: ${phone.trim()}`,
+        whatsapp.trim() ? `• WhatsApp: ${whatsapp.trim()}` : null,
+        ``,
+        `*Academic Details:*`,
+        `• College: ${collegeName.trim()}`,
+        `• Degree/Course: ${degree.trim()}`,
+        `• Year of Study: ${currentYear}`,
+        `• City/Location: ${city.trim()}`,
+        ``,
+        `*Internship Preferences:*`,
+        `• Domain: ${domain}`,
+        `• Duration: ${duration}`,
+        skills.trim() ? `• Skills: ${skills.trim()}` : null,
+        portfolioUrl.trim() ? `• Portfolio/Profile: ${portfolioUrl.trim()}` : null,
+        reason.trim() ? `• Statement/Reason: ${reason.trim()}` : null,
+        resumeFile ? `• Resume Attached: ${resumeFile.name}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n');
 
-      const data = await res.json();
+      const waTargetNumber = COMPANY_DETAILS.whatsapp || '919080917850';
+      const directWhatsAppUrl = `https://wa.me/${waTargetNumber}?text=${encodeURIComponent(waText)}`;
 
-      if (res.ok && data.ok) {
-        setIsSuccess(true);
-        setApplicationId(data.applicationId || 'SK-INT-SUCCESS');
-      } else {
-        if (data.fieldErrors) {
+      // Try sending to backend API
+      try {
+        const res = await fetch('/api/internship', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => null);
+
+        if (res.ok && data?.ok) {
+          setIsSuccess(true);
+          setApplicationId(data.applicationId || 'SK-INT-SUCCESS');
+          // Automatically trigger WhatsApp redirect
+          window.open(directWhatsAppUrl, '_blank');
+          return;
+        } else if (data?.fieldErrors) {
           setFieldErrors(data.fieldErrors);
+          setServerError(data.error || 'Please correct the highlighted errors and try again.');
+          return;
         }
-        setServerError(data.error || 'Failed to submit application. Please try again.');
+      } catch (apiErr) {
+        console.warn('API submission failed, falling back to direct WhatsApp:', apiErr);
       }
+
+      // If backend was unreachable or in dev mode without SMTP, still succeed and open WhatsApp
+      setIsSuccess(true);
+      setApplicationId(`SK-INT-${Date.now().toString().slice(-6)}`);
+      window.open(directWhatsAppUrl, '_blank');
     } catch (err: any) {
       console.error('Submission error:', err);
       setServerError(
-        'Unable to reach the server. Please check your connection or contact us via WhatsApp.'
+        'Unable to complete submission. Please check your connection or contact us via WhatsApp.'
       );
     } finally {
       setIsSubmitting(false);
@@ -314,9 +357,18 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
             /* Application Form */
             <form onSubmit={handleSubmit} className="space-y-6">
               {serverError && (
-                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-3">
-                  <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-500" />
-                  <span>{serverError}</span>
+                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex flex-col gap-2">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-500" />
+                    <span className="font-semibold">{serverError}</span>
+                  </div>
+                  {Object.keys(fieldErrors).length > 0 && (
+                    <ul className="list-disc list-inside text-xs text-red-600 pl-7 space-y-0.5">
+                      {Object.entries(fieldErrors).map(([key, msg]) => (
+                        <li key={key}>{msg}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               )}
 
@@ -449,7 +501,9 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                     <select
                       value={currentYear}
                       onChange={(e) => setCurrentYear(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                      className={`w-full px-4 py-2.5 rounded-xl border ${
+                        fieldErrors.currentYear ? 'border-red-400 bg-red-50/30' : 'border-slate-200 bg-white'
+                      } text-sm focus:outline-none focus:ring-2 focus:ring-blue-500`}
                     >
                       <option value="1st Year">1st Year</option>
                       <option value="2nd Year">2nd Year</option>
@@ -457,6 +511,9 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                       <option value="Final Year">Final Year</option>
                       <option value="Recent Graduate">Recent Graduate</option>
                     </select>
+                    {fieldErrors.currentYear && (
+                      <p className="mt-1 text-xs text-red-600">{fieldErrors.currentYear}</p>
+                    )}
                   </div>
 
                   {/* City */}
@@ -495,7 +552,9 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                     <select
                       value={domain}
                       onChange={(e) => setDomain(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-blue-700 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className={`w-full px-4 py-2.5 rounded-xl border ${
+                        fieldErrors.domain ? 'border-red-400 bg-red-50/30' : 'border-slate-200 bg-blue-50/40'
+                      } text-sm font-medium text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500`}
                     >
                       {VALID_DOMAINS.map((d) => (
                         <option key={d} value={d}>
@@ -503,6 +562,9 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                         </option>
                       ))}
                     </select>
+                    {fieldErrors.domain && (
+                      <p className="mt-1 text-xs text-red-600">{fieldErrors.domain}</p>
+                    )}
                   </div>
 
                   {/* Select Duration */}
@@ -513,7 +575,9 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                     <select
                       value={duration}
                       onChange={(e) => setDuration(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className={`w-full px-4 py-2.5 rounded-xl border ${
+                        fieldErrors.duration ? 'border-red-400 bg-red-50/30' : 'border-slate-200 bg-white'
+                      } text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500`}
                     >
                       {VALID_DURATIONS.map((dur) => (
                         <option key={dur} value={dur}>
@@ -521,6 +585,9 @@ export const InternshipModal: React.FC<InternshipModalProps> = ({
                         </option>
                       ))}
                     </select>
+                    {fieldErrors.duration && (
+                      <p className="mt-1 text-xs text-red-600">{fieldErrors.duration}</p>
+                    )}
                   </div>
                 </div>
               </div>

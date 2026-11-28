@@ -165,45 +165,65 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ enquiry, onClose }) 
     if (!validate()) return;
 
     setIsSubmitting(true);
+
+    const targetWaUrl = buildWhatsAppEnquiryUrl(service, packageName, {
+      name: name.trim() || undefined,
+      businessName: isCrm && businessName.trim() ? businessName.trim() : undefined,
+      phone: phone.trim() || undefined,
+      email: email.trim() || undefined,
+      billingPreference: isCrm ? billingPreference : undefined,
+      setupFee: isCrm && crmMeta ? crmMeta.setupFee : undefined,
+      subscriptionAmount: isCrm && crmMeta ? crmMeta.subscriptionAmount : undefined,
+      usersCount: isCrm ? usersCount : undefined,
+      message: message.trim() || undefined,
+    });
+
     try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          businessName: isCrm ? businessName.trim() : undefined,
-          phone: phone.trim(),
-          email: email.trim(),
-          service,
-          packageName,
-          billingPreference: isCrm ? billingPreference : undefined,
-          setupFee: isCrm && crmMeta ? crmMeta.setupFee : undefined,
-          subscriptionAmount: isCrm && crmMeta ? crmMeta.subscriptionAmount : undefined,
-          usersCount: isCrm ? usersCount : undefined,
-          message: message.trim(),
-          source: isCrm ? 'CRM Software Pricing Modal' : 'Package Enquiry Modal',
-          website: honeypot,
-        }),
-      });
+      try {
+        const response = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.trim(),
+            businessName: isCrm ? businessName.trim() : undefined,
+            phone: phone.trim(),
+            email: email.trim(),
+            service,
+            packageName,
+            billingPreference: isCrm ? billingPreference : undefined,
+            setupFee: isCrm && crmMeta ? crmMeta.setupFee : undefined,
+            subscriptionAmount: isCrm && crmMeta ? crmMeta.subscriptionAmount : undefined,
+            usersCount: isCrm ? usersCount : undefined,
+            message: message.trim(),
+            source: isCrm ? 'CRM Software Pricing Modal' : 'Package Enquiry Modal',
+            website: honeypot,
+          }),
+        });
 
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        fieldErrors?: Record<string, string>;
-      };
+        const data = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          fieldErrors?: Record<string, string>;
+        };
 
-      if (!response.ok || !data.ok) {
-        if (data.fieldErrors) {
+        if (response.ok && data?.ok) {
+          setIsSubmitted(true);
+          window.open(targetWaUrl, '_blank');
+          return;
+        } else if (data?.fieldErrors) {
           setErrors((prev) => ({ ...prev, ...data.fieldErrors }));
+          setServerError(
+            data.error ||
+              'Please correct the highlighted errors and try again.'
+          );
+          return;
         }
-        setServerError(
-          data.error ||
-            'Unable to send your enquiry right now. Please try again or contact us directly via WhatsApp.'
-        );
-        return;
+      } catch (apiErr) {
+        console.warn('API submission failed, falling back to direct WhatsApp:', apiErr);
       }
 
       setIsSubmitted(true);
+      window.open(targetWaUrl, '_blank');
     } catch {
       setServerError(
         'Network error while sending your enquiry. Please check your connection or enquire directly on WhatsApp.'

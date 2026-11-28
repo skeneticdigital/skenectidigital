@@ -46,6 +46,7 @@ export const VALID_DOMAINS = [
   'MEAN Stack Development',
   'Digital Marketing',
   'SEO',
+  'SEO (Search Engine Optimization)',
 ] as const;
 
 export const VALID_DURATIONS = [
