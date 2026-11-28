@@ -34,7 +34,7 @@ export const COMPANY_DETAILS = {
   whatsapp: '919080917850',
   phones: [
     { display: '+91 9080917850', raw: '+919080917850' },
-    { display: '+91 8124996319', raw: '+918124996319' },
+    { display: '+91 83002 26818', raw: '+918300226818' },
   ],
   address: {
     line1: '137/24 Bhagavathi Bhavanam, SBI Opposite',
