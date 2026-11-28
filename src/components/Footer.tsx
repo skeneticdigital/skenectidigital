@@ -204,7 +204,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { id: 'website-development', path: '/website-development/', label: 'Website Development', icon: <Globe size={13} /> },
                 { id: 'android-app-development', path: '/android-app-development/', label: 'Android App Development', icon: <Smartphone size={13} /> },
                 { id: 'software-development', path: '/software-development/', label: 'Software Development', icon: <Code2 size={13} /> },
-                { id: 'crm-services', path: '/crm-services/', label: 'CRM Services', icon: <Users size={13} /> },
                 { id: 'website-maintenance', path: '/website-maintenance/', label: 'Website Maintenance', icon: <ShieldCheck size={13} /> },
               ].map((item) => (
                 <li key={item.id}>

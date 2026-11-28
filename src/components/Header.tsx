@@ -13,7 +13,6 @@ const IT_SERVICES = [
   { id: 'website-development',     path: '/website-development/',     label: 'Website Development',     icon: <Globe size={15} /> },
   { id: 'android-app-development', path: '/android-app-development/', label: 'Android App Development', icon: <Smartphone size={15} /> },
   { id: 'software-development',    path: '/software-development/',    label: 'Software Development',    icon: <Code2 size={15} /> },
-  { id: 'crm-services',            path: '/crm-services/',            label: 'CRM Services',            icon: <Users size={15} /> },
   { id: 'website-maintenance',     path: '/website-maintenance/',     label: 'Website Maintenance',     icon: <ShieldCheck size={15} /> },
 ];
 
