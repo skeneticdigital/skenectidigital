@@ -37,41 +37,54 @@ h1, h2, h3, h4, h5, h6, .font-display {
   letter-spacing: -0.02em;
 }
 
-/* Base Body Content - Consistent 15px mobile, 15px tablet, 16px desktop */
+/* Base Body Content - Exact 14px as requested for crisp, uniform reading across all devices */
 p, li, dd, dt, address, blockquote {
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-  font-size: 0.9375rem; /* 15px */
+  font-size: 14px !important;
   line-height: 1.65;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   p, li, dd, dt, address, blockquote {
-    font-size: 1rem; /* 16px desktop */
+    font-size: 14px !important;
     line-height: 1.7;
   }
 }
 
-/* Normalization for utility text sizes to avoid erratic sizes on mobile */
+@media (min-width: 1024px) {
+  p, li, dd, dt, address, blockquote {
+    font-size: 14.5px !important;
+    line-height: 1.7;
+  }
+}
+
+/* Normalization for utility text sizes to guarantee perfect harmony */
 .text-xs {
-  font-size: 0.75rem !important; /* 12px */
-  line-height: 1.4 !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
 }
 
 .text-sm {
-  font-size: 0.875rem !important; /* 14px */
+  font-size: 13.5px !important;
   line-height: 1.55 !important;
 }
 
 .text-base {
-  font-size: 0.9375rem !important; /* 15px */
+  font-size: 14px !important;
   line-height: 1.65 !important;
 }
 
 @media (min-width: 1024px) {
   .text-base {
-    font-size: 1rem !important; /* 16px */
+    font-size: 14.5px !important;
     line-height: 1.7 !important;
   }
+}
+
+/* Image quality and sharpness preservation across retina / high-DPI screens */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
 }
 
 /* Standardized responsive Headings */
