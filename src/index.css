@@ -28,7 +28,7 @@ body {
 }
 
 /* =========================================================================
-   UNIFIED TYPOGRAPHY HIERARCHY (Poppins everywhere, balanced across mobile/tablet/desktop)
+   UNIFIED TYPOGRAPHY HIERARCHY (Poppins everywhere, exact 14px body content)
 ========================================================================= */
 
 h1, h2, h3, h4, h5, h6, .font-display {
@@ -37,54 +37,23 @@ h1, h2, h3, h4, h5, h6, .font-display {
   letter-spacing: -0.02em;
 }
 
-/* Base Body Content - Exact 14px as requested for crisp, uniform reading across all devices */
+/* Base Body Content - Exact 14px across all screen sizes (mobile, tablet, desktop) */
 p, li, dd, dt, address, blockquote {
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   font-size: 14px !important;
   line-height: 1.65;
 }
 
-@media (min-width: 768px) {
-  p, li, dd, dt, address, blockquote {
-    font-size: 14px !important;
-    line-height: 1.7;
-  }
-}
-
-@media (min-width: 1024px) {
-  p, li, dd, dt, address, blockquote {
-    font-size: 14.5px !important;
-    line-height: 1.7;
-  }
-}
-
-/* Normalization for utility text sizes to guarantee perfect harmony */
-.text-xs {
-  font-size: 12px !important;
-  line-height: 1.45 !important;
-}
-
-.text-sm {
-  font-size: 13.5px !important;
-  line-height: 1.55 !important;
-}
-
-.text-base {
+/* Content paragraph text sizes matching 14px standard */
+.text-sm, .text-base, p.text-sm, p.text-base, span.text-sm, span.text-base {
   font-size: 14px !important;
   line-height: 1.65 !important;
 }
 
-@media (min-width: 1024px) {
-  .text-base {
-    font-size: 14.5px !important;
-    line-height: 1.7 !important;
-  }
-}
-
-/* Image quality and sharpness preservation across retina / high-DPI screens */
-img {
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: auto;
+/* Secondary labels and badges */
+.text-xs {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
 }
 
 /* Standardized responsive Headings */
@@ -102,6 +71,22 @@ h3, .text-2xl {
 
 h4, .text-xl {
   line-height: 1.35;
+}
+
+/* Responsive adjustments for headings on mobile */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.75rem !important; /* 28px */
+    line-height: 1.25 !important;
+  }
+  h2 {
+    font-size: 1.5rem !important; /* 24px */
+    line-height: 1.3 !important;
+  }
+  h3 {
+    font-size: 1.25rem !important; /* 20px */
+    line-height: 1.35 !important;
+  }
 }
 
 /* Form inputs & buttons consistency */

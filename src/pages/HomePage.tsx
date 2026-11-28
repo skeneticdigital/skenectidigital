@@ -159,17 +159,16 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xl shadow-slate-200/50 group">
                 <img
-                  src="/images/corporate-hero.jpg"
+                  src="/images/corporate-hero.png"
                   alt="Skenetic Digital Enterprise IT Engineering"
                   className="w-full h-80 sm:h-96 lg:h-[420px] object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   loading="eager"
-                  fetchPriority="high"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
                   <p className="text-xs font-semibold uppercase tracking-wider text-blue-300 mb-1">
                     IT &amp; Digital Solutions
                   </p>
-                  <p className="text-sm sm:text-base font-semibold text-white leading-snug">
+                  <p className="text-sm font-semibold text-white">
                     Delivering scalable technology products across Tamil Nadu &amp; India
                   </p>
                 </div>
