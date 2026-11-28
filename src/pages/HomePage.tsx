@@ -157,15 +157,15 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Right Hero Visual */}
             <div className="lg:col-span-5 relative">
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-xl shadow-slate-200/50 group">
+              <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xl shadow-slate-200/50 group">
                 <img
                   src="/images/corporate-hero.jpg"
                   alt="Skenetic Digital Enterprise IT Engineering"
-                  className="w-full h-auto aspect-[16/10] sm:aspect-[16/11] lg:h-[400px] object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-80 sm:h-96 lg:h-[420px] object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   loading="eager"
                   fetchPriority="high"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
                   <p className="text-xs font-semibold uppercase tracking-wider text-blue-300 mb-1">
                     IT &amp; Digital Solutions
                   </p>
