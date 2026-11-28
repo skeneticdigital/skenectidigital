@@ -301,10 +301,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       </section>
 
       {/* =========================================================================
-          OUR TEAM (Krish, Bharathi, Sathya stacked one below the other)
+          OUR TEAM (Krish, Sathya, Bharathi with modern 3D icon illustration cards)
       ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 lg:py-28 bg-slate-50/60 border-t border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -319,72 +319,87 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
             </p>
           </div>
 
-          {/* Three Profiles Stacked One Below the Other */}
-          <div className="flex flex-col gap-6 max-w-xl mx-auto">
+          {/* 3 Team Cards Matching Visual Style */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto items-stretch">
             
-            {/* 1. Krish - Marketing (Women Photo) */}
-            <div className="flex items-center gap-5 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+            {/* 1. Krish - Marketing */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden group">
+              {/* Background gradient wave accent */}
+              <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-purple-50/60 to-transparent pointer-events-none" />
+              
+              {/* 3D Icon Container */}
+              <div className="w-36 h-36 rounded-full overflow-hidden flex items-center justify-center p-2 mb-6 group-hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/images/team-krish.jpg"
+                  src="/images/team-icon-krish.png"
                   alt="Krish - Marketing"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-contain"
                 />
               </div>
-              <div className="text-left">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">
+
+              {/* Name */}
+              <h3 className="font-display font-bold text-2xl text-slate-900 tracking-tight">
+                Krish
+              </h3>
+
+              {/* Designation Badge */}
+              <div className="mt-3">
+                <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold text-purple-700 bg-purple-100/70 border border-purple-200/50 shadow-xs">
                   Marketing
                 </span>
-                <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900">
-                  Krish
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Marketing Strategy &amp; Campaign Management
-                </p>
               </div>
             </div>
 
-            {/* 2. Bharathi - Website Developer (User's Uploaded Photo) */}
-            <div className="flex items-center gap-5 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
-                <img
-                  src="/images/team-bharathi.jpg"
-                  alt="Bharathi - Website Developer"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="text-left">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">
-                  Development
-                </span>
-                <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900">
-                  Bharathi
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Website Developer &amp; UI Engineering
-                </p>
-              </div>
-            </div>
+            {/* 2. Sathya - Video Editor */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden group">
+              {/* Background gradient wave accent */}
+              <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-orange-50/60 to-transparent pointer-events-none" />
 
-            {/* 3. Sathya - Video Editor (Men Photo) */}
-            <div className="flex items-center gap-5 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+              {/* 3D Icon Container */}
+              <div className="w-36 h-36 rounded-full overflow-hidden flex items-center justify-center p-2 mb-6 group-hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/images/team-sathya.jpg"
+                  src="/images/team-icon-sathya.png"
                   alt="Sathya - Video Editor"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-contain"
                 />
               </div>
-              <div className="text-left">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">
-                  Media Production
+
+              {/* Name */}
+              <h3 className="font-display font-bold text-2xl text-slate-900 tracking-tight">
+                Sathya
+              </h3>
+
+              {/* Designation Badge */}
+              <div className="mt-3">
+                <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold text-orange-700 bg-orange-100/70 border border-orange-200/50 shadow-xs">
+                  Video Editor
                 </span>
-                <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900">
-                  Sathya
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Video Editor &amp; Motion Graphics
-                </p>
+              </div>
+            </div>
+
+            {/* 3. Bharathi - Website Developer */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden group sm:col-span-2 lg:col-span-1">
+              {/* Background gradient wave accent */}
+              <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-emerald-50/60 to-transparent pointer-events-none" />
+
+              {/* 3D Icon Container */}
+              <div className="w-36 h-36 rounded-full overflow-hidden flex items-center justify-center p-2 mb-6 group-hover:scale-105 transition-transform duration-300">
+                <img
+                  src="/images/team-icon-bharathi.png"
+                  alt="Bharathi - Website Developer"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              {/* Name */}
+              <h3 className="font-display font-bold text-2xl text-slate-900 tracking-tight">
+                Bharathi
+              </h3>
+
+              {/* Designation Badge */}
+              <div className="mt-3">
+                <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold text-emerald-700 bg-emerald-100/70 border border-emerald-200/50 shadow-xs">
+                  Website Developer
+                </span>
               </div>
             </div>
 
