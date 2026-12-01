@@ -15,6 +15,10 @@ import { SoftwareDevPage } from './pages/SoftwareDevPage';
 import { CrmServicesPage } from './pages/CrmServicesPage';
 import { WebsiteMaintenancePage } from './pages/WebsiteMaintenancePage';
 import { InternshipPage } from './pages/InternshipPage';
+import { BlogsPage } from './pages/BlogsPage';
+import { BlogDetailPage } from './pages/BlogDetailPage';
+import { AdminBlogsPage } from './pages/AdminBlogsPage';
+import { AdminBlogEditorPage } from './pages/AdminBlogEditorPage';
 import { ServiceModal } from './components/ServiceModal';
 import { EnquiryModal, EnquiryContext } from './components/EnquiryModal';
 import { ServiceItem, SERVICES_DATA } from './data/companyData';
@@ -64,7 +68,12 @@ export type RouteKey =
   | 'social-media-ads'
   | 'careers'
   | 'careers/internship'
-  | 'internship';
+  | 'internship'
+  | 'blogs'
+  | `blogs/${string}`
+  | 'admin/blogs'
+  | 'admin/blogs/create'
+  | `admin/blogs/edit/${string}`;
 
 /** Normalizes any incoming pathname or hash string into our internal page identifier */
 export const normalizeRoute = (rawInput: string): RouteKey => {
@@ -118,13 +127,34 @@ export const normalizeRoute = (rawInput: string): RouteKey => {
     case 'billing':
     case 'pos':
       return 'retail-pos';
+    case 'blogs':
+    case 'blog':
+      return 'blogs';
+    case 'admin':
+    case 'admin/blogs':
+    case 'admin/login':
+      return 'admin/blogs';
+    case 'admin/blogs/create':
+      return 'admin/blogs/create';
     default:
+      if (cleaned.startsWith('blogs/') && cleaned.length > 6) {
+        return `blogs/${cleaned.slice(6)}` as RouteKey;
+      }
+      if (cleaned.startsWith('admin/blogs/edit/') && cleaned.length > 17) {
+        return `admin/blogs/edit/${cleaned.slice(17)}` as RouteKey;
+      }
       return 'home';
   }
 };
 
 /** Maps our normalized RouteKey to canonical browser path with trailing slash */
 export const routeToPath = (route: RouteKey): string => {
+  if (route === 'blogs') return '/blogs/';
+  if (route.startsWith('blogs/')) return `/${route}/`;
+  if (route === 'admin/blogs') return '/admin/blogs';
+  if (route === 'admin/blogs/create') return '/admin/blogs/create';
+  if (route.startsWith('admin/blogs/edit/')) return `/${route}`;
+
   switch (route) {
     case 'home':
       return '/';
@@ -434,6 +464,30 @@ export default function App() {
     setActiveEnquiry({ service: serviceTitle });
   };
 
+  const isAdminRoute =
+    currentPage === 'admin/blogs' ||
+    currentPage === 'admin/blogs/create' ||
+    currentPage.startsWith('admin/blogs/edit/');
+
+  const blogSlug = currentPage.startsWith('blogs/') ? currentPage.slice(6) : null;
+  const editBlogId = currentPage.startsWith('admin/blogs/edit/')
+    ? Number(currentPage.slice(17))
+    : null;
+
+  if (isAdminRoute) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+        {currentPage === 'admin/blogs' && <AdminBlogsPage onNavigate={handleNavigate} />}
+        {currentPage === 'admin/blogs/create' && (
+          <AdminBlogEditorPage onNavigate={handleNavigate} />
+        )}
+        {editBlogId !== null && (
+          <AdminBlogEditorPage editId={editBlogId} onNavigate={handleNavigate} />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       <Header
@@ -547,6 +601,10 @@ export default function App() {
           currentPage === 'internship') && (
           <InternshipPage onNavigate={handleNavigate} />
         )}
+
+        {currentPage === 'blogs' && <BlogsPage onNavigate={handleNavigate} />}
+
+        {blogSlug && <BlogDetailPage slug={blogSlug} onNavigate={handleNavigate} />}
 
         {(currentPage === 'contact' || currentPage === 'contact-us') && (
           <ContactPage

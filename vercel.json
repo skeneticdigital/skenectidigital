@@ -66,6 +66,18 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/blogs/:slug/",
+      "destination": "/api/blog-seo?slug=:slug"
+    },
+    {
+      "source": "/blogs/:slug",
+      "destination": "/api/blog-seo?slug=:slug"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },

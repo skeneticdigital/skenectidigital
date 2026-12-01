@@ -309,6 +309,21 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
               </div>
 
               <a
+                href="/blogs/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('blogs');
+                }}
+                className={`px-4 py-2 text-sm font-medium transition-colors duration-150 rounded-lg whitespace-nowrap cursor-pointer ${
+                  currentPage === 'blogs' || currentPage.startsWith('blogs/')
+                    ? 'text-blue-600 bg-blue-50/80 font-semibold'
+                    : 'text-slate-600 hover:text-blue-600'
+                }`}
+              >
+                Blogs
+              </a>
+
+              <a
                 href="/contact-us/"
                 onClick={(e) => {
                   e.preventDefault();
@@ -478,6 +493,17 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
                   </div>
                 )}
               </div>
+
+              <a
+                href="/blogs/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('blogs');
+                }}
+                className="px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              >
+                Blogs
+              </a>
 
               <a
                 href="/contact-us/"

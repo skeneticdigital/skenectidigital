@@ -139,6 +139,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { id: 'about-us-3', path: '/about-us-3/', label: 'About Us', icon: <Info size={13} /> },
                 { id: 'services', path: '/services/', label: 'Services', icon: <Layers size={13} /> },
                 { id: 'careers/internship', path: '/careers/internship/', label: 'Internship Program', icon: <GraduationCap size={13} /> },
+                { id: 'blogs', path: '/blogs/', label: 'Blogs', icon: <Layers size={13} /> },
                 { id: 'retail-pos', path: '/retail-pos/', label: 'Retail POS Software', icon: <Layers size={13} /> },
                 { id: 'crm-services', path: '/crm-services/', label: 'CRM Software', icon: <Users size={13} /> },
                 { id: 'contact-us', path: '/contact-us/', label: 'Contact Us', icon: <PhoneCall size={13} /> },
