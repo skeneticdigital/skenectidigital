@@ -24,6 +24,29 @@ const PORT = Number(process.env.PORT || 3000);
 // Trust proxy (Render terminates SSL at the load balancer)
 app.set('trust proxy', 1);
 
+// CORS headers for cross-origin frontend (e.g. skeneticdigital.com -> Render API)
+const ALLOWED_ORIGINS = new Set([
+  'https://skeneticdigital.com',
+  'https://www.skeneticdigital.com',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+]);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  }
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
 // 301 SEO Redirects (preserving old URLs)
 const REDIRECTS: Record<string, string> = {
   '/about': '/about-us-3/',
