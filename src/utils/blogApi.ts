@@ -71,18 +71,10 @@ export function formatBlogDate(isoDate?: string | null): string {
 }
 
 const ADMIN_TOKEN_KEY = 'skenetic_admin_token';
-const DEFAULT_REMOTE_API = 'https://skenectidigital.vercel.app';
 
 export function getApiBaseUrl(): string {
   const envBase = (import.meta as { env?: Record<string, string> }).env?.VITE_API_BASE_URL?.trim();
   if (envBase) return envBase.replace(/\/+$/, '');
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname.toLowerCase();
-    // Static cPanel hosting on skeneticdigital.com uses the live serverless API backend
-    if (host === 'skeneticdigital.com' || host === 'www.skeneticdigital.com') {
-      return DEFAULT_REMOTE_API;
-    }
-  }
   return '';
 }
 
