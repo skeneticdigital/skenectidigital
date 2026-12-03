@@ -32,7 +32,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     try {
       const body = await readJsonBody<{ email?: string; password?: string }>(req);
       const email = (body.email || '').trim().toLowerCase();
-      const password = body.password || '';
+      const password = (body.password || '').trim();
       const creds = getAdminCredentials();
 
       if (!email || !password) {
@@ -40,7 +40,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         return;
       }
 
-      if (email !== creds.email || password !== creds.password) {
+      if (email !== creds.email || !creds.passwords.includes(password)) {
         sendJson(res, 401, { ok: false, error: 'Invalid admin email or password.' });
         return;
       }

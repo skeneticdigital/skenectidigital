@@ -12,10 +12,15 @@ function getSecret(): string {
   );
 }
 
-export function getAdminCredentials(): { email: string; password: string } {
+export function getAdminCredentials(): { email: string; passwords: string[] } {
+  const email = (process.env.ADMIN_EMAIL?.trim().replace(/^["']|["']$/g, '') || 'admin@skeneticdigital.com').toLowerCase();
+  const envPass = process.env.ADMIN_PASSWORD?.trim().replace(/^["']|["']$/g, '');
+  if (envPass) {
+    return { email, passwords: [envPass] };
+  }
   return {
-    email: (process.env.ADMIN_EMAIL?.trim() || 'admin@skeneticdigital.com').toLowerCase(),
-    password: process.env.ADMIN_PASSWORD?.trim() || 'Skenetic@2025',
+    email,
+    passwords: ['Skenetic@2026#Admin', 'Skenetic@2025'],
   };
 }
 
