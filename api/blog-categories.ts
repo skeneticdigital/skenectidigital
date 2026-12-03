@@ -1,15 +1,10 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { readJsonBody, requireAdmin, sendJson } from './_lib/auth.ts';
+import { applyCors, readJsonBody, requireAdmin, sendJson } from './_lib/auth.ts';
 import { createCategory, deleteCategory, listCategories, updateCategory } from './_lib/db.ts';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (applyCors(req, res)) return;
   const method = (req.method || 'GET').toUpperCase();
-
-  if (method === 'OPTIONS') {
-    res.statusCode = 204;
-    res.end();
-    return;
-  }
 
   const url = new URL(req.url || '/', 'http://localhost');
 

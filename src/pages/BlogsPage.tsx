@@ -11,6 +11,7 @@ import {
 import {
   BlogCategory,
   BlogPost,
+  apiFetch,
   estimateReadingTime,
   formatBlogDate,
 } from '../utils/blogApi';
@@ -44,7 +45,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({ onNavigate }) => {
 
   // Fetch categories once
   useEffect(() => {
-    fetch('/api/blog-categories')
+    apiFetch('/api/blog-categories')
       .then((r) => r.json())
       .then((data) => {
         if (data?.ok && Array.isArray(data.categories)) {
@@ -69,7 +70,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({ onNavigate }) => {
       limit: String(PAGE_SIZE),
     });
 
-    fetch(`/api/blogs?${qs.toString()}`)
+    apiFetch(`/api/blogs?${qs.toString()}`)
       .then((r) => r.json())
       .then((data) => {
         if (!active) return;

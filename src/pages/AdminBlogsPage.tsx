@@ -18,7 +18,14 @@ import {
   AlertCircle,
   Globe,
 } from 'lucide-react';
-import { BlogCategory, BlogPost, BlogStats, formatBlogDate } from '../utils/blogApi';
+import {
+  BlogCategory,
+  BlogPost,
+  BlogStats,
+  apiFetch,
+  formatBlogDate,
+  setAdminToken,
+} from '../utils/blogApi';
 
 interface AdminBlogsPageProps {
   onNavigate: (page: string) => void;
@@ -63,7 +70,7 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
 
   const checkAuth = async () => {
     try {
-      const res = await fetch('/api/admin-auth', { credentials: 'include' });
+      const res = await apiFetch('/api/admin-auth');
       const data = await res.json();
       if (data?.authenticated && data?.admin?.email) {
         setAdminEmail(data.admin.email);
@@ -81,8 +88,8 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     setLoading(true);
     try {
       const [blogsRes, catsRes] = await Promise.all([
-        fetch('/api/blogs?all=1&limit=100', { credentials: 'include' }),
-        fetch('/api/blog-categories', { credentials: 'include' }),
+        apiFetch('/api/blogs?all=1&limit=100'),
+        apiFetch('/api/blog-categories'),
       ]);
       const blogsData = await blogsRes.json();
       const catsData = await catsRes.json();
@@ -116,14 +123,14 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     setLoginError('');
     setLoggingIn(true);
     try {
-      const res = await fetch('/api/admin-auth', {
+      const res = await apiFetch('/api/admin-auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ email: loginEmail.trim(), password: loginPassword }),
       });
       const data = await res.json();
       if (res.ok && data.ok) {
+        if (data.token) setAdminToken(data.token);
         setAdminEmail(data.admin.email);
         setLoginPassword('');
       } else {
@@ -137,7 +144,8 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
   };
 
   const handleLogout = async () => {
-    await fetch('/api/admin-auth', { method: 'DELETE', credentials: 'include' }).catch(() => {});
+    await apiFetch('/api/admin-auth', { method: 'DELETE' }).catch(() => {});
+    setAdminToken(null);
     setAdminEmail(null);
   };
 
@@ -145,10 +153,9 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     setActionBusyId(blog.id);
     try {
       const action = blog.status === 'published' ? 'unpublish' : 'publish';
-      const res = await fetch('/api/blogs', {
+      const res = await apiFetch('/api/blogs', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ action, id: blog.id }),
       });
       if (res.ok) {
@@ -163,9 +170,8 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     if (!deleteTarget) return;
     setActionBusyId(deleteTarget.id);
     try {
-      const res = await fetch(`/api/blogs?id=${deleteTarget.id}`, {
+      const res = await apiFetch(`/api/blogs?id=${deleteTarget.id}`, {
         method: 'DELETE',
-        credentials: 'include',
       });
       if (res.ok) {
         setDeleteTarget(null);
@@ -182,10 +188,9 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     setCatError('');
     setCatSaving(true);
     try {
-      const res = await fetch('/api/blog-categories', {
+      const res = await apiFetch('/api/blog-categories', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ name: newCategoryName.trim() }),
       });
       const data = await res.json();
@@ -205,10 +210,9 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     setCatError('');
     setCatSaving(true);
     try {
-      const res = await fetch('/api/blog-categories', {
+      const res = await apiFetch('/api/blog-categories', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ id, name: editingCatName.trim() }),
       });
       const data = await res.json();
@@ -228,9 +232,8 @@ export const AdminBlogsPage: React.FC<AdminBlogsPageProps> = ({ onNavigate }) =>
     if (!window.confirm(`Delete category "${cat.name}"? Blogs in this category will become uncategorized.`)) {
       return;
     }
-    const res = await fetch(`/api/blog-categories?id=${cat.id}`, {
+    const res = await apiFetch(`/api/blog-categories?id=${cat.id}`, {
       method: 'DELETE',
-      credentials: 'include',
     });
     if (res.ok) {
       await loadDashboardData();

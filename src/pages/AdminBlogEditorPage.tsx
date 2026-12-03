@@ -15,6 +15,7 @@ import { BlogPreviewModal } from '../components/BlogPreviewModal';
 import {
   BlogCategory,
   BlogStatus,
+  apiFetch,
   slugifyText,
   uploadBlogImageFile,
 } from '../utils/blogApi';
@@ -63,21 +64,21 @@ export const AdminBlogEditorPage: React.FC<AdminBlogEditorPageProps> = ({
     let active = true;
     const init = async () => {
       try {
-        const authRes = await fetch('/api/admin-auth', { credentials: 'include' });
+        const authRes = await apiFetch('/api/admin-auth');
         const authData = await authRes.json();
         if (!authData?.authenticated) {
           onNavigate('admin/blogs');
           return;
         }
 
-        const catRes = await fetch('/api/blog-categories', { credentials: 'include' });
+        const catRes = await apiFetch('/api/blog-categories');
         const catData = await catRes.json();
         if (active && catData?.ok) {
           setCategories(catData.categories || []);
         }
 
         if (editId) {
-          const blogRes = await fetch(`/api/blogs?id=${editId}`, { credentials: 'include' });
+          const blogRes = await apiFetch(`/api/blogs?id=${editId}`);
           const blogData = await blogRes.json();
           if (active && blogData?.ok && blogData.blog) {
             const b = blogData.blog;
@@ -187,10 +188,9 @@ export const AdminBlogEditorPage: React.FC<AdminBlogEditorPageProps> = ({
             : null,
       };
 
-      const res = await fetch('/api/blogs', {
+      const res = await apiFetch('/api/blogs', {
         method: isEditing ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify(payload),
       });
       const data = await res.json();

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { getAuthenticatedAdmin, readJsonBody, requireAdmin, sendJson } from './_lib/auth.ts';
+import { applyCors, getAuthenticatedAdmin, readJsonBody, requireAdmin, sendJson } from './_lib/auth.ts';
 import {
   createBlog,
   deleteBlog,
@@ -17,13 +17,8 @@ function getQueryParams(req: IncomingMessage): URLSearchParams {
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (applyCors(req, res)) return;
   const method = (req.method || 'GET').toUpperCase();
-
-  if (method === 'OPTIONS') {
-    res.statusCode = 204;
-    res.end();
-    return;
-  }
 
   const params = getQueryParams(req);
 

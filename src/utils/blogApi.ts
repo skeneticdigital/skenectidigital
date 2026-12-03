@@ -70,6 +70,59 @@ export function formatBlogDate(isoDate?: string | null): string {
   }
 }
 
+const ADMIN_TOKEN_KEY = 'skenetic_admin_token';
+const DEFAULT_REMOTE_API = 'https://skenectidigital.vercel.app';
+
+export function getApiBaseUrl(): string {
+  const envBase = (import.meta as { env?: Record<string, string> }).env?.VITE_API_BASE_URL?.trim();
+  if (envBase) return envBase.replace(/\/+$/, '');
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname.toLowerCase();
+    // Static cPanel hosting on skeneticdigital.com uses the live serverless API backend
+    if (host === 'skeneticdigital.com' || host === 'www.skeneticdigital.com') {
+      return DEFAULT_REMOTE_API;
+    }
+  }
+  return '';
+}
+
+export function getAdminToken(): string | null {
+  try {
+    return sessionStorage.getItem(ADMIN_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setAdminToken(token: string | null): void {
+  try {
+    if (token) sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
+    else sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function resolveApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const base = getApiBaseUrl();
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${base}${cleanPath}`;
+}
+
+export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  const headers = new Headers(init.headers || {});
+  const token = getAdminToken();
+  if (token && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  return fetch(resolveApiUrl(path), {
+    ...init,
+    headers,
+    credentials: 'include',
+  });
+}
+
 export async function uploadBlogImageFile(file: File): Promise<{ url: string; id: string }> {
   const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
   if (!allowedTypes.includes(file.type.toLowerCase())) {
@@ -86,10 +139,9 @@ export async function uploadBlogImageFile(file: File): Promise<{ url: string; id
     reader.readAsDataURL(file);
   });
 
-  const res = await fetch('/api/blog-images', {
+  const res = await apiFetch('/api/blog-images', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
     body: JSON.stringify({
       filename: file.name,
       mimeType: file.type,
@@ -108,5 +160,5 @@ export async function uploadBlogImageFile(file: File): Promise<{ url: string; id
     throw new Error(data.error || 'Image upload failed.');
   }
 
-  return { url: data.url, id: data.id || '' };
+  return { url: resolveApiUrl(data.url), id: data.id || '' };
 }

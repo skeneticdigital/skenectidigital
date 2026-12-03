@@ -117,6 +117,29 @@ export function clearSessionCookie(res: ServerResponse): void {
   res.setHeader('Set-Cookie', parts.join('; '));
 }
 
+export function applyCors(req: IncomingMessage, res: ServerResponse): boolean {
+  const origin = req.headers.origin || '';
+  const allowed = new Set([
+    'https://skeneticdigital.com',
+    'https://www.skeneticdigital.com',
+    'https://skenectidigital.vercel.app',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+  ]);
+  if (origin && (allowed.has(origin) || origin.endsWith('.onrender.com') || origin.endsWith('.vercel.app'))) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  }
+  if ((req.method || '').toUpperCase() === 'OPTIONS') {
+    res.statusCode = 204;
+    res.end();
+    return true;
+  }
+  return false;
+}
+
 export function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');

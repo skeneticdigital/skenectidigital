@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   BlogPost,
+  apiFetch,
   estimateReadingTime,
   formatBlogDate,
 } from '../utils/blogApi';
@@ -33,7 +34,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug, onNavigate
     setLoading(true);
     setNotFound(false);
 
-    fetch(`/api/blogs?slug=${encodeURIComponent(slug)}`)
+    apiFetch(`/api/blogs?slug=${encodeURIComponent(slug)}`)
       .then((r) => r.json())
       .then((data) => {
         if (!active) return;
@@ -41,7 +42,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ slug, onNavigate
           setBlog(data.blog);
           setRelated(Array.isArray(data.related) ? data.related : []);
           // Increment view count asynchronously
-          fetch('/api/blogs', {
+          apiFetch('/api/blogs', {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: 'view', slug }),
