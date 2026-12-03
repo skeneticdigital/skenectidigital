@@ -143,7 +143,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
   return (
     <div className="pt-28 lg:pt-32">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-purple-50 via-violet-50 to-white py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#FFFFFF] py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-20 right-20 w-72 h-72 bg-purple-400 rounded-full blur-3xl" />
           <div className="absolute bottom-10 left-10 w-56 h-56 bg-violet-400 rounded-full blur-3xl" />
@@ -194,7 +194,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       />
 
       {/* Agency Intro */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#F0F7FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
             Most Experienced Social Media Marketing Agency
@@ -214,7 +214,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       </section>
 
       {/* Solutions */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-purple-600 font-semibold text-sm uppercase tracking-wider">
@@ -242,7 +242,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       </section>
 
       {/* Our Process */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#EAF4FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-purple-600 font-semibold text-sm uppercase tracking-wider">
@@ -265,7 +265,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       </section>
 
       {/* SMM Services */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900">
@@ -290,7 +290,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       </section>
 
       {/* Platforms */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#F0F7FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-purple-600 font-semibold text-sm uppercase tracking-wider">
@@ -321,7 +321,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       </section>
 
       {/* Importance */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-slate-900 mb-6">
             Importance of Social Media Marketing
@@ -343,7 +343,7 @@ export const SocialMediaManagementPage: React.FC<SocialMediaManagementPageProps>
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-purple-600">
+      <section className="py-20 bg-purple-600 bg-[#F0F7FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BadgeCheck className="w-10 h-10 text-purple-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">

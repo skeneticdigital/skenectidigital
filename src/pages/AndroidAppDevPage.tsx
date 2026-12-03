@@ -145,7 +145,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
   return (
     <div className="pt-28 lg:pt-32">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-teal-50 via-cyan-50 to-white py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#FFFFFF] py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-20 right-20 w-72 h-72 bg-teal-400 rounded-full blur-3xl" />
         </div>
@@ -329,7 +329,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
       </section>
 
       {/* Services */}
-      <section className="py-20 bg-slate-50 border-t border-slate-200/70">
+      <section className="py-20 bg-[#F0F7FF] border-t border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-teal-600 font-semibold text-sm uppercase tracking-wider">
@@ -365,7 +365,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
       </section>
 
       {/* Elevate Section */}
-      <section className="py-16 bg-teal-50">
+      <section className="py-16 bg-teal-50 bg-[#FFFFFF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-slate-900 mb-8">
             Elevate with Expert Android App Development
@@ -389,7 +389,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
       </section>
 
       {/* Why Choose */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#EAF4FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-teal-600 font-semibold text-sm uppercase tracking-wider">
@@ -414,7 +414,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
       </section>
 
       {/* Process */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-teal-600 font-semibold text-sm uppercase tracking-wider">
@@ -442,7 +442,7 @@ export const AndroidAppDevPage: React.FC<AndroidAppDevPageProps> = ({
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-teal-600">
+      <section className="py-20 bg-teal-600 bg-[#F0F7FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Rocket className="w-10 h-10 text-teal-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">

@@ -103,7 +103,7 @@ export const SoftwareDevPage: React.FC<SoftwareDevPageProps> = ({
       {/* =========================================================================
           HERO SECTION: 2-Column Professional Layout with Visual Media
       ========================================================================= */}
-      <section className="relative py-14 lg:py-20 bg-gradient-to-b from-white via-slate-50/50 to-slate-100/60 border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-14 lg:py-20 bg-[#FFFFFF] border-b border-[#D8E7FA] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
@@ -140,7 +140,7 @@ export const SoftwareDevPage: React.FC<SoftwareDevPageProps> = ({
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   onClick={onOpenConsultation}
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-all shadow-md shadow-blue-600/20 active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#0B1F4D] hover:bg-[#174EA6] text-white px-7 py-3 rounded-xl font-semibold text-sm transition-all shadow-md shadow-blue-600/20 active:scale-95 cursor-pointer"
                 >
                   <span>Get Started</span>
                   <ArrowRight size={16} />
@@ -202,7 +202,7 @@ export const SoftwareDevPage: React.FC<SoftwareDevPageProps> = ({
       {/* =========================================================================
           SERVICES CAPABILITIES GRID
       ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200/80">
+      <section className="py-16 lg:py-20 bg-[#F0F7FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-blue-600 font-semibold text-xs uppercase tracking-widest">
@@ -242,7 +242,7 @@ export const SoftwareDevPage: React.FC<SoftwareDevPageProps> = ({
       {/* =========================================================================
           CUSTOM SOFTWARE TYPES (SOLUTIONS)
       ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-slate-50">
+      <section className="py-16 lg:py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-blue-600 font-semibold text-xs uppercase tracking-widest">
@@ -296,7 +296,7 @@ export const SoftwareDevPage: React.FC<SoftwareDevPageProps> = ({
       {/* =========================================================================
           CALL TO ACTION (Vetri IT Style Corporate Navy Banner)
       ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-blue-900 text-white relative overflow-hidden">
+      <section className="py-16 lg:py-20 bg-[#0B1F4D] text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-radial-gradient from-blue-800 to-blue-950 opacity-90" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 text-blue-300 flex items-center justify-center mx-auto mb-5">

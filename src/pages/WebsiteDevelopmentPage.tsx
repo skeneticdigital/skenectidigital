@@ -158,7 +158,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
   return (
     <div className="pt-28 lg:pt-32">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-blue-50 via-sky-50 to-white py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#FFFFFF] py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-20 right-20 w-72 h-72 bg-blue-400 rounded-full blur-3xl" />
         </div>
@@ -176,7 +176,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
             <div className="flex flex-wrap gap-4 mb-10">
               <button
                 onClick={scrollToPackages}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg shadow-blue-600/25 cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#0B1F4D] hover:bg-[#174EA6] text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg shadow-blue-600/25 cursor-pointer"
               >
                 View Pricing Packages <ArrowRight className="w-5 h-5" />
               </button>
@@ -359,7 +359,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                         pkg.isPremium
                           ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-lg shadow-amber-400/20'
                           : pkg.highlighted
-                          ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25'
+                          ? 'bg-[#0B1F4D] hover:bg-[#174EA6] text-white shadow-lg shadow-blue-600/25'
                           : 'bg-slate-900 hover:bg-slate-800 text-white'
                       }`}
                     >
@@ -463,7 +463,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
       </section>
 
       {/* Services */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#F0F7FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -489,7 +489,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
       </section>
 
       {/* Process */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -514,7 +514,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
       </section>
 
       {/* Key Features */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#EAF4FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -542,7 +542,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
       </section>
 
       {/* Key Differentiators */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -570,7 +570,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
       </section>
 
       {/* Benefits CTA */}
-      <section className="py-20 bg-blue-600">
+      <section className="py-20 bg-blue-600 bg-[#F0F7FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
             Need Ongoing Website Care After Launch?

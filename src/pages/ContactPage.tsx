@@ -196,7 +196,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-white text-slate-900">
       {/* HERO BANNER */}
-      <section className="relative py-16 lg:py-20 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200">
+      <section className="relative py-16 lg:py-20 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight">
             Level Up Your Business — Talk to Our Tech Team Today
@@ -208,7 +208,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
       </section>
 
       {/* CONTACT INFORMATION & FORM GRID */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 lg:py-24 bg-[#F0F7FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left: Contact Info */}
@@ -586,7 +586,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject }) => {
       </section>
 
       {/* GOOGLE MAPS LOCATION */}
-      <section className="py-16 bg-slate-50 border-t border-slate-200">
+      <section className="py-16 bg-[#EAF4FF] border-t border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900">

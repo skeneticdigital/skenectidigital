@@ -89,7 +89,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           1. HERO SECTION (Clean, Corporate, Vetri IT Inspired)
       ========================================================================= */}
-      <section className="relative min-h-[85vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 bg-gradient-to-b from-slate-50/80 via-white to-white border-b border-slate-200/70">
+      <section className="relative min-h-[85vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
@@ -182,7 +182,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           2. ABOUT SKENETIC DIGITAL
       ========================================================================= */}
-      <section className="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+      <section className="py-16 lg:py-24 bg-[#F0F7FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
@@ -261,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           3. OUR SERVICES (IT Services & Digital Marketing with Real Images)
       ========================================================================= */}
-      <section className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-blue-600 font-semibold text-xs uppercase tracking-widest">
@@ -408,7 +408,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           4. OUR PRODUCTS (CRM Software, Retail POS, Billing Software)
       ========================================================================= */}
-      <section className="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+      <section className="py-16 lg:py-24 bg-[#EAF4FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-blue-600 font-semibold text-xs uppercase tracking-widest">
@@ -497,7 +497,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           5. WHY CHOOSE US
       ========================================================================= */}
-      <section className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+      <section className="py-16 lg:py-24 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-blue-600 font-semibold text-xs uppercase tracking-widest">
@@ -537,7 +537,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           6. CONTACT / CTA SECTION (Vetri IT Corporate Navy Style)
       ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-blue-900 text-white relative overflow-hidden">
+      <section className="py-16 lg:py-20 bg-[#0B1F4D] text-white relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mb-4">
             Have a Project in Mind? Let&apos;s Build It Together.
@@ -573,7 +573,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =========================================================================
           7. FAQ SECTION
       ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-white">
+      <section className="py-16 lg:py-20 bg-[#F0F7FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-blue-600 font-semibold text-xs uppercase tracking-widest">

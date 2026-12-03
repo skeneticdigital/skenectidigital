@@ -39,7 +39,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
   return (
     <div className="pt-28 lg:pt-32">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-emerald-50 via-green-50 to-white py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#FFFFFF] py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-20 right-20 w-72 h-72 bg-emerald-400 rounded-full blur-3xl" />
         </div>
@@ -62,7 +62,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
       </section>
 
       {/* Key Highlights */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#F0F7FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-900 text-center mb-12">Key Highlights</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -79,7 +79,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
       </section>
 
       {/* What We Serve */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">What We Serve</span>
@@ -99,7 +99,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
       </section>
 
       {/* Key Features */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#EAF4FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Features</span>
@@ -127,7 +127,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">FAQ</span>
@@ -155,7 +155,7 @@ export const RetailPosPage: React.FC<RetailPosPageProps> = ({ onNavigate, onOpen
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-emerald-600">
+      <section className="py-20 bg-emerald-600 bg-[#F0F7FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Smartphone className="w-10 h-10 text-emerald-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">Ready to Transform Your Retail Business?</h2>

@@ -107,7 +107,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-20 bg-white text-slate-900 min-h-screen">
       {/* A. BLOG HERO SECTION */}
-      <section className="relative overflow-hidden bg-slate-900 text-white py-16 lg:py-24">
+      <section className="relative overflow-hidden bg-[#0B1F4D] text-white py-16 lg:py-24">
         <img
           src="/images/services_digital_ecosystem_1793955936218.jpg"
           alt="Skenetic Digital Blog"
@@ -129,7 +129,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* SEARCH & FILTER BAR */}
-      <section className="border-b border-slate-200 bg-slate-50/70 py-6">
+      <section className="border-b border-[#D8E7FA] bg-[#F0F7FF] py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             {/* Search Input */}

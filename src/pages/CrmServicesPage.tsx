@@ -133,7 +133,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
       {/* =========================================================================
           1. HERO SECTION
       ========================================================================= */}
-      <section className="relative py-16 lg:py-24 bg-gradient-to-br from-blue-50 via-sky-50/70 to-white overflow-hidden border-b border-slate-200/70">
+      <section className="relative py-16 lg:py-24 bg-[#FFFFFF] overflow-hidden border-b border-[#D8E7FA]">
         <div className="absolute top-12 right-12 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -160,7 +160,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
                 <button
                   type="button"
                   onClick={scrollToPricing}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/25 transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-[#0B1F4D] hover:bg-[#174EA6] shadow-lg shadow-blue-600/25 transition-all cursor-pointer active:scale-95"
                 >
                   <span>Get Started</span>
                   <ArrowRight size={17} />
@@ -305,7 +305,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
       {/* =========================================================================
           2. KEY BENEFITS AND FEATURES (4 MAJOR CARDS)
       ========================================================================= */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#F0F7FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -541,7 +541,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
                       onClick={() => handleSelectPlan(pkg)}
                       className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                         pkg.recommended
-                          ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25'
+                          ? 'bg-[#0B1F4D] hover:bg-[#174EA6] text-white shadow-lg shadow-blue-600/25'
                           : pkg.isEnterprise
                           ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-lg'
                           : 'bg-slate-900 hover:bg-slate-800 text-white'
@@ -575,7 +575,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
       {/* =========================================================================
           4. PRICING COMPARISON TABLE
       ========================================================================= */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -665,7 +665,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
       {/* =========================================================================
           5. WHAT IS INCLUDED IN ₹15,000 ONE-TIME SETUP?
       ========================================================================= */}
-      <section className="py-20 bg-slate-50 border-t border-slate-200/70">
+      <section className="py-20 bg-[#EAF4FF] border-t border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -706,7 +706,7 @@ export const CrmServicesPage: React.FC<CrmServicesPageProps> = ({
       {/* =========================================================================
           6. TERMS AND CONDITIONS
       ========================================================================= */}
-      <section className="py-16 bg-white border-t border-slate-200/70">
+      <section className="py-16 bg-[#FFFFFF] border-t border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-slate-50 border border-slate-200 p-8 sm:p-10">
             <div className="flex items-center gap-3 mb-8">

@@ -72,7 +72,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   return (
     <div className="pt-24 lg:pt-32 pb-20 bg-white text-slate-900">
       {/* HERO SECTION */}
-      <section className="relative py-16 lg:py-24 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200">
+      <section className="relative py-16 lg:py-24 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight">
             Tailored IT &amp; Digital Marketing Services
@@ -106,7 +106,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       </section>
 
       {/* SERVICES LISTING */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 lg:py-24 bg-[#F0F7FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex items-center justify-between">
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900">
@@ -219,7 +219,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       </section>
 
       {/* DIGITAL ECOSYSTEM SHOWCASE */}
-      <section className="py-20 bg-slate-50 border-t border-slate-200">
+      <section className="py-20 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-12 shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -264,12 +264,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       </section>
 
       {/* CONSULTATION CTA */}
-      <section className="py-20 bg-white border-t border-slate-200 text-center">
+      <section className="py-20 bg-[#0B1F4D] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
             Have a Specific Project or Feature in Mind?
           </h2>
-          <p className="mt-4 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-blue-100/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             Talk directly to our technical consultants to receive an honest timeline estimate and architectural recommendation.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -279,16 +279,16 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 e.preventDefault();
                 onNavigate('contact-us');
               }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-[#0B1F4D] bg-white hover:bg-[#EAF4FF] shadow-md transition-all cursor-pointer"
             >
               <span>Get Free Technical Consultation</span>
               <ArrowRight size={16} />
             </a>
             <a
               href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-all shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:bg-white/20 transition-all"
             >
-              <Phone size={15} className="text-blue-500" />
+              <Phone size={15} className="text-blue-200" />
               <span>Call: {COMPANY_DETAILS.phones[0].display}</span>
             </a>
           </div>

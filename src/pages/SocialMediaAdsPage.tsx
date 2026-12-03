@@ -97,7 +97,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
   return (
     <div className="pt-28 lg:pt-32">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-50 via-indigo-50 to-white py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#FFFFFF] py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-20 right-20 w-72 h-72 bg-blue-400 rounded-full blur-3xl" />
           <div className="absolute bottom-10 left-10 w-56 h-56 bg-indigo-400 rounded-full blur-3xl" />
@@ -116,7 +116,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={scrollToPackages}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#0B1F4D] hover:bg-[#174EA6] text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 cursor-pointer"
               >
                 View Packages <ArrowRight className="w-5 h-5" />
               </button>
@@ -136,7 +136,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
       </section>
 
       {/* Expert Team Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#F0F7FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -160,7 +160,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
       />
 
       {/* Services Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -199,7 +199,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-[#EAF4FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
@@ -227,7 +227,7 @@ export const SocialMediaAdsPage: React.FC<SocialMediaAdsPageProps> = ({
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-blue-600">
+      <section className="py-20 bg-blue-600 bg-[#FFFFFF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BadgeCheck className="w-10 h-10 text-blue-200 mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">

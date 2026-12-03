@@ -339,7 +339,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
             <div className="hidden md:flex items-center">
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-200 hover:shadow-blue-300 transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#0B1F4D] hover:bg-[#174EA6] shadow-sm transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowRight size={15} />
@@ -519,7 +519,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenC
               <div className="pt-3 mt-1 border-t border-slate-200">
                 <button
                   onClick={() => { setIsMobileMenuOpen(false); onOpenConsultation(); }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-[#0B1F4D] hover:bg-[#174EA6] shadow-sm transition-all cursor-pointer"
                 >
                   <span>Let&apos;s Talk</span>
                   <ArrowRight size={16} />

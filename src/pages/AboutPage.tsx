@@ -36,7 +36,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       {/* =========================================================================
           HERO BANNER
       ========================================================================= */}
-      <section className="relative py-16 lg:py-24 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200">
+      <section className="relative py-16 lg:py-24 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
             About Skenetic Digital
@@ -53,7 +53,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       {/* =========================================================================
           OUR STORY & STATS CARD (WITH ZOOM-IN EFFECT)
       ========================================================================= */}
-      <section className="py-20 lg:py-24 bg-white">
+      <section className="py-20 lg:py-24 bg-[#F0F7FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -161,7 +161,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
           FOUNDER PROFILE & MESSAGE SECTION
           Left Side: Photo | Right Side: Concise Founder Message
       ========================================================================= */}
-      <section className="py-20 lg:py-24 bg-gradient-to-b from-slate-50 via-slate-50/80 to-white border-t border-b border-slate-200">
+      <section className="py-20 lg:py-24 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
@@ -227,7 +227,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       {/* =========================================================================
           MISSION, VISION & CORE VALUES
       ========================================================================= */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#EAF4FF] border-b border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {/* Mission */}
@@ -303,7 +303,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       {/* =========================================================================
           OUR TEAM (Krish, Bharathi, Sathya stacked one below the other)
       ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+      <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#D8E7FA]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header */}
@@ -381,12 +381,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
       {/* =========================================================================
           CTA SECTION
       ========================================================================= */}
-      <section className="py-20 bg-white border-t border-slate-200 text-center">
+      <section className="py-20 bg-[#0B1F4D] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
             Ready to Build Your Next Digital Milestone?
           </h2>
-          <p className="mt-4 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="mt-4 text-blue-100/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-normal">
             Start a conversation with our engineering and digital strategy specialists. We are here to help turn your ideas into high-performing digital realities.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -396,16 +396,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
                 e.preventDefault();
                 onNavigate('contact-us');
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-[#0B1F4D] bg-white hover:bg-[#EAF4FF] shadow-md transition-all cursor-pointer"
             >
               <span>Get in Touch With Us</span>
               <ArrowRight size={16} />
             </a>
             <a
               href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-all shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:bg-white/20 transition-all"
             >
-              <Phone size={15} className="text-blue-500" />
+              <Phone size={15} className="text-blue-200" />
               <span>Call Us: {COMPANY_DETAILS.phones[0].display}</span>
             </a>
           </div>

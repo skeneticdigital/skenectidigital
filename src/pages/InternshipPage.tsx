@@ -278,7 +278,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
       {/* =========================================================================
           1. HERO SECTION
       ========================================================================= */}
-      <section className="relative py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-slate-950 via-[#0B1528] to-slate-950 text-white border-b border-slate-800">
+      <section className="relative py-20 lg:py-28 overflow-hidden bg-[#0B1F4D] text-white border-b border-slate-800">
         {/* Tech grid & glow backdrop */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-blue-600/25 via-indigo-600/20 to-purple-600/15 rounded-full blur-[100px] pointer-events-none" />
@@ -317,7 +317,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
 
             <button
               onClick={() => handleOpenApply()}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-semibold text-white bg-[#0B1F4D] hover:bg-[#174EA6] shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
             >
               <span>Apply Now</span>
             </button>
@@ -413,7 +413,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
                 <div className="relative z-10 mt-8 pt-5 border-t border-slate-100">
                   <button
                     onClick={() => handleOpenApply(domain.title)}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/15 group-hover:shadow-lg group-hover:shadow-blue-500/25 transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-semibold text-white bg-[#0B1F4D] hover:bg-[#174EA6] shadow-md shadow-blue-500/15 group-hover:shadow-lg group-hover:shadow-blue-500/25 transition-all cursor-pointer"
                   >
                     <span>Register Now</span>
                     <ArrowRight size={15} />
@@ -429,7 +429,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
       {/* =========================================================================
           3. INTERNSHIP DURATION OPTIONS
       ========================================================================= */}
-      <section className="py-20 bg-white border-t border-slate-200">
+      <section className="py-20 bg-[#FFFFFF] border-t border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -492,7 +492,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
       {/* =========================================================================
           4. BENEFITS SECTION: WHY CHOOSE SKENETIC DIGITAL?
       ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+      <section className="py-20 lg:py-28 bg-[#F0F7FF] border-t border-[#D8E7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -532,7 +532,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
       {/* =========================================================================
           5. FREQUENTLY ASKED QUESTIONS
       ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+      <section className="py-20 lg:py-28 bg-[#FFFFFF] border-t border-[#D8E7FA]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-14">
@@ -582,7 +582,7 @@ export const InternshipPage: React.FC<InternshipPageProps> = ({ onNavigate }) =>
       {/* =========================================================================
           7. WHATSAPP & DIRECT CONTACT BANNER
       ========================================================================= */}
-      <section className="py-16 bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white">
+      <section className="py-16 bg-[#0B1F4D] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
             Need Help With Your Internship Application?
