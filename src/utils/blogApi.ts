@@ -71,10 +71,18 @@ export function formatBlogDate(isoDate?: string | null): string {
 }
 
 const ADMIN_TOKEN_KEY = 'skenetic_admin_token';
+const RENDER_BACKEND_URL = 'https://skenectidigital.onrender.com';
 
 export function getApiBaseUrl(): string {
   const envBase = (import.meta as { env?: Record<string, string> }).env?.VITE_API_BASE_URL?.trim();
   if (envBase) return envBase.replace(/\/+$/, '');
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname.toLowerCase();
+    // Connect cPanel frontend on skeneticdigital.com directly to Render backend API
+    if (host === 'skeneticdigital.com' || host === 'www.skeneticdigital.com') {
+      return RENDER_BACKEND_URL;
+    }
+  }
   return '';
 }
 
