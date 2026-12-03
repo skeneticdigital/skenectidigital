@@ -132,13 +132,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenConsulta
                     </p>
                   </div>
 
-                  {/* 15+ Team */}
+                  {/* MSME Registered */}
                   <div className="transition-transform duration-300 group-hover:scale-105">
                     <p className="font-display font-extrabold text-3xl sm:text-4xl text-blue-600 tracking-tight">
-                      15+
+                      MSME
                     </p>
                     <p className="mt-2 text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                      Team
+                      Registered
                     </p>
                   </div>
                 </div>
